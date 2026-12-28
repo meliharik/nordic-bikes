@@ -1,0 +1,15 @@
+{# The long exposure: canvas, words, clock and scrubber #}
+<section class="hero" aria-label="{{ hero_label }}">
+  <canvas aria-hidden="true"></canvas>
+  {% if hero_pick %}<div class="heropick"></div>{% endif %}
+  <div class="say">
+    <h1>{{ hero_title }}</h1>
+    <p>{{ hero_text }}</p>
+  </div>
+  <div class="deck">
+    <button class="play" type="button" aria-label="Pause"></button>
+    <span class="clock">06:00</span>
+    <span class="where"></span>
+    <div class="scrub"><input type="range" min="0" max="86400" value="0" aria-label="Time of day"></div>
+  </div>
+</section>

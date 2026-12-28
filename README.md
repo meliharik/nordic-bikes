@@ -1,0 +1,85 @@
+# Nordic bikes
+
+[![Five real days of rides in Trondheim, Bergen, Oslo, Helsinki and Tartu](docs/cover.jpg)](https://meliharik.github.io/nordic-bikes/)
+
+41 million city bike rides in Oslo, Bergen, Trondheim, Helsinki and Tartu, cleaned the same way and asked the same questions. And one experiment for my master's thesis: does a model that knows the streets forecast bike demand better?
+
+**[Open the page](https://meliharik.github.io/nordic-bikes/)** or read [all findings with the numbers behind them](FINDINGS.md).
+
+| Project | Page | Rides |
+| --- | --- | ---: |
+| [norway-bike-analysis](https://github.com/meliharik/norway-bike-analysis) | [Norway by city bike](https://meliharik.github.io/norway-bike-analysis/) | 17.2 million |
+| [helsinki-bike-analysis](https://github.com/meliharik/helsinki-bike-analysis) | [Helsinki by city bike](https://meliharik.github.io/helsinki-bike-analysis/) | 23.9 million |
+| [tartu-bike-analysis](https://github.com/meliharik/tartu-bike-analysis) | [Tartu, first summer](https://meliharik.github.io/tartu-bike-analysis/) | 137 thousand |
+
+This repository holds what they share: the Python package `bikelab`, the weather and street files, the builder of the pages, and the comparison of all five cities.
+
+## What came out
+
+* **Four cities, one thermometer.** From 15 degrees down to 5, Oslo, Bergen, Trondheim and Helsinki each lose between 25 and 30 percent of their rides.
+* **In every city the lane wins.** At the same distance, a route with cycling infrastructure all the way draws between 26 percent (Trondheim) and 102 percent (Helsinki) more rides than one without. In none of the five cities does the range touch zero.
+* **The past already knows the street.** For stands with a history, neither graph matters: they change the squared error by less than 0.4 percent in Oslo, Bergen, Trondheim and Helsinki, and hiding the street details by less than 0.1 percent. Streets decide where people ride, not how tomorrow differs from today.
+* **One month is short.** In Tartu no trained model beats the plain habit of a stand.
+
+## The two graph experiment
+
+The idea goes back to [Behroozi and Shabanpour (2026)](https://doi.org/10.1038/s44333-026-00110-7): next to the usual graph of stations, a second graph whose points are routes, each with its length, climb, bike lanes and traffic. The network here is my own small version of it, not a copy.
+
+| Share of the change explained | Oslo | Bergen | Trondheim | Helsinki | Tartu |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Same hour last week | −13.9% | −26.4% | −32.3% | 20.2% | 6.1% |
+| Usual level, refreshed every night | 37.5% | 32.0% | 27.3% | 38.2% | 56.3% |
+| Boosted trees | 45.8% | 36.2% | 31.5% | 62.7% | 52.8% |
+| Network without a graph | 45.5% | 36.0% | 31.5% | 62.7% | 50.8% |
+| Network with the graph of stands | 45.4% | 36.2% | 31.7% | 62.8% | 52.3% |
+| Network with both graphs | 45.4% | 36.3% | 31.8% | 62.7% | 55.3% |
+| Both graphs, street details hidden | 45.4% | 36.3% | 31.8% | 62.8% | 54.3% |
+| Both graphs, street details shuffled | 45.4% | 36.3% | 31.8% | 62.7% | 55.0% |
+| Ceiling | 58.1% | 44.1% | 46.9% | 70.5% | 77.0% |
+
+What is in the comparison:
+
+* **Usual level**: what a stand does at this hour of the week, refreshed every night. It is a stronger opponent than it looks.
+* **Boosted trees** with the same inputs as the networks.
+* **Three networks**: without a graph, with the graph of stands, with both graphs. Each is trained three times.
+* **Two placebos**: the street details hidden, and the details of one route handed to another at random.
+* **A ceiling**: the best possible score if riders decide independently of each other.
+
+Everything is scored on the last five weeks of each city (the last week in Tartu), 1, 3, 6 and 24 hours ahead. Ranges come from drawing whole test days again and again.
+
+## The package
+
+| Module | Question |
+| --- | --- |
+| `sources`, `trips` | Download the official files, clean them, one format for every city |
+| `context`, `streets`, `places`, `prepare` | Weather, daylight, holidays, heights, the street graph, what is around a stand |
+| `describe`, `weather_model`, `flows`, `pipeline` | When, where and why: the standard set for every city |
+| `stories`, `crowds`, `eta`, `newcomers`, `extras` | Football nights, strikes, price rules, sudden crowds, ride times, stands without a past |
+| `destination` | Where is this bike going? |
+| `twograph`, `forecast` | How many bikes will leave each stand? One graph, two graphs, placebos, borrowing a city |
+| `exposure` | One real day of rides as lines for the drawing at the top of the pages |
+| `run` | All of it, step by step |
+
+```bash
+pip install "bikelab[learn] @ git+https://github.com/meliharik/nordic-bikes"
+
+python -m bikelab.sources norway data
+python -m bikelab.run trondheim --data data --context context --out results
+python site/build.py --only hub --results results --out docs
+```
+
+Trondheim is the city to start with: 1.5 million rides, a few minutes for everything except the forecast. Helsinki needs 8 GB of memory. Tests run with `pytest`.
+
+## What to keep in mind
+
+* Only Tartu has published GPS. In the other cities a path on the map is the route a careful cyclist would pick between two stands.
+* Street features come from map tags. A missing tag looks like a missing lane.
+* Cities build lanes where people already ride. The numbers about lanes describe a pattern, they do not promise what a new lane will do.
+* The networks are small and were trained on two processor cores. Larger ones may squeeze out more.
+* The raw rides are not in this repository. `bikelab.sources` reads them from the official addresses.
+
+## Data and licences
+
+Rides: Oslo, Bergen and Trondheim Bysykkel (NLOD 2.0), Helsinki Region Transport and City Bike Finland (CC BY 4.0), Tartu City Government (CC BY 3.0). Weather: [Open Meteo](https://open-meteo.com), CC BY 4.0. Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL; the files in `context/` stay under that licence. Typefaces: Finlandica and Schibsted Grotesk, SIL Open Font License.
+
+The code is under the MIT licence.

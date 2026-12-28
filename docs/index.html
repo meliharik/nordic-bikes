@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nordic bikes</title>
+<meta name="description" content="41 million city bike rides in Oslo, Bergen, Trondheim, Helsinki and Tartu: what moves a city's bikes, and whether a model that knows the streets forecasts them better.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Nordic bikes">
+<meta property="og:description" content="41 million city bike rides in Oslo, Bergen, Trondheim, Helsinki and Tartu: what moves a city's bikes, and whether a model that knows the streets forecasts them better.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meliharik.github.io/nordic-bikes/">
+<meta property="og:image" content="https://meliharik.github.io/nordic-bikes/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://meliharik.github.io/nordic-bikes/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f3f3f1'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/finlandica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=1">
+<script type="module" src="page.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the findings</a>
+<header class="bar">
+  <a class="home" href="https://meliharik.github.io/nordic-bikes/" aria-current="page">Nordic bikes</a>
+  <a href="https://meliharik.github.io/norway-bike-analysis/">Norway</a>
+  <a href="https://meliharik.github.io/helsinki-bike-analysis/">Helsinki</a>
+  <a href="https://meliharik.github.io/tartu-bike-analysis/">Tartu</a>
+  <button class="contents" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents"></nav>
+<main id="main">
+<section class="hero" aria-label="Five real days of rides in five cities">
+  <canvas aria-hidden="true"></canvas>
+  <div class="say">
+    <h1>Nordic bikes</h1>
+    <p>41 million rides in Oslo, Bergen, Trondheim, Helsinki and Tartu. What moves a city&#39;s bikes, and how much of it can be known a day ahead?</p>
+  </div>
+  <div class="deck">
+    <button class="play" type="button" aria-label="Pause"></button>
+    <span class="clock">06:00</span>
+    <span class="where"></span>
+    <div class="scrub"><input type="range" min="0" max="86400" value="0" aria-label="Time of day"></div>
+  </div>
+</section>
+<section class="part" id="projects">
+  <div class="lead"><h2>Three projects, one set of questions</h2></div>
+  <div class="doors">
+    <a href="https://meliharik.github.io/norway-bike-analysis/"><strong>Norway</strong><span><i style="--c:#2d69de"></i><i style="--c:#1daa8d"></i><i style="--c:#db2c2f"></i></span><p>Football nights, short hops lost to scooters, and bikes that roll downhill and stay there. 17.2 million rides.</p></a>
+    <a href="https://meliharik.github.io/helsinki-bike-analysis/"><strong>Helsinki</strong><span><i style="--c:#c69612"></i></span><p>A city's diary kept by its bike stands, a morning that never came back, and two days without a metro. 23.9 million rides.</p></a>
+    <a href="https://meliharik.github.io/tartu-bike-analysis/"><strong>Tartu</strong><span><i style="--c:#ededeb"></i></span><p>The first full month, followed street by street. Can a model guess the path you will take? 137,047 rides.</p></a>
+  </div>
+</section>
+
+<section class="part" id="same">
+  <div class="lead">
+    <h2>Four cities, one thermometer</h2>
+    <p>Oslo, Bergen, Trondheim and Helsinki lie on different seas, up to twenty degrees of longitude apart, and still their temperature curves are nearly the same curve. From 15 degrees down to 5 each of them loses between 25% and 30% of its rides.</p>
+  </div>
+  <div class="pair">
+    <figure><h3>Rides at each temperature, compared with 15 degrees</h3><div class="plot" id="temp"></div></figure>
+    <figure><h3>Rides lost in an hour of steady rain</h3><div id="rain"></div>
+      <figcaption>On a weekend everyone stays home alike. The workday morning tells the cities apart: where rain is normal, so is riding in it.</figcaption></figure>
+  </div>
+</section>
+
+<section class="part" id="lanes">
+  <div class="split">
+    <div class="words">
+      <h2>In every city the lane wins</h2>
+      <p>Take two destinations of the same size at the same distance. If cycling infrastructure runs all the way to one of them, that one gets more rides: 26% more in Trondheim, 102% more in Helsinki. In none of the five cities does the likely range touch zero.</p>
+      <p>Main roads are a messier story. They repel in Bergen and Tartu. In Oslo they come with more rides, perhaps because the direct way is a main road there.</p>
+<details class="more"><summary>What this can and cannot say</summary><div><p>A gravity model with its own size for every origin and every destination. Distance, climb, cycling infrastructure and main roads along the most likely route compete for the rest. Cities build lanes where people already ride, so the numbers describe a pattern. They do not promise what a new lane will do.</p></div></details>    </div>
+    <div>
+      <figure><h3>Rides with cycling infrastructure all the way, against none</h3><div id="lane"></div></figure>
+      <figure style="margin-top:52px"><h3>Rides with a main road all the way, against none</h3><div id="mainroad"></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="differ">
+  <div class="lead">
+    <h2>The same bike, five habits</h2>
+    <p>Bergen commutes: a weekend day there has 47% of the rides of a workday. Oslo and Helsinki ride late. In Tartu's first summer the day climbs until the evening, and 37% of the rides took far longer than the way needed, twice as many as anywhere else.</p>
+  </div>
+  <figure>
+    <h3>Rides by hour and weekday</h3>
+    <p class="sub">Every city against its own busiest hour.</p>
+    <div class="three keep" id="weeks"></div>
+  </figure>
+  <div class="pair">
+    <figure><h3>Pull of a destination by street distance</h3><p class="sub">Rides between two stands of the same size, best distance is 100.</p><div class="plot" id="pull"></div></figure>
+    <figure><h3>What ten metres of height cost a stand</h3><p class="sub">Points of balance between arriving and leaving bikes.</p><div id="hill"></div>
+      <figcaption>Everywhere bikes roll down and stay down, except in Tartu, where two thirds of them have a motor.</figcaption></figure>
+  </div>
+  <figure>
+    <h3>At a glance</h3>
+    <div class="scroll" style="max-height:none"><table><thead><tr><th></th><th class="n">Oslo</th><th class="n">Bergen</th><th class="n">Trondheim</th><th class="n">Helsinki</th><th class="n">Tartu</th></tr></thead><tbody>
+      <tr><td>Rides</td><td class="n">11,045,885</td><td class="n">4,630,977</td><td class="n">1,546,254</td><td class="n">23,874,936</td><td class="n">137,047</td></tr>
+      <tr><td>First and last year</td><td class="n">2019 to 2026</td><td class="n">2018 to 2026</td><td class="n">2018 to 2026</td><td class="n">2016 to 2025</td><td class="n">2019</td></tr>
+      <tr><td>Stands in use lately</td><td class="n">271</td><td class="n">120</td><td class="n">75</td><td class="n">454</td><td class="n">68</td></tr>
+      <tr><td>Rides per stand and day, last year</td><td class="n">12.0</td><td class="n">6.2</td><td class="n">10.2</td><td class="n">25.1</td><td class="n">63.2</td></tr>
+      <tr><td>Median ride, minutes</td><td class="n">9.1</td><td class="n">7.9</td><td class="n">8.2</td><td class="n">10.6</td><td class="n">13.7</td></tr>
+      <tr><td>Workday rides in rush hour</td><td class="n">47%</td><td class="n">53%</td><td class="n">42%</td><td class="n">41%</td><td class="n">31%</td></tr>
+      <tr><td>Rides that wander</td><td class="n">16%</td><td class="n">15%</td><td class="n">14%</td><td class="n">17%</td><td class="n">37%</td></tr>
+      <tr><td>Bikes moved by truck per 100 rides</td><td class="n">12 to 17</td><td class="n">5 to 13</td><td class="n">6 to 14</td><td class="n">2 to 7</td><td class="n">1 to 3</td></tr>
+    </tbody></table></div>
+  </figure>
+</section>
+
+<section class="part act" id="ml">
+  <div class="lead">
+    <h2>The interesting part</h2>
+    <p>If lanes decide where people ride, a model that knows the lanes should forecast better. That is the question of my master's thesis at the University of Tartu. The idea goes back to <a href="https://doi.org/10.1038/s44333-026-00110-7">a paper from 2026</a>, which adds a second graph, one of routes, to the usual graph of stations. I built a small version of it and tried it on five cities.</p>
+  </div>
+</section>
+
+<section class="part" id="graphs" style="padding-top:clamp(70px,8vw,120px)">
+  <div class="split">
+    <div class="words">
+      <h2>Two graphs of the same city</h2>
+      <p>In the first graph every stand is a point. Lines connect stands that trade many bikes, lie close together or keep the same hours.</p>
+      <p>In the second graph every busy route is a point of its own. It knows its length, its climb, its bike lanes and its traffic, and it is connected to the routes that share its streets.</p>
+      <div id="graphinfo"></div>
+    </div>
+    <figure>
+      <div class="pickrow" id="graphcity"></div>
+      <div class="pickrow" id="graphmode"></div>
+      <div class="map" id="graph"></div>
+      <figcaption id="graphnote"></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <h3>How a forecast is made</h3>
+    <ol class="steps">
+      <li><strong>Every stand looks back</strong><p>At its last six hours, the same hour yesterday and a week ago, the weather, the calendar and what is around it.</p></li>
+      <li><strong>Stands talk</strong><p>Each one hears from the stands it trades bikes with, from its neighbours and from those with the same rhythm.</p></li>
+      <li><strong>Routes talk</strong><p>A route mixes the news of its two ends with its climb, lanes and traffic, listens to routes on the same streets, and reports back to both ends.</p></li>
+      <li><strong>The habit is corrected</strong><p>The answer is a correction to what this stand usually does at this hour. That habit is itself refreshed every night.</p></li>
+    </ol>
+  </figure>
+</section>
+
+<section class="part" id="result">
+  <div class="split">
+    <div class="words">
+      <h2>Training pays, the graphs hardly do</h2>
+      <p>What a stand usually does at this hour already explains between 27 and 56% of the change. In the four cities with long records training pays: the networks and the boosted trees add between 4 and 25 points. In Tartu, with three weeks to learn from, no trained model beats the habit.</p>
+      <p>On top of that the graphs add next to nothing. Letting stands listen to the stands they trade bikes with moves the squared error by less than 0.4%, a second graph of the routes between them, with climbs, bike lanes and traffic, by less than 0.3%. Only the second graph in Bergen is clear of chance, and it is worth 0.2%. In Tartu they do help the network, by 3.1% and another 6.2%, but only back to where the plain habit already was.</p>
+<details class="more"><summary>How the test was set up</summary><div><p>Departures per hour and stand, forecast 1, 3, 6 and 24 hours ahead. The last five weeks of each city are the test, the four weeks before them pick the best training step, everything earlier is for learning. In Tartu, with one month of data, the test is the last week.</p>
+      <p>Every network was trained three times and the three forecasts averaged. The boosted trees see the same inputs. Ranges come from drawing whole test days again and again. The ceiling assumes that riders decide independently of each other: whatever is left after that is luck.</p></div></details>    </div>
+    <figure>
+      <h3>Share of the change between hours and stands that each forecast explains</h3>
+      <div id="ladder"></div>
+      <figcaption>Average over 1, 3, 6 and 24 hours ahead.</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <h3>What each piece adds: reduction of the squared error</h3>
+    <div class="three" id="gains"></div>
+    <figcaption>The thin line is the likely range. If it crosses zero, the gain could be chance.</figcaption>
+  </figure>
+</section>
+
+<section class="part" id="streets">
+  <div class="split flip">
+    <div>
+      <figure><h3>Forecasting a stand with a past: what street details add</h3><p class="sub">Squared error with the real street details against a network that sees none.</p><div id="hidden"></div></figure>
+      <figure style="margin-top:52px"><h3>Guessing a stand without a past: what street details add</h3><p class="sub">Points of explained difference between stands the model has never seen.</p><div id="unseen"></div></figure>
+      <figure style="margin-top:52px"><h3>Riders kept in steady rain with more lanes around</h3><p class="sub">For one typical step up in cycling infrastructure, offices, homes and height held still.</p><div id="rainlane"></div></figure>
+    </div>
+    <div class="words">
+      <h2>The past already knows the street</h2>
+      <p>I ran the same network with the street details hidden, and once more with the details of one route handed to another at random. In the four cities with long records the forecast does not notice: the error changes by less than 0.1%. In Tartu the real details help by 2.2%, but details handed out at random help almost as much (1.6%).</p>
+      <p>That does not make streets useless. A stand that has been there for a year carries its lanes and hills inside its own numbers, so there is nothing left to tell. The streets speak where there is no history: when someone chooses between two destinations, when a stand is new, and a little when it rains.</p>
+      <p>Even there the effect is small. For new stands it is clear only in Oslo, where lanes and traffic add 2.6 points. In steady rain it is clear only in Helsinki.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="part" id="take">
+  <div class="split">
+    <div class="words"><h2>What I take into the thesis</h2></div>
+    <ul class="notes">
+      <li><strong>Beat a habit that learns.</strong> A stand's usual level, refreshed every night, is a strong opponent. A model that only wins against last week's numbers has not shown much yet.</li>
+      <li><strong>Hide the streets, then shuffle them.</strong> If the forecast does not get worse, the model was not using them. A second graph can help just by being a second graph.</li>
+      <li><strong>Ask where history cannot answer.</strong> New stands, new lanes and bad weather are the places where street information has a chance to matter.</li>
+      <li><strong>One month is short.</strong> For Tartu alone, a longer record or knowledge borrowed from other cities is worth more than a bigger model.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="part" id="method">
+  <div class="lead"><h2>How it was made</h2></div>
+  <div class="split">
+    <div class="words">
+      <p>All five cities publish their rides: start, end and time, without anything about the rider. One Python package cleans them the same way and runs the same analysis on each. Weather is hourly from Open Meteo, streets and places are from OpenStreetMap, heights from open terrain tiles.</p>
+      <p>Only Tartu has published GPS tracks. In the other cities a path on the map is the route a careful cyclist would pick.</p>
+      <p>The code, the data notes and every number on these pages are <a href="https://github.com/meliharik/nordic-bikes">on GitHub</a>.</p>
+    </div>
+    <div class="words">
+      <p>What to keep in mind: the forecasts are tested on autumn weeks in Norway and Finland and on one July week in Tartu. The networks are small and were trained on a laptop sized machine. Larger ones may squeeze out more. The street features are built from map tags, and a missing tag looks like a missing lane.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="cols">
+    <div><p>Rides: Oslo, Bergen and Trondheim Bysykkel (NLOD 2.0), Helsinki Region Transport and City Bike Finland (CC BY 4.0), Tartu City Government (CC BY 3.0). Weather: Open Meteo, CC BY 4.0. Map data: OpenStreetMap contributors, ODbL.</p>
+<p>The two graph idea: Behroozi and Shabanpour, <a href="https://doi.org/10.1038/s44333-026-00110-7">Multilevel graph neural networks for bikeshare demand modeling using station and route features</a>, npj Sustainable Mobility and Transport 3, 41 (2026). The network on this page is my own small version, not a copy of theirs.</p>
+</div>
+    <div>
+      <p><a href="https://github.com/meliharik/nordic-bikes">Code and data notes for this page</a></p>
+      <p><a href="https://github.com/meliharik/nordic-bikes">The shared Python package</a></p>
+    </div>
+    <div>
+      <p>By <a href="https://meliharik.dev">Melih Arık</a>, University of Tartu, December 2026.</p>
+      <p>Typefaces: Finlandica from Helsinki and Schibsted Grotesk from Oslo.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
