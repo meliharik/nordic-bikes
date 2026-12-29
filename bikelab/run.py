@@ -21,9 +21,9 @@ def command(step, city, a):
         return base + ["bikelab.prepare", city] + where
     if step == "forecast":
         return base + ["bikelab.forecast", "ladder", city] + where + ["--out", a.out]
-    if step == "graphs":
-        return base + ["bikelab.forecast", "graphs", city] + where + ["--out", a.out]
-    if step == "crowds" and city != "helsinki":
+    if step == "graphs":  # only to draw them
+        return base + ["bikelab.forecast", "graphs", city] + where + ["--out", a.out] if city == "tartu" else None
+    if (step == "crowds" and city != "helsinki") or (step == "exposure" and city == "tartu"):
         return None
     return base + [f"bikelab.{step}", city] + where + ["--out", a.out]
 

@@ -71,18 +71,20 @@ Everything is scored on the last five weeks of each city (the last week in Tartu
 | `exposure` | One real day of rides as lines for the moving map |
 | `run` | All of it, step by step |
 
+Trondheim is the city to start with: 1.5 million rides, a few minutes for everything except the forecast. This takes it from the published files to its page, in one file that opens in any browser:
+
 ```bash
 git clone https://github.com/meliharik/nordic-bikes && cd nordic-bikes
-pip install -e ".[learn,report]"
+pip install -e ".[learn,pages]"
 
 python -m bikelab.sources norway data
 python -m bikelab.run trondheim --data data --context context --out results
-python report/findings.py hub --results results --out FINDINGS.md
+python site/make/city.py trondheim --data data --context context --results results
 
-cd site && npm ci && node build.mjs hub ../docs
+cd site && npm ci && node build.mjs trondheim --one trondheim.html
 ```
 
-The findings need the results of all five cities (they are in `results/`) and four experiments that are not part of a city's own set:
+The comparison needs the results of all five cities (they are in `results/`) and four experiments that are not part of a city's own set:
 
 ```bash
 python -m bikelab.forecast transfer --data data --context context --out results
@@ -91,7 +93,7 @@ python -m bikelab.doubts reach trondheim --data data --context context --out res
 python -m bikelab.doubts worth helsinki --data data --context context --out results
 ```
 
-Trondheim is the city to start with: 1.5 million rides, a few minutes for everything except the forecast. Helsinki needs 8 GB of memory. Tests run with `pytest`.
+How the numbers become pages is written in [site](site). Helsinki needs 8 GB of memory. Tests run with `pytest`.
 
 ## Which method answers what
 
@@ -125,6 +127,6 @@ Trondheim is the city to start with: 1.5 million rides, a few minutes for everyt
 
 Rides: Oslo, Bergen and Trondheim Bysykkel (NLOD 2.0), Helsinki Region Transport and City Bike Finland (CC BY 4.0), Tartu City Government (CC BY 3.0). Weather: [Open Meteo](https://open-meteo.com), CC BY 4.0. Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL; the files in `context/` stay under that licence. Typefaces: Finlandica and Schibsted Grotesk, SIL Open Font License.
 
-Photos: twelve photographers on Unsplash and nine on Wikimedia Commons, [every one with name and licence](site/photos/README.md).
+Photos: twelve photographers on Unsplash and ten on Wikimedia Commons, [every one with name and licence](site/photos/README.md).
 
 The code is under the MIT licence. It does not cover the photos.

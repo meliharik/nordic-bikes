@@ -15,6 +15,7 @@ import numpy as np
 import torch
 
 from . import context as C, places as P, streets as S, trips as T, twograph as G
+from .exposure import simplify
 from .geo import haversine
 from .util import clean_json
 
@@ -135,7 +136,7 @@ def ladder(key, data, ctx, log=print, seeds=SEEDS, steps=1500):
             + " | deviance "
             + ", ".join(f"{v:.2f}" for v in g["deviance"])
         )
-    out["sample"] = sample(A, B, keep, te)
+    out["sample"] = sample(A, {k: keep[k] for k in ("usual level", "boosted trees", "station and route graph")}, te)
     say("done")
     return clean_json(out)
 
@@ -159,7 +160,7 @@ def paired(a, b, y, m, te, loss=lambda p, y: (p - y) ** 2, rounds=4000):
     ]
 
 
-def sample(A, B, preds, te, days=10):
+def sample(A, preds, te, days=10):
     """The last test days as a time line, for the whole city and for its busiest station."""
     k = int(A.Y[A.test_from :].sum(0).argmax())
     out = {"station": A.names[k], "days": days}
@@ -169,8 +170,8 @@ def sample(A, B, preds, te, days=10):
         late = tau >= len(A.Y) - days * 24
         t = tau[late]
         o = {"hour": (t + A.d0 * 24).tolist(), "city": A.Y[t].sum(1).tolist(), "one": A.Y[t, k].tolist()}
-        for n in ("usual level", "boosted trees", "station and route graph"):
-            p = preds[n][q][late]
+        for n, p in preds.items():
+            p = p[q][late]
             o[n] = {"city": np.round(p.sum(1), 1).tolist(), "one": np.round(p[:, k], 2).tolist()}
         out[f"ahead_{h}"] = o
     return out
@@ -250,6 +251,7 @@ def transfer(sources, target, data, ctx, log=print, seeds=SEEDS, histories=(1, 2
         }
         out["histories"].append(row)
         out["ceiling"] = G.ceiling(y, m)
+        out["sample"] = sample(X, {"usual level": usual, "station and route graph": foreign}, te, out["test_days"])
         say(f"{days} days: " + ", ".join(f"{k} {v['r2']:.3f}" for k, v in row["models"].items()))
     return clean_json(out)
 
@@ -289,25 +291,6 @@ def graphs(key, data, ctx, n_routes=260):
         "route_near": top(A.route_near),
         "coverage": round(A.coverage, 3),
     }
-
-
-def simplify(xy, tol):
-    """Douglas and Peucker, returning the indices to keep."""
-    keep = np.zeros(len(xy), bool)
-    keep[[0, -1]] = True
-    stack = [(0, len(xy) - 1)]
-    while stack:
-        a, b = stack.pop()
-        if b - a < 2:
-            continue
-        p, d = xy[a + 1 : b] - xy[a], xy[b] - xy[a]
-        L = np.hypot(*d)
-        h = np.abs(d[0] * p[:, 1] - d[1] * p[:, 0]) / L if L > 0 else np.hypot(*p.T)
-        k = int(h.argmax())
-        if h[k] > tol:
-            keep[a + 1 + k] = True
-            stack += [(a, a + 1 + k), (a + 1 + k, b)]
-    return np.flatnonzero(keep)
 
 
 if __name__ == "__main__":

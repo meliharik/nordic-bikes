@@ -14,8 +14,8 @@ dependencies = ["numpy>=2", "pandas>=2.2", "pyarrow>=15", "scipy>=1.13", "scikit
 
 [project.optional-dependencies]
 learn = ["torch>=2.2", "lightgbm>=4.3"]  # needed for destination, forecast, eta and extras
-report = ["jinja2", "beautifulsoup4"]
-site = ["playwright"]  # only to check the finished pages, node builds them
+pages = ["jinja2", "beautifulsoup4", "shapely>=2"]  # FINDINGS.md and what the pages draw. Node builds the pages themselves
+browser = ["playwright"]  # only to check the finished pages
 test = ["pytest", "ruff"]
 
 [project.urls]
@@ -34,6 +34,6 @@ ignore = ["E501", "E731", "E741", "B023", "B905", "B008"]  # short lambdas and s
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "site/make"]
 addopts = "-m 'not network'"
 markers = ["network: reads the official files over the internet"]

@@ -14,7 +14,6 @@ import numpy as np
 import pandas as pd
 
 from . import trips as T
-from .exposure import street_lines
 from .geo import haversine
 from .util import clean_json
 
@@ -204,7 +203,3 @@ if __name__ == "__main__":
         (Path(a.out) / f"crowds_{c}.json").write_text(
             json.dumps(clean_json(run(c, a.data)), ensure_ascii=False, separators=(",", ":"))
         )
-        if c in PARTY:
-            (Path(a.out) / f"party_{c}.json").write_text(
-                json.dumps(street_lines(c, a.context, *PARTY[c]["center"], 1450), separators=(",", ":"))
-            )
