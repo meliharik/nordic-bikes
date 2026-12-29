@@ -111,7 +111,10 @@ export function bike(S, D) {
       g.canvas.style.transition = 'opacity .8s';
       g.canvas.style.opacity = 1;
     },
-    view: frame,
+    view() {
+      line(rides[0]); // the first search through the streets takes the longest, so it is done before anybody waits for it
+      return frame();
+    },
     look: now => {
       wipe();
       S.fly(frame(), now === true ? 0 : 900);
