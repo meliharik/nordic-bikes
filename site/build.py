@@ -7,6 +7,7 @@ the words as well as the charts.
 """
 
 import argparse
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -170,7 +171,7 @@ REPOS = {
 ENV.globals.update(SITES=SITES, REPOS=REPOS)
 
 
-def build(page, results, out, version="1"):
+def build(page, results, out):
     R, out = Results(results), Path(out)
     data = out / "data"
     data.mkdir(parents=True, exist_ok=True)
@@ -178,7 +179,7 @@ def build(page, results, out, version="1"):
     P = {c: city_pack(R, c) for c in cities}
     from extra import EXTRA
 
-    ctx = {"page": page, "P": P, "R": R, "v": version}
+    ctx = {"page": page, "P": P, "R": R}
     pack = {"cities": P}
     if page in EXTRA:
         more = EXTRA[page](R, P)
@@ -189,11 +190,16 @@ def build(page, results, out, version="1"):
                 obj if isinstance(obj, str) else json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
             )
     (data / "page.json").write_text(json.dumps(pack, ensure_ascii=False, separators=(",", ":")))
-    html = ENV.get_template(f"{page}.html").render(**ctx)
-    (out / "index.html").write_text(html)
     for f in ("site.css", "site.js"):
         shutil.copy(HERE / "assets" / f, out / f)
-    shutil.copy(HERE / "pages" / f"{page}.js", out / "page.js")
+    script = (HERE / "pages" / f"{page}.js").read_text()
+    # every address carries a mark of the content, so a browser never mixes files of two versions
+    mark = hashlib.sha1(script.encode())
+    for f in [out / "site.css", out / "site.js", *sorted(data.glob("*.json"))]:
+        mark.update(f.read_bytes())
+    mark = mark.hexdigest()[:8]
+    (out / "page.js").write_text(script.replace("'./site.js'", f"'./site.js?v={mark}'"))
+    (out / "index.html").write_text(ENV.get_template(f"{page}.html").render(v=mark, **ctx))
     shutil.copytree(HERE / "assets" / "fonts", out / "fonts", dirs_exist_ok=True)
     (out / ".nojekyll").touch()
     print(page, "written to", out, f"page.json {(data / 'page.json').stat().st_size // 1000} kB")
@@ -207,6 +213,5 @@ if __name__ == "__main__":
     a.add_argument("--results", default="results")
     a.add_argument("--only", choices=list(PAGES), required=True)
     a.add_argument("--out", required=True)
-    a.add_argument("--version", default="1")
     a = a.parse_args()
-    build(a.only, a.results, a.out, a.version)
+    build(a.only, a.results, a.out)
