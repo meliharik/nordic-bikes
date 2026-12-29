@@ -1,4 +1,4 @@
-import { $, h, s, load, whenNear, num, pct, signed, clock, lines, barRows, dotRows, explained, columns, week, calendar, pick, legend, tip, untip, stationMap, decode, place, trace, ticks, Exposure, chrome, COLOR, INK, DAYS, MONTHS, esc } from './site.js';
+import { $, h, s, load, whenNear, num, pct, signed, clock, lines, barRows, dotRows, explained, columns, week, calendar, pick, legend, tip, untip, stationMap, decode, place, trace, ticks, Exposure, chrome, settle, COLOR, INK, DAYS, MONTHS, esc } from './site.js';
 
 const D = await load('page.json'), C = D.cities.helsinki, GOLD = COLOR.helsinki, SOFT = '#a6a6a3';
 chrome();
@@ -162,3 +162,5 @@ if ($('#fc')) {
   const N = { way_bike: 'Cycling infrastructure', way_main: 'Main roads', elev: 'Height above the sea', offices: 'Offices', campus: 'University buildings', homes: 'Homes', center: 'Distance from the centre' };
   barRows($('#keep'), C.rain_streets.effects.map(q => ({ name: N[q.key], v: q.effect, lo: q.lo, hi: q.hi })).sort((a, b) => b.v - a.v), { color: GOLD, fmt: v => pct(v, 1), min: -3, max: 7.5, name: '40%' });
 }
+
+settle();

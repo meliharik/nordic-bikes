@@ -1,4 +1,4 @@
-import { $, h, s, load, whenNear, num, pct, signed, clock, lines, borrowing, barRows, dotRows, partRows, week, pick, legend, tip, untip, stationMap, decode, place, Exposure, chrome, COLOR, NAME, INK, esc } from './site.js';
+import { $, h, s, load, whenNear, num, pct, signed, clock, lines, borrowing, barRows, dotRows, partRows, week, pick, legend, tip, untip, stationMap, decode, place, Exposure, chrome, settle, COLOR, NAME, INK, esc } from './site.js';
 
 const D = await load('page.json'), C = D.five, F = D.forecast, FIVE = ['oslo', 'bergen', 'trondheim', 'helsinki', 'tartu'], FOUR = FIVE.filter(k => C[k].temp), HAVE = FIVE.filter(k => F[k]);
 chrome();
@@ -119,3 +119,5 @@ if ($('#rest')) {
 
 // ---------- borrowing
 if ($('#transfer') && D.transfer) borrowing($('#transfer'), D.transfer);
+
+settle();
