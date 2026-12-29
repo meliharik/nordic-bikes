@@ -48,9 +48,10 @@ export function chart(S, el, c, { text, read, legend }) {
     a: 0,
     dim: 0.13,
     columns: c.o.cols && (() => c.columns()),
-    dots: c.o.points && (() => c.dots()),
+    dots: (c.o.points || c.o.lines) && (() => c.dots()),
     enter(settled) {
-      if (settled) t0 = -1e9;
+      if (settled)
+        t0 = c.o.cols || c.o.points ? -1e9 : performance.now() + 1100; // lines wait for the point they begin with
       else if (!seen) t0 = performance.now() + 300;
       seen = true;
       S.wake();

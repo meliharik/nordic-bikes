@@ -325,9 +325,13 @@ export class Stage {
       this.p = scene.photo ? 0 : 1;
       if (this.p) document.body.classList.remove('doors');
       scene.enter?.();
+      pass.rest(scene);
       return pass.next(this.p, this.p);
     }
-    if (pass.is(photo, other)) return scene.enter?.(true); // turned round halfway
+    if (pass.is(photo, other)) {
+      pass.words(this.p, photo !== scene);
+      return scene.enter?.(true); // turned round halfway
+    }
     pass.end();
     const near = this.scenes.indexOf(other) === this.scenes.indexOf(photo) + 1,
       kind = (near && photo.way) || 'fade';
@@ -337,6 +341,7 @@ export class Stage {
     this.jump = false;
     this.p = scene.photo ? 1 : 0;
     pass.begin(photo, other, kind);
+    pass.words(this.p, photo !== scene);
     pass.draw(this.p);
   }
   /** The end of a flight, at once. */
@@ -441,10 +446,12 @@ export class Stage {
     if (this.passage.kind) {
       if (this.p === goal) {
         this.passage.end();
+        this.passage.rest(this.now);
         if (goal) document.body.classList.remove('doors');
       } else {
         this.passage.draw(this.p);
         this.passage.trim(this.p);
+        this.passage.words(this.p, goal);
       }
       if (this.p === 0) this.passage.next(0, 0);
     }

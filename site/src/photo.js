@@ -63,6 +63,10 @@ export class Photos {
       p.el.style.opacity = 0;
     }
   }
+  loaded(scene) {
+    const list = scene.strips ? [...document.querySelectorAll('#doors img')] : [this.all[scene.photo].el];
+    return list.every(q => q.complete && q.naturalWidth);
+  }
   /** Everything the photo screen shows, painted into a canvas: the photo, the dark beside it, or the doors of a first screen. */
   still(scene, c, dpr) {
     const { S } = this,

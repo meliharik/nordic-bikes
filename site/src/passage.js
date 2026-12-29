@@ -1,4 +1,4 @@
-import { $, clamp, mix, ease, out, TAU } from './lib.js';
+import { $, calm, clamp, mix, ease, out, TAU } from './lib.js';
 
 const MS = { fade: 700, columns: 1600, dots: 1800, streets: 1900, tunnel: 1500, lights: 2300 };
 const step = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
@@ -7,7 +7,7 @@ const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width
 /** The way from a photo into the screen after it, and back again. Every photo takes its own:
  *
  *  columns  the photo is cut into strips, and every strip becomes a column of the chart
- *  dots     the photo falls into pieces, and every piece becomes a stand
+ *  dots     the photo falls into pieces, and every piece becomes a stand. Whole photos become the points where lines begin
  *  streets  the photo drains away until it is left only in the streets of the map
  *  tunnel   straight ahead through the photo and out on the other side
  *  lights   only the lights of the photo stay, and they fly to where the next screen needs them
@@ -19,7 +19,7 @@ export class Passage {
     this.S = S;
     this.g = $('#cut').getContext('2d');
     this.pic = canvas(1, 1);
-    this.kind = null;
+    this.kind = this.key = null;
     this.fine = true; // as sharp as the screen, unless the computer is too slow for that
     this.late = 0;
   }
@@ -42,14 +42,36 @@ export class Passage {
     else this.prepare();
     document.body.classList.toggle('cut', kind !== 'fade');
   }
+  /** The next words wait until the photo has made room for them, however fast or slow the computer is. */
+  words(p, goal) {
+    const doors = this.photo?.strips, // photos from edge to edge, also where the words will be
+      wait = this.kind && this.kind !== 'fade' && (goal ? p < (doors ? 0.46 : 0.13) : doors && p > 0.6);
+    document.body.classList.toggle('wait', !!wait);
+  }
   prepare() {
     const S = this.S,
       c = this.g.canvas,
       d = (this.d = this.fine ? S.dpr : 1);
     c.width = Math.round(S.W * d);
     c.height = Math.round(S.H * d);
-    Object.assign(this, S.photos.still(this.photo, this.pic, d)); // area, focus and strips of the photo, and the dark beside it
+    Object.assign(this, this.paint(this.photo, d));
     this.draw = this[this.kind](this.goal);
+  }
+  /** The photo screen as a picture, and what is known about it: its area, its focus, its strips and the dark beside it. */
+  paint(scene, d = this.fine ? this.S.dpr : 1) {
+    const { S } = this,
+      key = [scene.id, S.W, S.H, d, $('.panel', scene.el).offsetTop].join();
+    if (this.key !== key) {
+      this.still = S.photos.still(scene, this.pic, d);
+      this.key = S.photos.loaded(scene) ? key : null;
+    }
+    return this.still;
+  }
+  /** Painting takes a moment, so it is done while somebody reads the words beside the photo. The way on can then begin at once. */
+  rest(scene) {
+    clearTimeout(this.soon);
+    if (scene.photo && scene.way && !calm)
+      this.soon = setTimeout(() => !this.kind && this.S.now === scene && this.paint(scene), 700);
   }
   /** Three slow pictures in a row, and from then on everything is painted with fewer points. */
   watch(ms) {
@@ -63,7 +85,7 @@ export class Passage {
     this.kind = null;
     this.g.canvas.width = this.g.canvas.height = 1;
     this.next(1, 1, 1);
-    document.body.classList.remove('cut');
+    document.body.classList.remove('cut', 'wait');
   }
   /** How much of the other screen can be seen: its map, and what is drawn on it. */
   next(map, over, size = 1) {
@@ -93,9 +115,10 @@ export class Passage {
     const { S, g, kind } = this;
     if (!S.narrow || kind === 'fade') return;
     const y = $('.panel', this.other.el).offsetTop - 12,
+      a = this.photo.strips ? step(p, 0.26, 0.5) : step(p, 0.02, 0.22),
       e = g.createLinearGradient(0, y - 40, 0, y);
     e.addColorStop(0, 'rgba(0,0,0,0)');
-    e.addColorStop(1, `rgba(0,0,0,${step(p, 0.02, 0.22)})`);
+    e.addColorStop(1, `rgba(0,0,0,${a})`);
     g.globalCompositeOperation = 'destination-out';
     g.globalAlpha = 1;
     g.fillStyle = e;
@@ -114,6 +137,12 @@ export class Passage {
     sx = clamp(sx, 0, S.W - w);
     sy = clamp(sy, 0, S.H - h);
     this.g.drawImage(pic, sx * d, sy * d, w * d, h * d, x, y, w, h);
+  }
+  /** The same part of the photo, but as small or large as its new place. */
+  cover(cx, cy, w, h, W, H, x, y) {
+    const { pic, d } = this,
+      k = Math.max(W / w, H / h);
+    this.g.drawImage(pic, (cx - W / k / 2) * d, (cy - H / k / 2) * d, (W / k) * d, (H / k) * d, x, y, W, H);
   }
 
   columns(goal) {
@@ -154,9 +183,14 @@ export class Passage {
       rows = Math.ceil(n / cols),
       list = [],
       plain = goal.filter(t => t.plain),
-      far = Math.hypot(a.w, a.h);
+      far = Math.hypot(a.w, a.h),
+      whole = this.strips?.length === n;
+    if (whole)
+      this.strips.forEach((s, i) =>
+        list.push({ t: goal[i], x: s.x + s.w / 2, y: s.y + s.h / 2, w: s.w, h: s.h, late: i * 0.07 }),
+      );
     const byX = goal.filter(t => !t.plain).sort((p, q) => p.x - q.x); // neighbours in the photo stay neighbours on the map
-    for (let c = 0; c < cols; c++) {
+    for (let c = 0; c < cols && !whole; c++) {
       const col = byX.slice(c * rows, (c + 1) * rows).sort((p, q) => p.y - q.y),
         w = a.w / Math.ceil(n / rows),
         h = a.h / col.length;
@@ -166,7 +200,7 @@ export class Passage {
         list.push({ t, x, y, w, h, late: 0.32 * (1 - Math.hypot(x - f.x, y - f.y) / far) });
       });
     }
-    list.sort((p, q) => q.t.r - p.t.r);
+    if (!whole) list.sort((p, q) => q.t.r - p.t.r);
     return p => {
       const g = this.clear();
       this.next(step(p, 0.15, 0.7), step(p, 0.4, 0.85));
@@ -192,7 +226,8 @@ export class Passage {
           g.beginPath();
           g.roundRect(X - W / 2, Y - H / 2, W, H, round);
           g.clip();
-          this.piece(x - W / 2, y - H / 2, W, H, X - W / 2, Y - H / 2);
+          if (whole) this.cover(x, y, w, h, W, H, X - W / 2, Y - H / 2);
+          else this.piece(x - W / 2, y - H / 2, W, H, X - W / 2, Y - H / 2);
           g.restore();
         }
         if (flat > 0) show(t, X, Y, flat);

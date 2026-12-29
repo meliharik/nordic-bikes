@@ -87,10 +87,12 @@ export class Chart {
       color,
     }));
   }
-  /** The same for a chart made of points. */
+  /** The same for a chart made of points. A chart made of lines tells where they begin. */
   dots() {
     this.b = this.box;
-    return this.o.points?.map(([x, y]) => ({ x: this.X(x), y: this.Y(y), r: this.point, fill: '#8a8d93' }));
+    const { points, lines } = this.o,
+      at = ([x, y], r, fill) => ({ x: this.X(x), y: this.Y(y), r, fill });
+    return points ? points.map(p => at(p, this.point, '#8a8d93')) : lines.map(l => at(l.parts[0][0], 4.5, l.color));
   }
   get width() {
     return (this.X(1) - this.X(0)) * (this.o.wide || 1) * 0.74;

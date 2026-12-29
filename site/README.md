@@ -27,7 +27,7 @@ Each photo has its own way into the screen after it. The name stands in the page
 | Name | What happens |
 | --- | --- |
 | `columns` | The photo is cut into strips, and every strip becomes a column of the chart |
-| `dots` | The photo falls into pieces, and every piece becomes a stand |
+| `dots` | The photo falls into pieces, and every piece becomes a stand. Three whole photos become the point where three lines begin |
 | `streets` | The photo drains away until it is left only in the streets of the map |
 | `tunnel` | Straight ahead through the photo and out on the other side |
 | `lights` | Only the lights of the photo stay, and they fly to the stands |
