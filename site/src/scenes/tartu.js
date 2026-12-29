@@ -111,6 +111,7 @@ export function bike(S, D) {
       g.canvas.style.transition = 'opacity .8s';
       g.canvas.style.opacity = 1;
     },
+    view: frame,
     look: now => {
       wipe();
       S.fly(frame(), now === true ? 0 : 900);

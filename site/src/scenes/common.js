@@ -216,6 +216,7 @@ export function day(S, D) {
     leave() {
       g.canvas.style.opacity = 0;
     },
+    view: frame,
     look() {
       S.fly(frame(), 0);
       lit = null;
@@ -811,25 +812,24 @@ export function dest(S, D) {
   let i = 0,
     t0 = 0,
     first = true;
-  const look = now => {
-      const q = Q[i],
-        P = [[q.o.x, q.o.y], ...q.q.map(e => [e.d.x, e.d.y])],
+  const next = () => (first ? i : (i + 1) % Q.length),
+    frame = q => {
+      const P = [[q.o.x, q.o.y], ...q.q.map(e => [e.d.x, e.d.y])],
         c = P.reduce((a, p) => [a[0] + p[0] / P.length, a[1] + p[1] / P.length], [0, 0]);
-      S.fly(
-        S.fit([...P, [c[0] - 700, c[1] - 700], [c[0] + 700, c[1] + 700]], S.room(el), 0.3, S.narrow ? 34 : 74),
-        now === true ? 0 : 1300,
-      );
+      return S.fit([...P, [c[0] - 700, c[1] - 700], [c[0] + 700, c[1] + 700]], S.room(el), 0.3, S.narrow ? 34 : 74);
     },
+    look = now => S.fly(frame(Q[i]), now === true ? 0 : 1300),
     R = p => 4 + Math.sqrt(p) * (S.narrow ? 5 : 8 * S.f);
   return {
     a: 0,
     dim: 0.8,
     enter(settled) {
-      if (!first) i = (i + 1) % Q.length;
+      i = next();
       first = false;
       t0 = performance.now() + (settled ? 1500 : 900);
       look();
     },
+    view: () => frame(Q[next()]),
     look,
     move(x, y) {
       const e = Q[i].q.map(e => [Math.hypot(S.X(e.d.x) - x, S.Y(e.d.y) - y), e]).sort((a, b) => a[0] - b[0])[0];

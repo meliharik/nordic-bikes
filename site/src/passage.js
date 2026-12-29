@@ -67,11 +67,18 @@ export class Passage {
     }
     return this.still;
   }
-  /** Painting takes a moment, so it is done while somebody reads the words beside the photo. The way on can then begin at once. */
+  /** Painting and measuring take a moment, so they are done while somebody reads the words beside the photo. The way on
+   *  can then begin at once. */
   rest(scene) {
+    const { S } = this,
+      next = S.scenes[S.scenes.indexOf(scene) + 1];
     clearTimeout(this.soon);
-    if (scene.photo && scene.way && !calm)
-      this.soon = setTimeout(() => !this.kind && this.S.now === scene && this.paint(scene), 700);
+    if (!scene.photo || !scene.way || calm) return;
+    this.soon = setTimeout(() => {
+      if (this.kind || S.now !== scene) return;
+      const { area } = this.paint(scene);
+      if (scene.way === 'streets') this.far(next.view(), area); // every map after a photo tells where it will be
+    }, 700);
   }
   /** Three slow pictures in a row, and from then on everything is painted with fewer points. */
   watch(ms) {
@@ -235,37 +242,46 @@ export class Passage {
     };
   }
 
-  /** The photo is seen through the streets of the map. First they are as wide as everything between them, then they
-   *  get narrower, the small ones faster than the main ones, until only the map is left. */
-  streets() {
-    const { S, area: a } = this,
-      k = S.narrow ? 0.8 : Math.min(0.55, 760 / S.W),
+  /** How far every point of the screen is from the next street, for a camera. Small streets count a little less. */
+  far(cam, a) {
+    const { S } = this,
+      key = [cam.x, cam.y, cam.k, S.W, S.H].join();
+    if (this.field?.key === key) return this.field;
+    const k = S.narrow ? 0.8 : Math.min(0.55, 760 / S.W),
       w = Math.ceil(S.W * k),
       h = Math.ceil(S.H * k),
-      mask = canvas(w, h),
-      m = mask.getContext('2d', { willReadFrequently: true }),
-      z = S.cam.k * k,
-      far = (path, line) => {
+      m = canvas(w, h).getContext('2d', { willReadFrequently: true }),
+      z = cam.k * k,
+      from = (path, line) => {
         m.setTransform(1, 0, 0, 1, 0, 0);
         m.clearRect(0, 0, w, h);
-        m.setTransform(z, 0, 0, z, k * (S.W / 2 - S.cam.x * S.cam.k), k * (S.H / 2 + S.cam.y * S.cam.k));
+        m.setTransform(z, 0, 0, z, k * (S.W / 2 - cam.x * cam.k), k * (S.H / 2 + cam.y * cam.k));
         m.strokeStyle = '#fff';
         m.lineWidth = line / z;
         m.stroke(path);
         return distance(m.getImageData(0, 0, w, h).data, w, h);
       },
       [main, small] = S.streets.kinds,
-      near = far(main, 1.4),
-      side = far(small, 1),
-      img = m.createImageData(w, h),
-      px = new Uint32Array(img.data.buffer);
+      near = from(main, 1.4),
+      side = from(small, 1);
     let top = 0;
     for (let y = 0, i = 0; y < h; y++)
       for (let x = 0; x < w; x++, i++) {
         near[i] = Math.min(near[i] / k, (side[i] / k) * 1.25 + 5, 95); // far from every street it all goes at once
         if (x / k > a.x && y / k > a.y && y / k < a.y + a.h && near[i] > top) top = near[i];
       }
-    m.setTransform(1, 0, 0, 1, 0, 0);
+    return (this.field = { key, near, top, w, h, k });
+  }
+
+  /** The photo is seen through the streets of the map. First they are as wide as everything between them, then they
+   *  get narrower, the small ones faster than the main ones, until only the map is left. */
+  streets() {
+    const { S, area: a } = this,
+      { near, top, w, h, k } = this.far(S.cam, a),
+      mask = canvas(w, h),
+      m = mask.getContext('2d'),
+      img = m.createImageData(w, h),
+      px = new Uint32Array(img.data.buffer);
     return p => {
       const q = step(p, 0, 0.84),
         width = q < 1 ? (top + 3) * Math.pow(1 - q, 2.6) + 1.1 * (1 - q) : -1,
