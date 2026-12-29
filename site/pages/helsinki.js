@@ -7,11 +7,11 @@ const HOURS = { dom: [0, 23], ticks: [0, 6, 9, 12, 16, 20], fmt: String, tip: cl
 
 // ---------- hero
 {
-  const hero = new Exposure($('.hero'), { seconds: 84, from: 0, layout: (w, H) => w > 900 ? [{ x: w * .26, y: 78, w: w * .72, h: H - 230 }] : [{ x: 12, y: 110, w: w - 24, h: H * .46 }] });
+  const hero = new Exposure($('.hero'), { seconds: 84, layout: (w, H) => w > 900 ? [{ x: w * .26, y: 78, w: w * .72, h: H - 230 }] : [{ x: 12, y: 110, w: w - 24, h: H * .46 }] });
   const [day, w] = await Promise.all([load('day_helsinki.json'), water]);
   const d = new Date(day.start.slice(0, 10) + 'T00:00Z');
   $('.hero .where').textContent = `Helsinki, ${DAYS[(d.getUTCDay() + 6) % 7]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}, the busiest day it ever had`;
-  hero.show([{ day, water: w, color: GOLD, marks: [], fade: .07 }]);
+  hero.show([{ day, water: w, color: GOLD, marks: [], open: 8.5, fade: .07 }]);
 }
 
 // ---------- diary

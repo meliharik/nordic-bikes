@@ -289,7 +289,7 @@ def tartu(R, P):
         "hills": hills,
         "trondheim_2023": trondheim,
         "transfer": R("transfer"),
-        "borrow": borrow_words(R("transfer")),
+        "borrow": borrow_words(R("transfer"), t["forecast"]["models"]),
         "head": lambda f: next(h for h in routes["heading"] if round(h["after"]) == f),
         "fc": t.get("forecast"),
     }
@@ -304,24 +304,47 @@ def tartu(R, P):
     return {"ctx": ctx, "pack": pack, "files": files}
 
 
-def borrow_words(T):
-    """What a model trained in other cities is worth in Tartu, in two sentences."""
+def borrow_words(T, ladder):
+    """What a model trained in other cities is worth in Tartu. The pattern is checked, the numbers are filled in."""
     if not T:
-        return ""
+        return {}
     row = {h["days"]: {k: v["r2"] * 100 for k, v in h["models"].items()} for h in T["histories"]}
-    a, z = min(row), max(row)
-    best = lambda d, kind: max(v for k, v in row[d].items() if k.startswith(kind))
-    gain = {d: best(d, "tuned") - row[d]["usual level"] for d in row}
-    t = f"So I let the model learn elsewhere, on millions of rides in Oslo, Bergen, Trondheim and Helsinki, and brought it to Tartu. With one day of local history it explains {best(a, 'borrowed'):.0f}% of the change where a model trained on that day alone explains {best(a, 'local'):.0f}% and the plain rule {row[a]['usual level']:.0f}%. "
-    t += (
-        f"With {z} days it is {best(z, 'tuned'):.0f}% after some tuning, against {row[z]['usual level']:.0f}% for the rule. "
-        + (
-            "What a city lacks in history it can borrow."
-            if min(gain.values()) > 0.5
-            else "Most of what can be borrowed is worth it only in the first days."
-        )
+    home, away, tuned = "local, two graphs", "borrowed, two graphs", "tuned, two graphs"
+    ahead = [
+        d for d in sorted(row) if all(row[e][away] > max(row[e][home], row[e]["usual level"]) for e in row if e >= d)
+    ]
+    z = max(row)
+    if not ahead or row[z][away] - max(row[z][home], row[z]["usual level"]) < 1:
+        raise SystemExit("Borrowing no longer wins in Tartu. The text about it needs a human.")
+    worse = sum(q[tuned] < q[away] for q in row.values()) >= len(row) - 1
+    names = {1: "one day", 2: "two days", 3: "three days", 7: "a week"}
+    gain = T["histories"][-1]["gain"]
+    home_by, rule_by = gain["borrowed against local"], gain["borrowed against usual level"]
+    if min(home_by[1], rule_by[1]) <= 0:
+        raise SystemExit("The gain from borrowing is no longer clear of chance. The text about it needs a human.")
+    note = (
+        f"One week of testing. With all {z} days its squared error is {home_by[0]:.0f}% lower than that of the network "
+        f"trained in Tartu (likely range {home_by[1]:.0f} to {home_by[2]:.0f}%) and {rule_by[0]:.0f}% lower than the "
+        f"usual level ({rule_by[1]:.0f} to {rule_by[2]:.0f}%)."
     )
-    return t
+    if min(row[1][home], row[2][home]) < 0:
+        note += " With one or two days, networks trained or tuned in Tartu do worse than a plain average and fall off the chart."
+    return {
+        "title": "The best model for Tartu has never been there"
+        if row[z][away] > max(v["r2"] for v in ladder.values()) * 100
+        else "Learning elsewhere beats a month at home",
+        "one": "So I let the same network learn elsewhere, on millions of rides in Oslo, Bergen, Trondheim and Helsinki, "
+        f"and then forecast Tartu without any training there. After {names[ahead[0]]} of local rides to look at, it "
+        "beats the plain rule and every network trained in Tartu.",
+        "two": f"With all {z} days before the test it explains {row[z][away]:.0f}% of the change, the rule "
+        f"{row[z]['usual level']:.0f}% and the network trained in Tartu {row[z][home]:.0f}%."
+        + (
+            " Extra training in Tartu made it worse, probably because a few weeks teach it the weather of just those weeks."
+            if worse
+            else ""
+        ),
+        "note": note,
+    }
 
 
 def r_(w):
@@ -412,6 +435,7 @@ def hub(R, P):
     }
     sure = lambda g: [NAMES5[k] for k in G if G[k][g][1] > 0]
     T = R("transfer")
+    doubts = doubt_words(R, F)
     ctx = {
         "C": C,
         "F": fc,
@@ -421,7 +445,9 @@ def hub(R, P):
         "sure": sure,
         "join": join,
         "total": sum(c["trips"] for c in C.values()),
-        "borrow": borrow_words(T),
+        "below": join([NAMES5[k] for k in FIVE if F[k]["models"]["same hour last week"]["r2"] < 0]),
+        "borrow": borrow_words(T, F["tartu"]["models"]),
+        "doubts": doubts,
         "lo": lambda g, i=0: min(v[g][i] for v in G.values()),
         "hi": lambda g, i=0: max(v[g][i] for v in G.values()),
         "tmin": lambda t: min(-curve(A[k]["weather"]["temp"], t) for k in FIVE if A[k].get("weather")),
@@ -432,13 +458,6 @@ def hub(R, P):
         files.update(lines(R, k, "day", "water", "graphs"))
     ctx.update(hub_words(C, fc, G, T))
     spread = [v for q in G.values() for g in ("first", "second", "streets") for v in q[g]] or [0, 1]
-    ys = [
-        max(0, v["r2"] * 100)
-        for h in (T or {"histories": []})["histories"]
-        for n, v in h["models"].items()
-        if "one graph" not in n
-    ] or [30, 60]
-    low, high = math.floor(min(ys) / 10) * 10, math.ceil(max(ys) / 10) * 10
     from build import CENTER
 
     return {
@@ -447,13 +466,60 @@ def hub(R, P):
             "five": C,
             "forecast": fc,
             "transfer": T,
+            "doubts": {k: v for k, v in doubts.items() if k != "luck"},
             "centers": CENTER,
             "gain_axis": [min(-1, math.floor(min(spread))), max(2, math.ceil(max(spread)))],
-            "transfer_axis": [low, high],
-            "transfer_ticks": list(range(low, high + 1, 10)),
         },
         "files": files,
     }
+
+
+def doubt_words(R, F):
+    """Three attempts to break the result that street details add nothing, and how much luck is in the rest."""
+    planted, reach, worth = R("doubt_planted_bergen"), R("doubt_reach_trondheim"), R("doubt_worth_helsinki")
+    if not (planted or reach or worth):
+        return {}
+    out = {}
+    if planted:
+        found = lambda n: 100 * (1 - planted["missed"][n][0])
+        out["planted"] = {
+            "erased": planted["erased"] * 100,
+            "habit": found("usual level"),
+            "blind": found("two graphs, streets hidden"),
+            "seeing": found("station and route graph"),
+            "sure": "" if planted["streets"][1] > 0 else ", and the difference could be chance",
+        }
+    if reach:
+        small = next(
+            q["squared"]
+            for q in F["trondheim"]["gain"]
+            if (q["better"], q["worse"]) == ("station and route graph", "station graph")
+        )
+        big, clear = reach["second"], reach["second"][1] > 0
+        out["reach"] = {
+            "routes": reach["routes"],
+            "coverage": reach["coverage"] * 100,
+            "before": F["trondheim"]["route_coverage"] * 100,
+            "oslo": F["oslo"]["route_coverage"] * 100,
+            "small": small,
+            "big": big,
+            "streets": reach["streets"],
+            "say": f"The gain moved from {small[0]:.1f}% to {big[0]:.1f}%"
+            + (", now clear of chance and still small." if clear else ", and chance alone could still make it."),
+        }
+    if worth:
+        out["worth"] = {
+            "effect": worth["effect"]["effect"],
+            "share": f"{worth['worth'][0]:.2f}",
+            "top": f"{worth['worth'][1]:.2f}",
+        }
+    two = "station and route graph"
+    luck = {k: (1 - f["ceiling"]) / (1 - f["models"][two]["r2"]) * 100 for k, f in F.items() if k != "tartu"}
+    out["luck"] = (
+        f"If riders decide independently of each other, {min(luck.values()):.0f} to {max(luck.values()):.0f}% of the "
+        "error that is left in the four cities with long records is the luck of single riders. No model can remove it."
+    )
+    return out
 
 
 def hub_words(C, F, G, T):
@@ -491,20 +557,12 @@ def hub_words(C, F, G, T):
     )
     un += f"In steady rain it is clear only in {join([NAMES5[k] for k in r])}." if r else ""
     title = "Training pays, the graphs hardly do"
-    bt = "A city can borrow a head start"
-    if T:
-        row = {h["days"]: {k: v["r2"] * 100 for k, v in h["models"].items()} for h in T["histories"]}
-        gain = [
-            max(v for k, v in q.items() if k.startswith(("borrowed", "tuned"))) - q["usual level"] for q in row.values()
-        ]
-        bt = "A city can borrow a head start" if max(gain) > 1 else "Borrowed knowledge does not travel well"
     return {
         "result_title": title,
         "result_one": one,
         "result_two": two,
         "placebo": pl,
         "unseen": un,
-        "borrow_title": bt,
     }
 
 

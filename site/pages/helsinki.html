@@ -147,7 +147,7 @@
       <h3 style="margin-bottom:14px">Days the model did not see coming</h3>
       <ul class="days">
         {% set d = on(h, "2018-04-03") %}
-        <li><time datetime="2018-04-03">3 April 2018</time><span class="x">{{ (d.ratio * 100 - 100)|chg }}</span><p>The first day of the season, under nine centimetres of fresh snow. {{ d.n|n0 }} people rode anyway.</p></li>
+        <li><time datetime="2018-04-03">3 April 2018</time><span class="x">{{ (d.ratio * 100 - 100)|chg }}</span><p>The first day of the season, under nine centimetres of fresh snow. There were {{ d.n|n0 }} rides anyway.</p></li>
         <li><time datetime="2019-06-06">6 June 2019</time><span class="x">{{ h.overview.busiest_n|n0 }} rides</span><p>The busiest day of all ten years, and the one at the top of this page. A clear Thursday at the start of the holidays, twenty degrees on average and little wind.</p></li>
         {% set d = on(h, "2020-03-29") %}
         <li><time datetime="2020-03-29">29 March 2020</time><span class="x">{{ (d.ratio * 100 - 100)|chg }}</span><p>First spring of the pandemic. For weeks every weekend beats the forecast by half or more. With everything closed, the bike was somewhere to go.</p></li>
@@ -291,7 +291,7 @@
       {% set fm = h.forecast.models %}
       <p>September and October are moody months. The plain habit of a stand explains {{ (fm["usual level"].r2 * 100)|size }} of the change, a model that also sees the weather and the last hours {{ (fm["boosted trees"].r2 * 100)|size }}.</p>
       <p>{{ fc_text }}</p>
-      <p>The dashed line marks the ceiling. A stand in Helsinki sees {{ h.forecast.mean|one }} rides an hour, so most of the change from hour to hour is one person deciding to ride or not. No model can know that.</p>
+      <p>The dashed line marks the ceiling. A stand in Helsinki sees {{ h.forecast.mean|one }} rides an hour, so {{ ((1 - h.forecast.ceiling) * 100)|n0 }}% of the change is single people deciding to ride or not. No model can know that.</p>
       <p>What the two graphs are, how they learn, and what they say about bike lanes is on the <a href="{{ SITES.hub }}#graphs">page about all five cities</a>.</p>
     </div>
     <figure>

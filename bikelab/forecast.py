@@ -176,12 +176,13 @@ def sample(A, B, preds, te, days=10):
     return out
 
 
-def transfer(sources, target, data, ctx, log=print, seeds=SEEDS, histories=(1, 2, 3, 7, 14), steps=2400):
+def transfer(sources, target, data, ctx, log=print, seeds=SEEDS, histories=(1, 2, 3, 7, 14, 24), steps=2400, nets=None):
     """Can a city with a few days of data borrow a model trained elsewhere?
 
     Local: trained on the target's own short history. Borrowed: trained on other cities, never on the target.
     Tuned: borrowed, then a few careful steps on the short history. All of them start from the same usual
-    level, which keeps learning every night from the target's own finished days.
+    level, which keeps learning every night from the target's own finished days. `nets` can hold networks
+    from an earlier round, by number of graphs and seed.
     """
     t0 = time.time()
     say = lambda s: log(f"  transfer: {s} ({time.time() - t0:.0f} s)")
@@ -193,9 +194,11 @@ def transfer(sources, target, data, ctx, log=print, seeds=SEEDS, histories=(1, 2
     prior = prior / max(prior[np.tile(X.open_hour, 2)].mean(), 1e-9)
     H, first_test = len(X.Y), X.test_from // 24
     say(f"{len(src)} source cities, target {target} with {X.N} stations")
-    nets = {}
+    nets = {} if nets is None else nets
     for g in (1, 2):
         for s in seeds:
+            if (g, s) in nets:
+                continue
             nets[g, s] = G.fit(
                 [(b, (0, b.P.val_from), (b.P.val_from, b.P.test_from)) for b in SB], g, "real", s, steps
             )[0]
@@ -206,7 +209,8 @@ def transfer(sources, target, data, ctx, log=print, seeds=SEEDS, histories=(1, 2
         te = B.samples(X.test_from, H)
         _, _, _, y, m = B.make(te)
         a, cut = X.test_from - days * 24, X.test_from - max(5, days * 24 // 5)
-        row = {"days": days, "models": {"usual level": G.errors(B.mu[te[:, 2]], y, m, te)}}
+        usual = B.mu[te[:, 2]]
+        row = {"days": days, "models": {"usual level": G.errors(usual, y, m, te)}}
         for g, name in ((1, "one graph"), (2, "two graphs")):
             res = {k: [] for k in ("local", "borrowed", "tuned")}
             C1 = [G.city_tensors(X)]
@@ -239,6 +243,11 @@ def transfer(sources, target, data, ctx, log=print, seeds=SEEDS, histories=(1, 2
                     **G.errors(np.mean(p, 0), y, m, te),
                     "each_seed": [G.errors(q, y, m, te)["r2"] for q in p],
                 }
+        foreign = np.mean(res["borrowed"], 0)  # two graphs
+        row["gain"] = {
+            "borrowed against usual level": paired(foreign, usual, y, m, te),
+            "borrowed against local": paired(foreign, np.mean(res["local"], 0), y, m, te),
+        }
         out["histories"].append(row)
         out["ceiling"] = G.ceiling(y, m)
         say(f"{days} days: " + ", ".join(f"{k} {v['r2']:.3f}" for k, v in row["models"].items()))

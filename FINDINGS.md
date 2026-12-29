@@ -94,12 +94,38 @@ Even there the effect is small. For new stands it is clear only in Oslo, where l
 
 *Chart: Riders kept in steady rain with more lanes around*
 
+## I tried to prove myself wrong
+
+A test that finds nothing may simply be blind. So before believing it I tried to break it in three ways.
+
+*Chart: Plant an effect that only streets explain*
+
+I went through the rides of Bergen and erased 20% of them: in rain, a ride vanished with a chance equal to the share of its way without a bike lane. A network that has never seen a street found 85% of that rule on its own, from the last hours and the surroundings of each stand. With the street details it found 88%, and the difference could be chance.
+
+*Chart: Give the second graph more routes*
+
+It holds the 600 busiest routes of a city. In Trondheim they carry 43% of the rides, in Oslo only 11%. So I gave Trondheim 2,400 routes, enough for 85% of its rides. The gain moved from 0.1% to 0.2%, and chance alone could still make it.
+
+*Chart: Ask what the real effect is worth*
+
+The clearest street effect in all rides is small: in Helsinki's steady rain, stands with more lanes around keep 2.7% more riders per step. A forecast that knew this exactly would lower its squared error by 0.03%, at the upper end of the likely range by 0.07%.
+
+*Chart: What is left to win*
+
+## The best model for Tartu has never been there
+
+Tartu has published one month. So I let the same network learn elsewhere, on millions of rides in Oslo, Bergen, Trondheim and Helsinki, and then forecast Tartu without any training there. After three days of local rides to look at, it beats the plain rule and every network trained in Tartu.
+
+With all 24 days before the test it explains 59% of the change, the rule 56% and the network trained in Tartu 55%. Extra training in Tartu made it worse, probably because a few weeks teach it the weather of just those weeks.
+
+*Chart: Forecast for the last week of July in Tartu, by days of local history*
+
 ## What I take into the thesis
 
 * **Beat a habit that learns.** A stand's usual level, refreshed every night, is a strong opponent. A model that only wins against last week's numbers has not shown much yet.
-* **Hide the streets, then shuffle them.** If the forecast does not get worse, the model was not using them. A second graph can help just by being a second graph.
+* **Hide the streets, shuffle them, plant them.** If the forecast does not get worse without them, the model was not using them. If a planted effect goes unnoticed, the test was blind.
 * **Ask where history cannot answer.** New stands, new lanes and bad weather are the places where street information has a chance to matter.
-* **One month is short.** For Tartu alone, a longer record or knowledge borrowed from other cities is worth more than a bigger model.
+* **Borrow before training.** One month of Tartu is too short to train on. A network that learned in four other cities did better there than the ones trained at home.
 
 ## How it was made
 
@@ -404,3 +430,48 @@ Explained difference between stands the model has never seen, as one kind of kno
 | the streets | 37.5% | 21.3% | 10.4% | 75.6% | 30.5% |
 | the streets, shuffled | 34.5% | 20.2% | 13.0% | 75.0% | 29.7% |
 | added by the streets, points | +2.6 (+0.4 to +4.9) | +1.3 (−0.4 to +3.0) | −2.6 (−4.3 to −1.1) | +0.3 (−0.1 to +0.8) | +0.6 (−1.0 to +2.2) |
+
+### Tartu with a borrowed network
+
+Explained change in the last week of July, by days of local history. All networks use both graphs.
+
+| Days | Usual level | Trained in Tartu | Trained elsewhere | Elsewhere, then tuned |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 28.1% | below zero | 25.1% | below zero |
+| 2 | 45.0% | below zero | 26.8% | below zero |
+| 3 | 47.3% | 51.6% | 55.3% | 33.1% |
+| 7 | 51.8% | 51.9% | 58.0% | 55.3% |
+| 14 | 54.7% | 54.4% | 58.9% | 57.4% |
+| 24 | 56.3% | 54.7% | 59.4% | 58.5% |
+
+Squared error saved by the network trained elsewhere, with the 95 percent range from drawing the seven test days again:
+
+| Days | Against the usual level | Against the network trained in Tartu |
+| --- | ---: | ---: |
+| 3 | +15.2% (+5.9% to +26.1%) | +7.6% (+0.5% to +16.0%) |
+| 7 | +12.7% (+3.0% to +24.8%) | +12.6% (+5.0% to +20.6%) |
+| 14 | +9.3% (−0.4% to +19.8%) | +9.9% (+2.3% to +17.4%) |
+| 24 | +7.2% (+1.6% to +14.1%) | +10.4% (+1.5% to +18.0%) |
+
+### A planted effect in Bergen
+
+20.1% of the rides erased. Share of the rule that each forecast found, with the 95 percent margin:
+
+|  |  |
+| --- | ---: |
+| usual level | 17% ± 4 |
+| two graphs, streets hidden | 85% ± 4 |
+| station and route graph | 88% ± 4 |
+
+### A larger second graph in Trondheim
+
+2,400 routes carry 85% of the rides. Reduction of the squared error:
+
+|  |  |
+| --- | ---: |
+| second graph against the first alone | +0.21% (−0.05% to +0.49%) |
+| street details shown against hidden | +0.01% (0.00% to +0.01%) |
+
+### The worth of the clearest street effect
+
+In steady rain a stand in Helsinki keeps 2.7% more riders for every step more of cycling infrastructure around it (0.8 to 4.5%). A forecast that knew it exactly would lower its squared error by 0.027%, at the upper end of the range by 0.073%.

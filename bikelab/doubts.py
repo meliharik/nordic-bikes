@@ -1,7 +1,7 @@
 """Could the forecasting test have missed the streets? Three ways to doubt a result that says nothing is there.
 
 reach    The second graph holds only the busiest routes. What if it holds nearly all rides?
-planted  Erase rides in a way that only the street details explain. Does the network find it?
+planted  Erase rides by a rule that only streets explain. How much of it does a network find, with and without them?
 worth    Take the clearest street effect found in real rides. What would it be worth to a forecast that knew it?
 
 python -m bikelab.doubts reach trondheim --data data --context context --out results
@@ -66,26 +66,38 @@ def bare(routes):
     return p
 
 
+def missed(p, y, m, z):
+    """What a forecast still misses of a known effect z on the log scale: one means all of it, zero nothing."""
+    a = b = 0.0
+    Z = np.broadcast_to(z, p.shape)
+    for _ in range(40):  # Newton steps of a Poisson regression with the forecast as offset
+        q = p * np.exp(a + b * Z) * m
+        r = y * m - q
+        h = np.array([[q.sum(), (q * Z).sum()], [(q * Z).sum(), (q * Z * Z).sum()]])
+        step = np.linalg.solve(h, [r.sum(), (r * Z).sum()])
+        a, b = a + step[0], b + step[1]
+    return [float(b), float(1.96 * np.sqrt(np.linalg.inv(h)[1, 1]))]
+
+
 def planted(key, data, ctx, say):
     whole = panel(key, data, ctx, extra=True)
     A = panel(key, data, ctx, change=erase)
     say(f"{1 - A.Y.sum() / whole.Y.sum():.1%} of the rides erased")
     B, te, y, m, p = contest(A, [(TWO, 2, "real"), (HIDDEN, 2, "none")], say)
-    # what a forecast gains if it knows for every stand how many of its rides the rain erases
+    # the share of its rides that every stand loses in rain, known because the rule is mine
     keep = [whole.sid.tolist().index(s) for s in A.sid]
-    lost = (whole.T * bare(whole.routes)[np.ix_(whole.sid, whole.sid)]).sum(1)[keep] / whole.T.sum(1)[keep]
-    mean = np.average(lost, weights=whole.T.sum(1)[keep])
+    trips = whole.T.sum(1)[keep]
+    lost = (whole.T * bare(whole.routes)[np.ix_(whole.sid, whole.sid)]).sum(1)[keep] / trips
+    z = np.log((1 - lost) / (1 - np.average(lost, weights=trips)))
     rain = A.G[te[:, 2], 9] > 0
-    usual = G.usual_level(whole)[0][te[:, 2]][:, keep]
-    known = ((usual * (lost - mean)) ** 2 * m)[rain].sum() / (((p[HIDDEN] - y) ** 2) * m).sum() * 100
+    p["usual level"] = B.mu[te[:, 2]]
     return {
         "city": key,
         "erased": float(1 - A.Y.sum() / whole.Y.sum()),
         "rain_hours": float(rain.mean()),
-        "spread": [float(np.quantile(lost, q)) for q in (0.1, 0.5, 0.9)],
+        "lost": [float(np.quantile(lost, q)) for q in (0.1, 0.5, 0.9)],
+        "missed": {n: missed(p[n][rain], y[rain], m[rain], z) for n in ("usual level", HIDDEN, TWO)},
         "streets": paired(p[TWO], p[HIDDEN], y, m, te),
-        "streets_in_rain": paired(p[TWO][rain], p[HIDDEN][rain], y[rain], m[rain], te[rain]),
-        "known": float(known),
     }
 
 

@@ -1,4 +1,4 @@
-import { $, h, s, load, whenNear, num, pct, signed, clock, lines, barRows, dotRows, partRows, week, pick, legend, tip, untip, stationMap, decode, place, Exposure, chrome, COLOR, NAME, INK, esc } from './site.js';
+import { $, h, s, load, whenNear, num, pct, signed, clock, lines, borrowing, barRows, dotRows, partRows, week, pick, legend, tip, untip, stationMap, decode, place, Exposure, chrome, COLOR, NAME, INK, esc } from './site.js';
 
 const D = await load('page.json'), C = D.five, F = D.forecast, FIVE = ['oslo', 'bergen', 'trondheim', 'helsinki', 'tartu'], FOUR = FIVE.filter(k => C[k].temp), HAVE = FIVE.filter(k => F[k]);
 chrome();
@@ -16,12 +16,12 @@ const keys = ks => ks.map(k => ({ name: NAME[k], color: COLOR[k] })), by = (ks, 
     labels[i].style.cssText += `;left:${q.x}px;top:${q.y + (wide ? -14 : -18) - (wide && k === 'bergen' ? 24 : 0)}px`;
     return q;
   });
-  const hero = new Exposure($('.hero'), { seconds: 90, from: 0, layout }), START = 4;
+  const hero = new Exposure($('.hero'), { seconds: 90, layout }), START = 4;
   const days = await Promise.all(order.map(k => load(`day_${k}.json`))), sea = await Promise.all(order.map(k => water[k]));
   hero.show(days.map((d, i) => {
     const late = +d.start.slice(11, 13) - START, trips = d.trips.slice();
     for (let j = 0; j < trips.length; j += 5) trips[j] += late * 3600;
-    return { day: { ...d, trips, start: d.start.slice(0, 10) + ' 04:00', hours: d.hours + late }, water: sea[i], color: order[i] === 'tartu' ? '#cfd3d8' : COLOR[order[i]], marks: [], fade: { oslo: .042, bergen: .034, trondheim: .045, helsinki: .04, tartu: .05 }[order[i]], glow: .26 };
+    return { day: { ...d, trips, start: d.start.slice(0, 10) + ' 04:00', hours: d.hours + late }, water: sea[i], color: order[i] === 'tartu' ? '#cfd3d8' : COLOR[order[i]], marks: [], open: 9, fade: { oslo: .042, bergen: .034, trondheim: .045, helsinki: .04, tartu: .05 }[order[i]], glow: .26 };
   }));
   $('.hero .where').textContent = 'Five real days, all drawn at the same hour. In Tartu the lines are GPS tracks.';
 }
@@ -103,14 +103,19 @@ if ($('#ladder')) {
   barRows($('#rainlane'), by(FIVE.filter(k => C[k].rain_lane), c => range(c.rain_lane)), { min: -5, max: 9, fmt: v => pct(v, 1), name: '24%' });
 }
 
-// ---------- what is left
+// ---------- three attempts to break the result, and what is left
+if ($('#planted')) {
+  const q = D.doubts.planted;
+  barRows($('#planted'), [['Usual level', q.habit, '#8f8f8c'], ['Network, streets hidden', q.blind, INK], ['Network, streets shown', q.seeing, COLOR.bergen]].map(([name, v, color]) => ({ name, v, color, tip: `<b>${name}</b><br>${num(v)}% of the planted effect found` })), { min: 0, max: 100, fmt: v => num(v) + '%', name: '46%', val: '52px' });
+}
+if ($('#reach')) {
+  const q = D.doubts.reach;
+  barRows($('#reach'), [{ name: '600 routes', note: `${num(q.before)}% of rides`, ...range(q.small) }, { name: `${num(q.routes)} routes`, note: `${num(q.coverage)}% of rides`, ...range(q.big) }], { color: COLOR.trondheim, min: Math.min(-1, Math.floor(Math.min(q.small[1], q.big[1]))), max: Math.max(1, Math.ceil(Math.max(q.small[2], q.big[2]))), fmt: v => pct(v, 1), name: '36%', val: '60px' });
+}
 if ($('#rest')) {
   const both = 'station and route graph';
-  partRows($('#rest'), HAVE.map(k => { const f = F[k], a = f.models['usual level'].r2, b = Math.max(a, f.models[both].r2); return { name: NAME[k], color: COLOR[k], parts: [a, b - a, f.ceiling - b, 100 - f.ceiling], say: num(f.ceiling - b) + '%' }; }), [{ name: 'Habit of the stand', shade: 1 }, { name: 'Added by training', shade: .55 }, { name: 'Still to win', color: '#8f8f8c' }, { name: 'Luck of single riders', color: '#242423', key: '#4a4a48' }]);
+  partRows($('#rest'), HAVE.map(k => { const f = F[k], a = f.models['usual level'].r2, b = Math.max(a, f.models[both].r2); return { name: NAME[k], color: COLOR[k], parts: [a, b - a, f.ceiling - b, 100 - f.ceiling], say: num(f.ceiling - b) + '% left' }; }), [{ name: 'Usual level of the stand', shade: 1 }, { name: 'Added by training', shade: .55 }, { name: 'Still to win', color: '#b9b9b6', open: true }, { name: 'Luck of single riders', color: '#242423', key: '#4a4a48' }]);
 }
 
 // ---------- borrowing
-if ($('#transfer') && D.transfer) {
-  const H = D.transfer.histories, x = H.map(q => q.days), g = k => H.map(q => q.models[k] ? Math.max(0, q.models[k].r2 * 100) : null);
-  lines($('#transfer'), { right: 156, series: [{ name: 'Usual level', color: '#8f8f8c', dash: true, x, y: g('usual level') }, { name: 'Trained on Tartu', color: COLOR.oslo, x, y: g('local, two graphs'), dots: true }, { name: 'Trained elsewhere', color: COLOR.helsinki, x, y: g('borrowed, two graphs'), dots: true }, { name: 'Elsewhere, then tuned', color: INK, x, y: g('tuned, two graphs'), dots: true }], x: { dom: [0, 15], ticks: [1, 3, 7, 14], fmt: v => v === 1 ? '1 day' : v + ' days', tip: v => `${v} ${v === 1 ? 'day' : 'days'} of history`, label: 'Days of history in Tartu' }, y: { dom: D.transfer_axis, ticks: D.transfer_ticks, fmt: v => v + '%', tip: v => num(v, 1) + '%', base: D.transfer_axis[0] } });
-}
+if ($('#transfer') && D.transfer) borrowing($('#transfer'), D.transfer);

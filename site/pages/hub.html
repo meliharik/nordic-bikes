@@ -121,7 +121,7 @@
     <figure>
       <h3>Share of the change between hours and stands that each forecast explains</h3>
       <div id="ladder"></div>
-      <figcaption>Average over 1, 3, 6 and 24 hours ahead.</figcaption>
+      <figcaption>Average over 1, 3, 6 and 24 hours ahead.{% if below %} In {{ below }} last week's number does worse than a plain average, so its dot sits at zero.{% endif %}</figcaption>
     </figure>
   </div>
   <figure>
@@ -148,14 +148,52 @@
 </section>
 {% endif %}
 
+{% if doubts %}
+<section class="part" id="doubts">
+  <div class="lead">
+    <h2>I tried to prove myself wrong</h2>
+    <p>A test that finds nothing may simply be blind. So before believing it I tried to break it in three ways.</p>
+  </div>
+  <div class="three">
+    {% if doubts.planted %}
+    <figure>
+      <h3>Plant an effect that only streets explain</h3>
+      <p>I went through the rides of Bergen and erased {{ doubts.planted.erased|n0 }}% of them: in rain, a ride vanished with a chance equal to the share of its way without a bike lane. A network that has never seen a street found {{ doubts.planted.blind|n0 }}% of that rule on its own, from the last hours and the surroundings of each stand. With the street details it found {{ doubts.planted.seeing|n0 }}%{{ doubts.planted.sure }}.</p>
+      <div id="planted"></div>
+    </figure>
+    {% endif %}
+    {% if doubts.reach %}
+    <figure>
+      <h3>Give the second graph more routes</h3>
+      <p>It holds the 600 busiest routes of a city. In Trondheim they carry {{ doubts.reach.before|n0 }}% of the rides, in Oslo only {{ doubts.reach.oslo|n0 }}%. So I gave Trondheim {{ doubts.reach.routes|n0 }} routes, enough for {{ doubts.reach.coverage|n0 }}% of its rides. {{ doubts.reach.say }}</p>
+      <div id="reach"></div>
+    </figure>
+    {% endif %}
+    {% if doubts.worth %}
+    <figure>
+      <h3>Ask what the real effect is worth</h3>
+      <p>The clearest street effect in all rides is small: in Helsinki's steady rain, stands with more lanes around keep {{ doubts.worth.effect|one }}% more riders per step. A forecast that knew this exactly would lower its squared error by {{ doubts.worth.share }}%, at the upper end of the likely range by {{ doubts.worth.top }}%.</p>
+    </figure>
+    {% endif %}
+  </div>
+  <figure>
+    <h3>What is left to win</h3>
+    <p class="sub">Change between hours and stands, split by who can explain it.</p>
+    <div id="rest" style="max-width:1000px"></div>
+    <figcaption>{{ doubts.luck }}</figcaption>
+  </figure>
+</section>
+{% endif %}
+
 {% if T %}
 <section class="part" id="borrow">
   <div class="split">
     <div class="words">
-      <h2>{{ borrow_title }}</h2>
-      <p>Tartu has published one month. {{ borrow }}</p>
+      <h2>{{ borrow.title }}</h2>
+      <p>Tartu has published one month. {{ borrow.one }}</p>
+      <p>{{ borrow.two }}</p>
     </div>
-    <figure><h3>Forecast for the last week of July in Tartu, by days of local history</h3><div class="plot" id="transfer"></div></figure>
+    <figure><h3>Forecast for the last week of July in Tartu, by days of local history</h3><div class="plot" id="transfer"></div>{% if borrow.note %}<figcaption>{{ borrow.note }}</figcaption>{% endif %}</figure>
   </div>
 </section>
 {% endif %}
@@ -165,9 +203,9 @@
     <div class="words"><h2>What I take into the thesis</h2></div>
     <ul class="notes">
       <li><strong>Beat a habit that learns.</strong> A stand's usual level, refreshed every night, is a strong opponent. A model that only wins against last week's numbers has not shown much yet.</li>
-      <li><strong>Hide the streets, then shuffle them.</strong> If the forecast does not get worse, the model was not using them. A second graph can help just by being a second graph.</li>
+      <li><strong>Hide the streets, shuffle them, plant them.</strong> If the forecast does not get worse without them, the model was not using them. If a planted effect goes unnoticed, the test was blind.</li>
       <li><strong>Ask where history cannot answer.</strong> New stands, new lanes and bad weather are the places where street information has a chance to matter.</li>
-      <li><strong>One month is short.</strong> For Tartu alone, a longer record or knowledge borrowed from other cities is worth more than a bigger model.</li>
+      <li><strong>Borrow before training.</strong> One month of Tartu is too short to train on. A network that learned in four other cities did better there than the ones trained at home.</li>
     </ul>
   </div>
 </section>

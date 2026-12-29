@@ -19,7 +19,8 @@ This repository holds what they share: the Python package `bikelab`, the weather
 * **Four cities, one thermometer.** From 15 degrees down to 5, Oslo, Bergen, Trondheim and Helsinki each lose between 25 and 30 percent of their rides.
 * **In every city the lane wins.** At the same distance, a route with cycling infrastructure all the way draws between 26 percent (Trondheim) and 102 percent (Helsinki) more rides than one without. In none of the five cities does the range touch zero.
 * **The past already knows the street.** For stands with a history, neither graph matters: they change the squared error by less than 0.4 percent in Oslo, Bergen, Trondheim and Helsinki, and hiding the street details by less than 0.1 percent. Streets decide where people ride, not how tomorrow differs from today.
-* **One month is short.** In Tartu no trained model beats the plain habit of a stand.
+* **I tried to break that result.** I erased 20 percent of Bergen's rides by a rule that only streets explain. A network that has never seen a street found 85 percent of the rule on its own, with the street details it was 88. The clearest street effect in real rides, lanes in Helsinki's rain, would lower a forecast's error by 0.03 percent if it were known exactly.
+* **The best model for Tartu has never been there.** One month is too short to train on: no network trained in Tartu beats the plain habit of a stand. A network trained on the four other cities does. With 24 days of local rides to look at it explains 59 percent of the change, the habit 56, the network trained in Tartu 55.
 
 ## The two graph experiment
 
@@ -57,18 +58,49 @@ Everything is scored on the last five weeks of each city (the last week in Tartu
 | `stories`, `crowds`, `eta`, `newcomers`, `extras` | Football nights, strikes, price rules, sudden crowds, ride times, stands without a past |
 | `destination` | Where is this bike going? |
 | `twograph`, `forecast` | How many bikes will leave each stand? One graph, two graphs, placebos, borrowing a city |
+| `doubts` | Three attempts to break the result: a planted effect, a larger second graph, the worth of the real effect |
 | `exposure` | One real day of rides as lines for the drawing at the top of the pages |
 | `run` | All of it, step by step |
 
 ```bash
-pip install "bikelab[learn] @ git+https://github.com/meliharik/nordic-bikes"
+git clone https://github.com/meliharik/nordic-bikes && cd nordic-bikes
+pip install -e ".[learn,site]"
 
 python -m bikelab.sources norway data
 python -m bikelab.run trondheim --data data --context context --out results
 python site/build.py --only hub --results results --out docs
 ```
 
+The page needs the results of all five cities (they are in `results/`) and four experiments that are not part of a city's own set:
+
+```bash
+python -m bikelab.forecast transfer --data data --context context --out results
+python -m bikelab.doubts planted bergen --data data --context context --out results
+python -m bikelab.doubts reach trondheim --data data --context context --out results
+python -m bikelab.doubts worth helsinki --data data --context context --out results
+```
+
 Trondheim is the city to start with: 1.5 million rides, a few minutes for everything except the forecast. Helsinki needs 8 GB of memory. Tests run with `pytest`.
+
+## Which method answers what
+
+| Question | Method |
+| --- | --- |
+| Temperature, rain over a day, holidays | Poisson regression with smooth curves and an own level for every half month |
+| An hour of rain | Every rainy hour against dry hours at the same time of the week nearby |
+| Distance, lanes, main roads, hills | Gravity model with an own size for every origin and every destination |
+| What kind of stand is this? | K means on the hourly rhythm |
+| Why is this stand busy? | Ridge regression on its surroundings, scored on stands it has not seen |
+| Which rides wander? | A mixture of two bell curves on real against expected time |
+| Sudden crowds, new neighbours, strikes | Each hour or stand against its own past and against stands further away |
+| GPS to streets, Tartu | Cheapest connection through the streets near the points |
+| Which streets, Tartu | Learned street prices, boosted trees that choose among ten paths, a turn by turn model |
+| Where to, while riding, Tartu | A small neural network on the path so far |
+| Where to, at the start | Tables of habit, then a neural network with an own description of every stand |
+| How long | Boosted trees |
+| How many bikes, hour by hour | Boosted trees and neural networks without a graph, with one, with two |
+| A stand without a past | Ridge regression and random trees on hidden stands |
+| How sure is that? | Whole days drawn again and again, placebos, a planted effect |
 
 ## What to keep in mind
 

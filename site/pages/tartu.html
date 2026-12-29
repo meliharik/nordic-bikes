@@ -160,13 +160,14 @@
   <div class="split">
     <div class="words">
       <h2>One month is not enough to learn a city</h2>
-      <p>My thesis asks whether knowing the streets helps to forecast how many bikes will leave each stand of Tartu. With three weeks to learn from, no trained model beats a plain rule: what this stand usually does at this hour, refreshed every night. The models learn the weather of particular days and mistake it for a law.</p>
-      {% if transfer %}<p>{{ borrow }}</p>{% endif %}
+      <p>My thesis asks whether knowing the streets helps to forecast how many bikes will leave each stand of Tartu. With three weeks to learn from, no trained model beats a plain rule: what this stand usually does at this hour, refreshed every night. My reading: the models learn the weather of particular days and mistake it for a law.</p>
+      {% if transfer %}<p>{{ borrow.one }}</p>
+      <p>{{ borrow.two }}</p>{% endif %}
       <p>How the two graphs work, and what they found with years of data, is on the <a href="{{ SITES.hub }}#graphs">page about all five cities</a>.</p>
     </div>
     <div>
       <figure><h3>Explained change between hours and stations, last week of July</h3><div id="ladder"></div><figcaption>The dashed line is the ceiling: {{ (fc.ceiling * 100)|size }}. The rest is the luck of single riders.</figcaption></figure>
-      {% if transfer %}<figure style="margin-top:56px"><h3>The same forecast with little history</h3><div class="plot" id="transfer"></div></figure>{% endif %}
+      {% if transfer %}<figure style="margin-top:56px"><h3>The same forecast with little history</h3><div class="plot" id="transfer"></div>{% if borrow.note %}<figcaption>{{ borrow.note }}</figcaption>{% endif %}</figure>{% endif %}
     </div>
   </div>
 </section>

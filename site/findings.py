@@ -263,6 +263,56 @@ def numbers(keys, load):
         "Explained difference between stands the model has never seen, as one kind of knowledge after another is added.",
         table(rows, [""] + name),
     ]
+    T = load("transfer")
+    band = lambda v, d=1: f"{sign(v[0], d)} ({sign(v[1], d)} to {sign(v[2], d)})"
+    if T:
+        models = {
+            "usual level": "Usual level",
+            "local, two graphs": "Trained in Tartu",
+            "borrowed, two graphs": "Trained elsewhere",
+            "tuned, two graphs": "Elsewhere, then tuned",
+        }
+        cell = lambda h, m: "below zero" if h["models"][m]["r2"] < 0 else share(h["models"][m]["r2"] * 100)
+        out += [
+            "### Tartu with a borrowed network",
+            "Explained change in the last week of July, by days of local history. All networks use both graphs.",
+            table(
+                [[str(h["days"])] + [cell(h, m) for m in models] for h in T["histories"]], ["Days", *models.values()]
+            ),
+            "Squared error saved by the network trained elsewhere, with the 95 percent range from drawing the seven test days again:",
+            table(
+                [
+                    [str(h["days"])] + [band(h["gain"][f"borrowed against {q}"]) for q in ("usual level", "local")]
+                    for h in T["histories"]
+                    if h["models"]["local, two graphs"]["r2"] > 0
+                ],
+                ["Days", "Against the usual level", "Against the network trained in Tartu"],
+            ),
+        ]
+    planted, reach, worth = (load(f"doubt_{n}") for n in ("planted_bergen", "reach_trondheim", "worth_helsinki"))
+    if planted:
+        out += [
+            "### A planted effect in Bergen",
+            f"{planted['erased'] * 100:.1f}% of the rides erased. Share of the rule that each forecast found, with the 95 percent margin:",
+            table([[n, f"{100 * (1 - v[0]):.0f}% ± {100 * v[1]:.0f}"] for n, v in planted["missed"].items()]),
+        ]
+    if reach:
+        out += [
+            "### A larger second graph in Trondheim",
+            f"{reach['routes']:,} routes carry {reach['coverage'] * 100:.0f}% of the rides. Reduction of the squared error:",
+            table(
+                [
+                    ["second graph against the first alone", band(reach["second"], 2)],
+                    ["street details shown against hidden", band(reach["streets"], 2)],
+                ]
+            ),
+        ]
+    if worth:
+        e = worth["effect"]
+        out += [
+            "### The worth of the clearest street effect",
+            f"In steady rain a stand in Helsinki keeps {e['effect']:.1f}% more riders for every step more of cycling infrastructure around it ({e['lo']:.1f} to {e['hi']:.1f}%). A forecast that knew it exactly would lower its squared error by {worth['worth'][0]:.3f}%, at the upper end of the range by {worth['worth'][1]:.3f}%.",
+        ]
     return "\n\n".join(out)
 
 

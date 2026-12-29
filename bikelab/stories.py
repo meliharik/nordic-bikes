@@ -5,7 +5,7 @@ import pandas as pd
 
 from .util import day_number
 
-NORWAY_MATCHES = [  # kick off in Oslo time, sources are listed in the Norway README
+NORWAY_MATCHES = [  # kick off in Oslo time, sources are linked at the end of the Norway page
     ("Iraq", "2026-06-17 00:00", "4 : 1", 2.0),
     ("Senegal", "2026-06-23 02:00", "3 : 2", 2.0),
     ("France", "2026-06-26 21:00", "1 : 4", 2.0),

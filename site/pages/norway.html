@@ -303,8 +303,10 @@
   <div class="split">
     <div class="words">
       <h2>Two graphs, hardly a difference</h2>
+      {% set part = namespace(low=[], high=[]) %}{% for c in (o, b, t) %}{% set part.low = part.low + [c.forecast.models["usual level"].r2 * 100] %}{% set part.high = part.high + [c.forecast.models["boosted trees"].r2 * 100] %}{% endfor %}
+      <p>What a stand usually does at this hour explains {{ part.low|min|n0 }} to {{ part.low|max|n0 }}% of the change. A model that also sees the weather and the last hours explains {{ part.high|min|n0 }} to {{ part.high|max|n0 }}%.</p>
       <p>{{ fc_text }}</p>
-      <p>The dashed line marks the ceiling. A stand in Trondheim sees {{ t.forecast.mean|one }} rides an hour, so most of the change from hour to hour is one person deciding to ride or not. No model can know that.</p>
+      <p>The dashed line marks the ceiling. A stand in Trondheim sees {{ t.forecast.mean|one }} rides an hour, so {{ ((1 - t.forecast.ceiling) * 100)|n0 }}% of the change is single people deciding to ride or not. No model can know that.</p>
       <p>What the two graphs are, how they learn, and what they say about bike lanes is on the <a href="{{ SITES.hub }}#graphs">page about all five cities</a>.</p>
     </div>
     <figure>
