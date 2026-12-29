@@ -1,4 +1,4 @@
-import { $, Line, YOU, MACHINE, REAL, GREY, calm, clamp, mix, ease, num, tip } from '../lib.js';
+import { $, Line, YOU, MACHINE, REAL, GREY, WEEK, calm, clamp, mix, ease, num, tip } from '../lib.js';
 import { Chart, nice } from '../chart.js';
 import { chart, columns } from './common.js';
 
@@ -354,6 +354,251 @@ export function fall(S, D) {
     {
       text: 'Rides in each year, when 2019 is 100',
       read: i => `<b>${xs[i]}</b><br>${Q.map(q => `${q[0]} ${num(q[1][i][2])} rides`).join('<br>')}`,
+    },
+  );
+}
+
+/** Norway: which rides disappeared, by distance, in all three cities. */
+export function hops(S, D) {
+  const el = $('#hops'),
+    Q = D.hops,
+    N = Q[0][1].length,
+    C = [REAL, '#a9acb3', '#6d7078'],
+    of = i => Q[i][1].map((b, k) => [k, b[2]]),
+    km = v => num(v, v % 1 ? ((v * 10) % 1 ? 2 : 1) : 0),
+    name = (k, n) => {
+      const [a, b] = Q[0][1][k];
+      if (!k) return n ? '<0.8' : 'under\n0.75 km';
+      if (k === N - 1) return n ? '>5' : 'over\n5 km';
+      return n ? num((a + b) / 2, 1) : `${km(a)} to\n${km(b)} km`;
+    };
+  return chart(
+    S,
+    el,
+    new Chart(S, el, {
+      x: [-0.25, N - 0.75],
+      y: [-80, 0],
+      xs: [...Array(N)].map((_, k) => k),
+      yt: [0, -20, -40, -60, -80].map(v => [v, v ? pct(v) : 'same']),
+      xt: n => [...Array(N)].map((_, k) => [k, name(k, n)]),
+      top: true,
+      lines: [
+        { name: 'Trondheim', color: C[1], w: 3.5, parts: [of(2)], dots: true, at: of(2)[2], off: [-30, 30] },
+        { name: 'Bergen', color: C[2], w: 3.5, parts: [of(1)], dots: true, at: of(1)[5], off: [-24, -24] },
+        { name: 'Oslo', color: C[0], w: 4, parts: [of(0)], dots: true, at: of(0)[3], off: [-40, -26] },
+      ],
+    }),
+    {
+      text: 'Rides lost from 2019 to 2023, by length of the way',
+      read: k => `<b>${name(k).replace('\n', ' ')}</b><br>${Q.map(q => `${q[0]} ${pct(q[1][k][2])}`).join('<br>')}`,
+    },
+  );
+}
+
+/** Norway: how much of the workday is commuting. */
+export function commute(S, D) {
+  const el = $('#commute'),
+    Q = D.rush,
+    xs = Q[0][1].map(q => q[0]),
+    C = [REAL, '#a9acb3', '#6d7078'];
+  return chart(
+    S,
+    el,
+    new Chart(S, el, {
+      x: [xs[0] - 0.2, xs.at(-1) + 0.4],
+      y: [38, 56],
+      xs,
+      yt: [40, 45, 50, 55].map(v => [v, `${v}%`]),
+      xt: n => xs.filter((_, i) => !n || i % 2 === 0).map(y => [y, String(y)]),
+      lines: [
+        { name: 'Trondheim', color: C[1], w: 3.5, parts: [Q[2][1]], dots: true, at: Q[2][1][5], off: [-64, 28] },
+        { name: 'Bergen', color: C[2], w: 3.5, parts: [Q[1][1]], dots: true, at: Q[1][1][5], off: [-40, -26] },
+        { name: 'Oslo', color: C[0], w: 4, parts: [Q[0][1]], dots: true, at: Q[0][1][0], off: [2, -26] },
+      ],
+    }),
+    {
+      text: 'Workday rides that start in rush hour, 6 to 9 and 15 to 18',
+      read: i => `<b>${xs[i]}</b><br>${Q.map(q => `${q[0]} ${num(q[1][i][1], 1)}%`).join('<br>')}`,
+    },
+  );
+}
+
+/** An average week of every city, each with its own scale. */
+export function weeks(S, D) {
+  const el = $('#weeks'),
+    Q = D.weeks.map(([name, w], i) => ({ name, w, top: Math.max(...w), rush: D.weekrush[i] })),
+    DAWN = 5;
+  let t0 = 0,
+    seen = false,
+    hot = null;
+  const at = (q, d, c) => {
+    const h = (DAWN + c) % 24,
+      day = (d + (h < DAWN ? 1 : 0)) % 7;
+    return { day, h, v: q.w[day * 24 + h] };
+  };
+  const box = i => {
+    const q = S.room(el),
+      n = S.narrow,
+      gx = n ? 16 : 54 * S.f,
+      head = n ? 21 : 46 * S.f,
+      top = n ? 20 : 40,
+      w = Math.min((q.w - gx) / 48, n ? 9 : 19 * S.f),
+      h = Math.min((q.h - top) / 3 / 7 - (head + (n ? 6 : 16)) / 7, w * 1.5);
+    return {
+      x: q.x + (i % 2) * (w * 24 + gx),
+      y: q.y + top + Math.floor(i / 2) * (h * 7 + head + (n ? 6 : 20)) + head,
+      w,
+      h,
+      n,
+    };
+  };
+  const find = (x, y) => {
+    for (const [i, q] of Q.entries()) {
+      const b = box(i),
+        c = Math.floor((x - b.x) / b.w),
+        d = Math.floor((y - b.y) / b.h);
+      if (c >= 0 && c < 24 && d >= 0 && d < 7) return { i, c, d, ...at(q, d, c) };
+    }
+    return null;
+  };
+  return {
+    a: 0,
+    dim: 0,
+    enter() {
+      if (!seen) t0 = performance.now() + 250;
+      seen = true;
+      S.wake();
+    },
+    move(x, y) {
+      hot = find(x, y);
+      tip(
+        hot
+          ? `<b>${Q[hot.i].name}</b><br>${WEEK[hot.day]}, ${hot.h}:00 to ${(hot.h + 1) % 24}:00<br>${num(hot.v / 10, 2)}% of the week`
+          : '',
+        x,
+        y,
+      );
+      S.wake();
+    },
+    away() {
+      hot = null;
+      tip();
+      S.wake();
+    },
+    leave() {
+      this.away();
+    },
+    click(x, y) {
+      this.move(x, y);
+    },
+    draw(g, now) {
+      const t = calm ? 1e9 : now - t0;
+      let busy = false;
+      Q.forEach((q, i) => {
+        const b = box(i),
+          u = clamp((t - i * 170) / 1100, 0, 1),
+          gap = b.n ? 0.6 : 1.6;
+        if (u < 1) busy = true;
+        if (u <= 0) return;
+        g.save();
+        g.globalAlpha *= clamp(u * 2, 0, 1);
+        g.textBaseline = 'alphabetic';
+        g.textAlign = 'left';
+        g.fillStyle = '#fff';
+        g.font = `600 ${b.n ? 14 : 18 * S.f}px "Schibsted Grotesk", sans-serif`;
+        g.fillText(q.name, b.x, b.y - (b.n ? 8 : 14));
+        g.textAlign = 'right';
+        g.fillStyle = '#c9c9c6';
+        g.font = `400 ${b.n ? 12.5 : 15 * S.f}px "Schibsted Grotesk", sans-serif`;
+        g.fillText(b.n ? `${q.rush}%` : `${q.rush}% in rush hour`, b.x + b.w * 24, b.y - (b.n ? 8 : 14));
+        g.fillStyle = '#fff';
+        for (const h of [6, 15])
+          g.fillRect(b.x + (h - DAWN) * b.w, b.y - (b.n ? 3.5 : 6), b.w * 3 - 1.5, b.n ? 1.2 : 2);
+        g.restore();
+        for (let d = 0; d < 7; d++)
+          for (let c = 0; c < 24; c++) {
+            const a = clamp(u * 2.2 - (c / 24) * 1.2, 0, 1),
+              k = Math.pow(at(q, d, c).v / q.top, 0.85);
+            if (a <= 0) continue;
+            g.globalAlpha = a * this.a;
+            g.fillStyle =
+              hot?.i === i && hot.c === c && hot.d === d
+                ? YOU
+                : `rgb(${[18, 19, 22].map(v => Math.round(mix(v, 255, k))).join(',')})`;
+            g.beginPath();
+            g.roundRect(b.x + c * b.w + gap / 2, b.y + d * b.h + gap / 2, b.w - gap, b.h - gap, b.n ? 0.8 : 2);
+            g.fill();
+          }
+        g.globalAlpha = this.a;
+      });
+      S.caption(
+        g,
+        el,
+        S.narrow ? 'Monday to Sunday, 5:00 to 5:00' : 'Monday to Sunday, from five in the morning until five',
+      );
+      return busy;
+    },
+  };
+}
+
+/** The same steepness in five cities, and one of them had two kinds of bikes. */
+export function climb(S, D) {
+  const el = $('#climb'),
+    Q = D.climb.map(([name, p]) => ({ name, p, line: p.map(q => [q[0], q[1]]) })),
+    by = name => Q.find(q => q.name === name),
+    others = Q.filter(q => !q.name.startsWith('Tartu')),
+    a = by('Tartu, regular'),
+    b = by('Tartu, electric'),
+    xs = a.line.map(q => q[0]),
+    sign = v => `${v < 0 ? '−' : '+'}${num(Math.abs(v))}%`;
+  return chart(
+    S,
+    el,
+    new Chart(S, el, {
+      x: [0, 2.75],
+      y: [-20, 47],
+      xs,
+      yt: [-20, -10, 0, 10, 20, 30, 40].map(v => [v, v ? sign(v) : 'same']),
+      xt: [
+        [0.02, 'flat'],
+        [1, '1 m'],
+        [2, '2 m'],
+      ],
+      lines: [
+        ...others.map(q => ({ name: q.name, color: '#5c5f67', w: 2.6, parts: [q.line] })),
+        {
+          name: 'Tartu, electric bike',
+          color: YOU,
+          w: 4.5,
+          parts: [b.line],
+          band: b.p.map(q => [q[0], q[2], q[3]]),
+          shade: 'rgba(255,178,36,.14)',
+          dots: true,
+          at: b.line[1],
+          off: [-10, 40],
+        },
+        {
+          name: 'Tartu, regular bike',
+          color: REAL,
+          w: 4,
+          parts: [a.line],
+          dots: true,
+          at: a.line[2],
+          off: [-190, -26],
+          offn: [-150, -30],
+        },
+      ],
+    }),
+    {
+      text: S.narrow
+        ? 'Extra time uphill, by metres climbed in a hundred'
+        : 'Extra time uphill, by metres climbed in a hundred. Grey are Oslo, Bergen, Trondheim and Helsinki',
+      read: i =>
+        `<b>${num(xs[i], 2)} m in a hundred</b><br>${[a, b, ...others]
+          .map(q => [q.name, q.line.find(p => p[0] === xs[i])])
+          .filter(q => q[1])
+          .map(([name, p]) => `${name} ${sign(p[1])}`)
+          .join('<br>')}`,
     },
   );
 }

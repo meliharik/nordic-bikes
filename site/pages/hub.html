@@ -72,15 +72,23 @@
   ]
  ],
  "credits": "Rides: city of Tartu, Helsinki Region Transport (HSL), City Bike Finland and the city bikes of Oslo, Bergen and Trondheim. Map: OpenStreetMap contributors. Weather: Open Meteo.",
+ "dataset": "Shared bikes in Tartu, Helsinki, Oslo, Bergen and Trondheim compared",
+ "licence": [
+  "The licence of each city",
+  "https://github.com/meliharik/nordic-bikes#data-and-licences"
+ ],
+ "period": "2016-05/2026-12",
+ "place": "Estonia, Finland and Norway",
  "extra": {}
 }-->
-  <section id="open" data-part="Cities" data-doors data-way="columns">
+  <section id="open" data-part="In short" data-doors data-way="columns">
     <div class="panel">
       <h1>Nordic bikes</h1>
       <p>Five cities and {{allm}} million rides on shared bikes. Pick a city, or scroll to see them side by side.</p>
+      <p class="by">By <a href="https://meliharik.dev/">Melih Arık</a>, {{updated}}</p>
     </div>
   </section>
-  <section id="busy" data-part="Side by side">
+  <section id="busy" data-part="In short">
     <div class="panel">
       <h2>In its first summer Tartu beat them all</h2>
       <p>July 2019 is the one month that all five cities share. Counted for each stand, nobody rode as much as Tartu.</p>
@@ -90,6 +98,22 @@
       </div>
     </div>
   </section>
+  <section id="brief" class="tall" data-part="In short">
+    <div class="panel sheet split">
+      <div>
+        <h2>Five cities in six findings</h2>
+        <p>They come from {{allm}} million rides, cleaned and counted by the same rules everywhere. Each line leads to its chart, and under each chart are its data and its method.</p>
+      </div>
+      <ol class="finds">
+        <li><a href="#busy"><b>{{tartu_stand}}</b><span>rides a day for each stand in Tartu in July 2019, more than in any other city. It was the first summer of the bikes there.</span></a></li>
+        <li><a href="#hurry"><b>{{tartu_late}}%</b><span>of the rides in Tartu were in no hurry. In the other cities it is one in five or six.</span></a></li>
+        <li><a href="#climb"><b>+{{regular_up}}%</b><span>time is what a gentle slope costs on a regular bike in Tartu, and the other cities pay for it too. On an electric bike it is +{{electric_up}}%.</span></a></li>
+        <li><a href="#frost"><b>{{helsinki_t0}}%</b><span>of the rides in Helsinki are gone on a day at freezing point, compared with 15 degrees. Oslo minds the cold the least and loses {{oslo_t0}}%.</span></a></li>
+        <li><a href="#gain"><b>{{gainmost}}%</b><span>is the most that a graph of the streets takes off the error of a forecast in a city with years of rides. The past already knows the street.</span></a></li>
+        <li><a href="#borrow"><b>{{borrowed}}%</b><span>of the ups and downs in Tartu are explained one day ahead by a network that was never trained there. Trained in Tartu, it reaches {{local}}%.</span></a></li>
+      </ol>
+    </div>
+  </section>
   <section id="rhythm" data-part="Side by side">
     <div class="panel">
       <h2>Tartu rides in the evening</h2>
@@ -97,6 +121,16 @@
       <div class="bars" style="--max:{{tartu_eveningraw}}">
         <h3>Workday rides from seven to nine, of 100</h3>
         <dl><div class="ref" style="--v:{{oslo_earlyraw}}"><dt>Oslo</dt><dd>{{oslo_early}}</dd></div><div class="ref" style="--v:{{trondheim_earlyraw}}"><dt>Trondheim</dt><dd>{{trondheim_early}}</dd></div><div class="ref" style="--v:{{bergen_earlyraw}}"><dt>Bergen</dt><dd>{{bergen_early}}</dd></div><div class="ref" style="--v:{{helsinki_earlyraw}}"><dt>Helsinki</dt><dd>{{helsinki_early}}</dd></div><div style="--v:{{tartu_earlyraw}}"><dt>Tartu</dt><dd>{{tartu_early}}</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="weeks" data-part="Side by side">
+    <div class="panel">
+      <h2>Bergen commutes, Tartu goes out</h2>
+      <p>An average week in each city, and the brighter a square, the more of its rides start in this hour. The bright columns are the way to work and the way home. In Bergen they make the picture, in Tartu the evening does.</p>
+      <div class="bars" style="--max:{{tartu_freeraw}}">
+        <h3>Rides on a weekend day, for 100 on a workday</h3>
+        <dl><div style="--v:{{tartu_freeraw}}"><dt>Tartu</dt><dd>{{tartu_free}}</dd></div><div class="ref" style="--v:{{helsinki_freeraw}}"><dt>Helsinki</dt><dd>{{helsinki_free}}</dd></div><div class="ref" style="--v:{{trondheim_freeraw}}"><dt>Trondheim</dt><dd>{{trondheim_free}}</dd></div><div class="ref" style="--v:{{oslo_freeraw}}"><dt>Oslo</dt><dd>{{oslo_free}}</dd></div><div class="ref" style="--v:{{bergen_freeraw}}"><dt>Bergen</dt><dd>{{bergen_free}}</dd></div></dl>
       </div>
     </div>
   </section>
@@ -120,6 +154,17 @@
     <div class="panel">
       <h2>Bikes roll downhill, except in Tartu</h2>
       <p>The higher a stand, the more bikes it loses, because people ride down and find another way back up. In Tartu eight in ten rides are electric, and height makes no difference.</p>
+    </div>
+  </section>
+  <section id="climb" data-part="Side by side">
+    <div class="panel">
+      <h2>Only the motor makes the hill go away</h2>
+      <p>The same two stands, once uphill and once downhill. In every city a slope costs time, and it costs more the steeper it gets. Only on the electric bikes of Tartu the line stays flat.</p>
+      <div class="bars" style="--max:{{regular_upraw}}">
+        <h3>Extra time where a street rises 1 to 1.5 m in 100</h3>
+        <dl><div style="--v:{{regular_upraw}}"><dt>Tartu, regular bike</dt><dd>+{{regular_up}}%</dd></div><div class="ref" style="--v:{{bergen_upraw}}"><dt>Bergen</dt><dd>+{{bergen_up}}%</dd></div><div class="ref" style="--v:{{trondheim_upraw}}"><dt>Trondheim</dt><dd>+{{trondheim_up}}%</dd></div><div class="ref" style="--v:{{oslo_upraw}}"><dt>Oslo</dt><dd>+{{oslo_up}}%</dd></div><div class="ref" style="--v:{{helsinki_upraw}}"><dt>Helsinki</dt><dd>+{{helsinki_up}}%</dd></div></dl>
+        <dl class="more"><div style="--v:{{electric_upraw}}"><dt>Tartu, electric bike</dt><dd>+{{electric_up}}%</dd></div></dl>
+      </div>
     </div>
   </section>
   <section id="known" data-part="The machine">
@@ -154,7 +199,7 @@
       </div>
     </div>
   </section>
-  <section id="numbers" data-part="All numbers">
+  <section id="numbers" class="tall" data-part="All numbers">
     <div class="panel sheet">
       <h2>Side by side</h2>
       <div class="wide" tabindex="0" role="region" aria-label="All numbers of all cities"><table>
@@ -169,13 +214,38 @@
           <tr><th scope="row">Most rides in one hour</th><td>{{tartu_recordn}}</td><td>{{helsinki_recordn}}</td><td>{{oslo_recordn}}</td><td>{{bergen_recordn}}</td><td>{{trondheim_recordn}}</td></tr>
           <tr><th scope="row">Most bikes out at once</th><td>{{tartu_once}}</td><td>{{helsinki_once}}</td><td>{{oslo_once}}</td><td>{{bergen_once}}</td><td>{{trondheim_once}}</td></tr>
           <tr><th scope="row">Average ride</th><td>{{tartu_avgmin}} min</td><td>{{helsinki_avgmin}} min</td><td>{{oslo_avgmin}} min</td><td>{{bergen_avgmin}} min</td><td>{{trondheim_avgmin}} min</td></tr>
-          <tr><th scope="row">Average distance</th><td>{{tartu_avgkm}} km</td><td>{{helsinki_avgkm}} km</td><td>{{oslo_avgkm}} km</td><td>{{bergen_avgkm}} km</td><td>{{trondheim_avgkm}} km</td></tr>
+          <tr><th scope="row">The middle half of all rides</th><td>{{tartu_halfmin}} min</td><td>{{helsinki_halfmin}} min</td><td>{{oslo_halfmin}} min</td><td>{{bergen_halfmin}} min</td><td>{{trondheim_halfmin}} min</td></tr>
+          <tr><th scope="row">Average distance</th><td>{{tartu_avgkm}} km<small>counted by the bike</small></td><td>{{helsinki_avgkm}} km<small>counted by the bike</small></td><td>{{oslo_avgkm}} km<small>from stand to stand</small></td><td>{{bergen_avgkm}} km<small>from stand to stand</small></td><td>{{trondheim_avgkm}} km<small>from stand to stand</small></td></tr>
           <tr><th scope="row">Farthest ride</th><td>{{tartu_farkm}} km</td><td>{{helsinki_farkm}} km</td><td>{{oslo_farkm}} km</td><td>{{bergen_farkm}} km</td><td>{{trondheim_farkm}} km</td></tr>
           <tr><th scope="row">Favourite trip</th><td>{{tartu_pair1min}} min</td><td>{{helsinki_pair1min}} min</td><td>{{oslo_pair1min}} min</td><td>{{bergen_pair1min}} min</td><td>{{trondheim_pair1min}} min</td></tr>
-          <tr><th scope="row">Rides at freezing point</th><td><small>only one warm month</small></td><td>−{{helsinki_t0}}%</td><td>−{{oslo_t0}}%</td><td>−{{bergen_t0}}%</td><td>−{{trondheim_t0}}%</td></tr>
-          <tr><th scope="row">Steady rain, workday morning</th><td><small>only one warm month</small></td><td>−{{helsinki_rain_morning}}%</td><td>−{{oslo_rain_morning}}%</td><td>−{{bergen_rain_morning}}%</td><td>−{{trondheim_rain_morning}}%</td></tr>
-          <tr><th scope="row">Tomorrow explained</th><td>{{tartu_machine}}%</td><td>{{helsinki_machine}}%</td><td>{{oslo_machine}}%</td><td>{{bergen_machine}}%</td><td>{{trondheim_machine}}%</td></tr>
+          <tr><th scope="row">Workday rides in rush hour, last season</th><td>{{tartu_rush}}%</td><td>{{helsinki_rush}}%</td><td>{{oslo_rush}}%</td><td>{{bergen_rush}}%</td><td>{{trondheim_rush}}%</td></tr>
+          <tr><th scope="row">Rides on a weekend day, for 100 on a workday</th><td>{{tartu_free}}</td><td>{{helsinki_free}}</td><td>{{oslo_free}}</td><td>{{bergen_free}}</td><td>{{trondheim_free}}</td></tr>
+          <tr><th scope="row">Rides at freezing point</th><td><small>only one warm month</small></td><td>−{{helsinki_t0}}%<small>likely {{helsinki_t0range}}</small></td><td>−{{oslo_t0}}%<small>likely {{oslo_t0range}}</small></td><td>−{{bergen_t0}}%<small>likely {{bergen_t0range}}</small></td><td>−{{trondheim_t0}}%<small>likely {{trondheim_t0range}}</small></td></tr>
+          <tr><th scope="row">Steady rain, workday morning</th><td><small>only one warm month</small></td><td>−{{helsinki_rain_morning}}%<small>likely {{helsinki_rain_morning_range}}</small></td><td>−{{oslo_rain_morning}}%<small>likely {{oslo_rain_morning_range}}</small></td><td>−{{bergen_rain_morning}}%<small>likely {{bergen_rain_morning_range}}</small></td><td>−{{trondheim_rain_morning}}%<small>likely {{trondheim_rain_morning_range}}</small></td></tr>
+          <tr><th scope="row">Weather effect on a year</th><td><small>only one warm month</small></td><td>up to {{helsinki_weathermost}}%</td><td>up to {{oslo_weathermost}}%</td><td>up to {{bergen_weathermost}}%</td><td>up to {{trondheim_weathermost}}%</td></tr>
+          <tr><th scope="row">Extra time where a street rises 1 to 1.5 m in 100</th><td>+{{regular_up}}%<small>electric +{{electric_up}}%</small></td><td>+{{helsinki_climb1}}%<small>likely {{helsinki_climb1range}}</small></td><td>+{{oslo_climb1}}%<small>likely {{oslo_climb1range}}</small></td><td>+{{bergen_climb1}}%<small>likely {{bergen_climb1range}}</small></td><td>+{{trondheim_climb1}}%<small>likely {{trondheim_climb1range}}</small></td></tr>
+          <tr><th scope="row">Bikes out of place on a workday</th><td>{{tartu_tidebikes}}<small>at {{tartu_tidehour}}</small></td><td>{{helsinki_tidebikes}}<small>at {{helsinki_tidehour}}</small></td><td>{{oslo_tidebikes}}<small>at {{oslo_tidehour}}</small></td><td>{{bergen_tidebikes}}<small>at {{bergen_tidehour}}</small></td><td>{{trondheim_tidebikes}}<small>at {{trondheim_tidehour}}</small></td></tr>
+          <tr><th scope="row">Tomorrow explained by the machine</th><td>{{tartu_machine}}%</td><td>{{helsinki_machine}}%</td><td>{{oslo_machine}}%</td><td>{{bergen_machine}}%</td><td>{{trondheim_machine}}%</td></tr>
+          <tr><th scope="row">By the best simple rule</th><td>{{tartu_usual}}%</td><td>{{helsinki_adjusted}}%</td><td>{{oslo_adjusted}}%</td><td>{{bergen_usual}}%</td><td>{{trondheim_usual}}%</td></tr>
+          <tr><th scope="row">The most that is possible</th><td>{{tartu_ceiling}}%</td><td>{{helsinki_ceiling}}%</td><td>{{oslo_ceiling}}%</td><td>{{bergen_ceiling}}%</td><td>{{trondheim_ceiling}}%</td></tr>
         </tbody>
       </table></div>
+    </div>
+  </section>
+  <section id="method" class="tall" data-part="All numbers">
+    <div class="panel sheet split">
+      <div>
+        <h2>How this was made</h2>
+        <p>Everything here can be checked and done again. The code, the tables and the findings are public.</p>
+        <p class="links"><a href="https://github.com/{{repo}}">Code</a><a href="{{tables}}">All tables</a><a href="https://github.com/{{repo}}/blob/main/FINDINGS.md">All findings</a></p>
+      </div>
+      <div class="told">
+        <div><h3>The data</h3><p>Every published ride: Tartu in July 2019, Helsinki from 2016 to 2025, Oslo from 2019, Bergen and Trondheim from 2018 to 2026. The files know when and where a ride starts and ends, and nothing about the rider. Only Tartu has GPS, for four days.</p></div>
+        <div><h3>The same rules for all</h3><p>Exact copies, false starts, rides of more than three hours and rides without a known stand are left out in every city. The weather comes from Open Meteo, streets and places from OpenStreetMap, heights from public terrain data.</p></div>
+        <div><h3>Counted and estimated</h3><p>Rides, days, hours and stands are plain counts. What rain, cold and height do is an estimate from comparisons, and it comes with a likely range. In 19 of 20 such studies the range would hold the true value.</p></div>
+        <div><h3>What it cannot say</h3><p>Who the riders are, why they ride and which streets they take. And two things that go together are not always cause and effect. Where I give a reason, the text says how sure it is.</p></div>
+        <div><h3>Use it</h3><p>Take the numbers, charts and tables, also for a newspaper, and link to this page. The rides keep <a href="https://github.com/meliharik/nordic-bikes#data-and-licences">the licence of each city</a>. If you find a mistake, <a href="https://github.com/{{repo}}/issues">write to me on GitHub</a>.</p></div>
+        <div><h3>Who made it</h3><p><a href="https://meliharik.dev/">Melih Arık</a>, software engineer and master's student at the University of Tartu. The forecasts belong to my thesis. This is not a page of the cities or of the operators.</p></div>
+      </div>
     </div>
   </section>

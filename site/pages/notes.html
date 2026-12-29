@@ -1,0 +1,444 @@
+<!-- Behind every drawing: what it shows, how it was measured, and what to be careful with. A head like "day tartu" is only
+     for that page, a head without a page is for all others. After the bar stands the code that made the numbers. -->
+
+<!-- day | bikelab/exposure.py -->
+<h3>What it shows</h3>
+<p>One day of rides. Every white dot is a bike on its way, and a street gets brighter with each ride that passes.</p>
+<h3>How it was measured</h3>
+<p>The files say when and where a ride starts and ends, not the way between. The way is an estimate: what a careful cyclist would pick on the streets of OpenStreetMap, ridden at an even speed. The map draws {{dayshown}} of {{dayall}} rides. The clock and the columns below it count all of them.</p>
+<h3>Good to know</h3>
+<p>The open data has no GPS. A single line shows a likely way and says nothing about a single rider.</p>
+
+<!-- years | site/make/city.py -->
+<h3>What it shows</h3>
+<p>Rides on an average day, month by month.</p>
+<h3>How it was measured</h3>
+<p>All rides that are left after cleaning, divided by the days on which the system was open. A day counts as open when it has at least two percent of the rides of a very busy day. Months with fewer than five open days have no column.</p>
+<h3>Good to know</h3>
+<p>The number of stands changed over the years. The columns show the size of the whole system.</p>
+
+<!-- normal | bikelab/weather_model.py -->
+<h3>What it shows</h3>
+<p>The white line is what was counted. The grey line is an estimate: the same year with the weather that is usual for its weeks. The number under each year is the difference.</p>
+<h3>How it was measured</h3>
+<p>A Poisson model of daily rides learns what temperature, rain, wind, clouds and fresh snow do. It compares only days of the same half month, so growth and season cannot play a role. Then every day is moved to the average effect that the weather of its weeks had in all years.</p>
+<p>The model learns from single days, so I checked it on {{monthcount}} whole months against the same months a year before and after. For every 10 rides that it expects from better weather, the months show {{monthsper10}}, likely {{monthsper10range}}.</p>
+<h3>Good to know</h3>
+<p>Some people only wait for the next dry day. That makes the true effect of the weather on a whole year smaller, not larger, than shown here.</p>
+
+<!-- left | bikelab/stories.py -->
+<h3>What it shows</h3>
+<p>How many rides of each length were gone in 2023, compared with 2019.</p>
+<h3>How it was measured</h3>
+<p>Only the {{leftstands}} stands that were used in both years count, and only months with rides in both. Length is the way through the streets between the two stands. Rides back to the same stand are left out.</p>
+<h3>Good to know</h3>
+<p>The pattern fits rental scooters, which came in the same years and are made for short trips. The pandemic, new prices and work from home came then too, and these files cannot tell them apart.</p>
+
+<!-- morning | bikelab/stories.py -->
+<h3>What it shows</h3>
+<p>Workday rides in each hour of 2023, compared with the same hour of 2019.</p>
+<h3>How it was measured</h3>
+<p>Only the {{leftstands}} stands that were used in both years count, and only months with rides in both. So the hundred stands that came later cannot hide the loss.</p>
+<h3>Good to know</h3>
+<p>That people work from home is the likely reason. The files know the hour of a ride, not its purpose.</p>
+
+<!-- term | bikelab/stories.py -->
+<h3>What it shows</h3>
+<p>Rides on an average workday in each week from July to early October. Early August is 100.</p>
+<h3>How it was measured</h3>
+<p>Each year from 2021 to 2026 is compared with its own early August, and the column is the middle one of the six years. So neither growth nor one odd year can make the peak.</p>
+
+<!-- months | site/make/city.py -->
+<h3>What it shows</h3>
+<p>Rides on an average day in each month of the year.</p>
+<h3>How it was measured</h3>
+<p>First the average day of each month in each year, then the average over the years in the heading of the chart. Every year counts the same. Years with a short or unusual season are left out.</p>
+
+<!-- hours | site/make/city.py -->
+<h3>What it shows</h3>
+<p>How many rides start in each hour of an average workday and of an average day at the weekend.</p>
+<h3>How it was measured</h3>
+<p>All years together, in local time, and only days on which the system was open. A holiday in the middle of the week counts as a workday.</p>
+
+<!-- hours tartu | https://github.com/meliharik/tartu-bike-analysis/blob/main/analysis/page.py -->
+<h3>What it shows</h3>
+<p>How many rides start in each hour of an average workday and of an average day at the weekend.</p>
+<h3>How it was measured</h3>
+<p>The 23 workdays and 8 weekend days of July 2019, in local time.</p>
+<h3>Good to know</h3>
+<p>July is the month of holidays in Estonia. In September the morning may look different.</p>
+
+<!-- week | bikelab/describe.py -->
+<h3>What it shows</h3>
+<p>How many rides start in each hour of an average week. The busiest hour has an amber line. A row begins at five in the morning, so that a Friday night stays with its Friday.</p>
+<h3>How it was measured</h3>
+<p>All years together, only days on which the system was open. Rush hour means six to nine and three to six on workdays.</p>
+<h3>Good to know</h3>
+<p>The share of the rush hour is a sign of commuting and not a count of commuters. Nobody asked the riders where they were going.</p>
+
+<!-- week tartu | bikelab/describe.py -->
+<h3>What it shows</h3>
+<p>How many rides start in each hour of an average week. The busiest hour has an amber line. A row begins at five in the morning, so that a Friday night stays with its Friday.</p>
+<h3>How it was measured</h3>
+<p>July 2019 had five Mondays, Tuesdays and Wednesdays and four of every other day. Rush hour means six to nine and three to six on workdays.</p>
+<h3>Good to know</h3>
+<p>One month is little, and it is the month of holidays. When school and university are open, the morning may look different.</p>
+
+<!-- rain | bikelab/weather_model.py -->
+<h3>What it shows</h3>
+<p>How many rides are missing in an hour of steady rain, half a millimetre to one and a half. The thin line is the likely range.</p>
+<h3>How it was measured</h3>
+<p>Every wet hour is compared with dry hours at the same time of the same weekday, up to four weeks before and after. So season, weekday and time of day cannot play a role. The range comes from drawing whole days at random again and again, a thousand times.</p>
+<h3>Good to know</h3>
+<p>The rain comes from the archive of Open Meteo for one point in the city and not from a gauge in the street. It misses some showers, which makes the effect look a little smaller than it is.</p>
+
+<!-- weather | bikelab/weather_model.py -->
+<h3>What it shows</h3>
+<p>Rides on days of each temperature, compared with a day of 15 degrees. The grey band is the likely range.</p>
+<h3>How it was measured</h3>
+<p>Temperature is the average between six in the morning and eleven at night. A Poisson model of daily rides separates it from rain, wind, clouds, snow, daylight, weekday and holidays. It compares only days of the same half month: a cold day in April with a warm day in April, never with July. It explains {{explained}}% of the ups and downs inside a month.</p>
+<h3>Good to know</h3>
+<p>Two days of the same half month differ by ten degrees or so, not by thirty. The long curve is put together from many short steps.</p>
+
+<!-- length | site/make/city.py -->
+<h3>What it shows</h3>
+<p>How long rides last. Each column is two minutes wide.</p>
+<h3>How it was measured</h3>
+<p>The time between taking a bike and returning it. Rides under one minute, and rides under three that end where they began, are false starts: {{falsestarts}} of them are left out, and also {{over3h}} rides of more than three hours.</p>
+<h3>Good to know</h3>
+<p>These bikes do not report their distance. The kilometres on this page are the likely way through the streets between the two stands, without detours and round trips. In Helsinki, where the bikes do count, the real total is 8% larger than this way.</p>
+
+<!-- length helsinki | site/make/city.py -->
+<h3>What it shows</h3>
+<p>How long rides last. Each column is two minutes wide.</p>
+<h3>How it was measured</h3>
+<p>The time between taking a bike and returning it. Rides under one minute, and rides under three that end where they began, are false starts: {{falsestarts}} of them are left out, and also {{over3h}} rides of more than three hours.</p>
+<h3>Good to know</h3>
+<p>The kilometres on this page are counted by the bikes themselves. Together they are {{longer}}% more than the likely way between the stands.</p>
+
+<!-- length tartu | https://github.com/meliharik/tartu-bike-analysis/blob/main/analysis/page.py -->
+<h3>What it shows</h3>
+<p>How long rides last. Each column is two minutes wide.</p>
+<h3>How it was measured</h3>
+<p>The time between taking a bike and returning it. {{falsestarts}} false starts of less than a minute are left out, and also {{over3h}} rides of more than three hours. Only the farthest and the longest ride are looked for among all of them.</p>
+<h3>Good to know</h3>
+<p>The kilometres are counted by the bikes. Four bikes counted every metre about twice, so they are left out of everything about distance.</p>
+
+<!-- limit | bikelab/stories.py -->
+<h3>What it shows</h3>
+<p>The share of rides that last each number of minutes, in the year before the new price list and in the year after.</p>
+<h3>How it was measured</h3>
+<p>Rides from May to September of both years, counted minute by minute.</p>
+<h3>Good to know</h3>
+<p>Without a limit such a curve is smooth. A sudden step can only come from the price.</p>
+
+<!-- balance | bikelab/flows.py -->
+<h3>What it shows</h3>
+<p>Each dot is a stand: how high it lies, and how many bikes it wins or loses of 100 that come or go.</p>
+<h3>How it was measured</h3>
+<p>Rides from {{recent}}. The white line is a regression in which busy stands count more. For ten metres of height it falls by {{per10}} bikes, likely {{per10range}}.</p>
+<p>The extra time uphill compares the same two stands in both directions, {{climbpairs}} pairs in all. The riders, the bikes and the distance stay alike, only the slope changes. What the vans carry is not in the files, so there are two limits: the low number brings back only what never evens out within a month, the high one puts every stand back to its morning level each night.</p>
+<h3>Good to know</h3>
+<p>A stand can lose bikes month after month only when vans bring new ones. So a dot far from the middle is also a stand that the vans visit. At {{evenshare}}% of the stands the riders themselves bring back what they take, within one bike of 100.</p>
+<p>High stands often lie far from the centre too. The line says what goes together with height, not what height does alone.</p>
+
+<!-- stands | bikelab/pipeline.py -->
+<h3>What it shows</h3>
+<p>Every stand as a circle. The area of the circle is its number of rides a day.</p>
+<h3>How it was measured</h3>
+<p>The average of the rides that start and the rides that end there, on days when the stand was used, from {{recent}}. The share of the ten busiest stands counts all years.</p>
+<h3>Good to know</h3>
+<p>Stands with very few rides are left out. The table has the place, the height and the rides of every year.</p>
+
+<!-- stands tartu | https://github.com/meliharik/tartu-bike-analysis/blob/main/analysis/page.py -->
+<h3>What it shows</h3>
+<p>Every stand as a circle. The area of the circle is the number of rides that start there on an average day.</p>
+<h3>How it was measured</h3>
+<p>All rides of July 2019, divided by 31 days. The stand that existed only for the concert is left out.</p>
+
+<!-- tide | bikelab/flows.py -->
+<h3>What it shows</h3>
+<p>How many more or fewer bikes a stand has than at five in the morning, on an average workday. Amber is more, blue is fewer.</p>
+<h3>How it was measured</h3>
+<p>The bikes that arrive minus the bikes that leave, added up hour by hour, workdays from {{recent}}.</p>
+<h3>Good to know</h3>
+<p>Only rides count here, because the vans of the operator are not in the files. That is why some stands do not end the day where they began.</p>
+
+<!-- tide tartu | bikelab/flows.py -->
+<h3>What it shows</h3>
+<p>How many more or fewer bikes a stand has than at five in the morning, on an average workday. Amber is more, blue is fewer.</p>
+<h3>How it was measured</h3>
+<p>The bikes that arrive minus the bikes that leave, added up hour by hour, the 23 workdays of July 2019.</p>
+<h3>Good to know</h3>
+<p>Only rides count here. The team of the operator moves bikes too, and that is why some stands do not end the day where they began.</p>
+
+<!-- trips | site/make/city.py -->
+<h3>What it shows</h3>
+<p>The sixty trips between two stands that were ridden most often. The brighter and wider a line, the more rides.</p>
+<h3>How it was measured</h3>
+<p>Both directions together, all years. Rides back to the same stand are not drawn.</p>
+<h3>Good to know</h3>
+<p>The lines are bent so that they do not hide each other. They do not show streets.</p>
+
+<!-- trips tartu | https://github.com/meliharik/tartu-bike-analysis/blob/main/analysis/page.py -->
+<h3>What it shows</h3>
+<p>The sixty trips between two stands that were ridden most often. The brighter and wider a line, the more rides.</p>
+<h3>How it was measured</h3>
+<p>Both directions together, July 2019. Rides back to the same stand are not drawn.</p>
+<h3>Good to know</h3>
+<p>The lines are bent so that they do not hide each other. They do not show streets.</p>
+
+<!-- drivers | bikelab/places.py -->
+<h3>What it shows</h3>
+<p>What goes together with a busy stand. The dot is the best guess, the line the likely range. Only things with a clear sign are drawn, the table has all of them.</p>
+<h3>How it was measured</h3>
+<p>For {{driversn}} stands I counted what OpenStreetMap knows within 300 metres: shops, cafes, schools, stops, homes. A ridge regression explains the rides a day with all of them at once. Each number compares a stand that has clearly more of one thing, one standard deviation, with an average stand that is the same in everything else.</p>
+<h3>Good to know</h3>
+<p>All of it together explains {{driversr2}}% of the differences between stands that the model has never seen. It shows what goes together and not what causes what: a new cafe does not have to make a stand busy.</p>
+
+<!-- find | site/make/closer.py -->
+<h3>What it shows</h3>
+<p>One stand at a time: its rides, its busiest hour, and the five other stands where its rides end most often.</p>
+<h3>How it was measured</h3>
+<p>Rides a day are from {{recent}}, as on the map of all stands. The hours, the length, the destinations and the small chart count all years.</p>
+<h3>Good to know</h3>
+<p>A gap in the small chart is a year in which the stand was used on fewer than 28 days. Stands with very few rides are not in the list.</p>
+
+<!-- find tartu | site/make/closer.py -->
+<h3>What it shows</h3>
+<p>One stand at a time: its rides, its busiest hour, and the five other stands where its rides end most often.</p>
+<h3>How it was measured</h3>
+<p>All rides of July 2019. The stand that existed only for the concert is not in the list.</p>
+
+<!-- rail | bikelab/stories.py -->
+<h3>What it shows</h3>
+<p>The share of workday rides that start or end at a stand beside a metro or train station, hour by hour.</p>
+<h3>How it was measured</h3>
+<p>Beside means within 250 metres of a station on OpenStreetMap. That is true for {{railstands}} stands. Rides from {{recent}}.</p>
+<h3>Good to know</h3>
+<p>Not every ride to such a stand goes to a train. There are shops and offices around the stations too.</p>
+
+<!-- strike | bikelab/stories.py -->
+<h3>What it shows</h3>
+<p>Rides in each hour on the two days without metro and trams, 16 and 17 September 2021, next to twelve normal workdays of the same month.</p>
+<h3>How it was measured</h3>
+<p>The chart is a plain average of the days. The percentages in the text compare each day with what the weather model expects for its weekday, season and weather.</p>
+
+<!-- speed | bikelab/pipeline.py -->
+<h3>What it shows</h3>
+<p>The speed of a typical ride that starts in each hour. Half of the rides are faster, half are slower.</p>
+<h3>How it was measured</h3>
+<p>The metres that the bike counted, divided by the time of the ride, stops included. Rides of more than 300 metres and 90 seconds, from {{recent}}.</p>
+<h3>Good to know</h3>
+<p>People who ride for fun take their time. The curve shows who is out at which hour as much as how hard they push.</p>
+
+<!-- diary | bikelab/crowds.py -->
+<h3>What it shows</h3>
+<p>Evenings on which a quiet stand was suddenly full. The columns are the rides of that day, hour by hour, and the amber marks an ordinary day.</p>
+<h3>How it was measured</h3>
+<p>A search through every stand and every hour: three hours in a row with at least 70 rides, and more than three and a half times as many as in the same hours of the ten weeks around.</p>
+<h3>Good to know</h3>
+<p>The data finds the crowd, the reason is my own reading from the calendar and the news of that day. For one evening it says probably, because I found no source.</p>
+
+<!-- dest | bikelab/destination.py -->
+<h3>What it shows</h3>
+<p>One busy stand and one part of the week at a time. Violet is how the model shares out the rides that start there, the white ring is where they really went.</p>
+<h3>How it was measured</h3>
+<p>The model mixes two things: a table of habits, in which recent rides count more, and a small neural network that knows the hour, the weather and the surroundings of every stand. It learned from {{desttrain}} rides and was tested on {{desttest}} rides of the last two months, which it had never seen.</p>
+<h3>Good to know</h3>
+<p>Plain habit does most of the work. The table compares the model with simpler rules, from blind luck to the habit of the hour.</p>
+
+<!-- tomorrow | bikelab/twograph.py -->
+<h3>What it shows</h3>
+<p>All rides of the city in each hour of one week, and the forecast that was made one day before.</p>
+<h3>How it was measured</h3>
+<p>A neural network on two graphs, one of the stands and one of the routes between them, forecasts each of {{fcstands}} stands. It learned from rides since {{fcfrom}} and was tested on the last five weeks, up to {{fcto}}. The chart adds the stands up. For the whole city it misses an hour by {{machinemiss}}% on average, the best simple rule by {{rulemiss}}%.</p>
+<p>The simple rules need no training. The usual day is the average of the last weeks at the same stand and hour of the week. Adjusted to yesterday, it is multiplied by how busy the last day was.</p>
+<p>Explained is the share of the ups and downs at single stands that a forecast gets right, known as R squared. The best possible is an estimate as well: it assumes that riders decide on their own, so that their number scatters like throws of dice.</p>
+<h3>Good to know</h3>
+<p>The model knows the real weather of the hour it forecasts. With a weather forecast it would be a little worse.</p>
+
+<!-- tomorrow tartu | bikelab/twograph.py -->
+<h3>What it shows</h3>
+<p>Bikes that left the busiest stand in each hour of the last week of July 2019, and the forecast that was made one day before.</p>
+<h3>How it was measured</h3>
+<p>A neural network on two graphs, one of the stands and one of the routes between them. It was trained in Helsinki, Oslo, Bergen and Trondheim and then looked at 24 days of rides in Tartu, without being trained on them. The last seven days are the test.</p>
+<p>Explained is the share of the ups and downs at single stands that a forecast gets right, known as R squared. The best possible is an estimate as well: it assumes that riders decide on their own, so that their number scatters like throws of dice.</p>
+<h3>Good to know</h3>
+<p>Seven days are a small test. The model also knows the real weather of the hour it forecasts, and with a weather forecast it would be a little worse. The table has all methods, also the ones that did not work.</p>
+
+<!-- bike tartu | https://github.com/meliharik/tartu-bike-analysis/blob/main/analysis/page.py -->
+<h3>What it shows</h3>
+<p>All rides of bike 2240 in July 2019, one after another.</p>
+<h3>How it was measured</h3>
+<p>For the four days with GPS, 18, 19, 25 and 26 July, the line is the real way. For all other days it is the shortest way between the two stands. The kilometres are counted by the bike.</p>
+<h3>Good to know</h3>
+<p>The number of the bike can be read in the photo on the first screen, and the time of the photo fits one of its rides to the minute.</p>
+
+<!-- day tartu | https://github.com/meliharik/tartu-bike-analysis/blob/main/analysis/match.py -->
+<h3>What it shows</h3>
+<p>The rides of Friday, 26 July 2019. Every white dot is a bike on its way, and a street gets brighter with each ride that passes.</p>
+<h3>How it was measured</h3>
+<p>For four days of July the city published where each bike was, a point every few seconds. {{fridaydrawn}} tracks of this day could be laid on the streets of OpenStreetMap without doubt. The clock and the columns below it count all {{friday}} rides.</p>
+
+<!-- days tartu | https://github.com/meliharik/tartu-bike-analysis/blob/main/analysis/month.py -->
+<h3>What it shows</h3>
+<p>Rides on each day of July 2019.</p>
+<h3>How it was measured</h3>
+<p>The city's workbook has {{published}} rows. {{technicians}} are trips of technicians, {{falsestarts}} are false starts of less than a minute, {{oddstands}} do not begin or end at a public stand, {{over3h}} are longer than three hours and {{unreadable}} cannot be read. {{rides}} rides are left.</p>
+<h3>Good to know</h3>
+<p>The weather comes from the archive of Open Meteo. With 31 days it is a hint and not a measurement of what rain does.</p>
+
+<!-- hill tartu | bikelab/flows.py -->
+<h3>What it shows</h3>
+<p>How much longer a ride takes uphill than downhill, on regular and on electric bikes. The bands are the likely ranges.</p>
+<h3>How it was measured</h3>
+<p>The same two stands in both directions, {{hill_regular_pairs}} pairs of stands for regular bikes and {{hill_electric_pairs}} for electric ones, with at least eight rides each way. The riders and the distance stay alike, only the slope changes. The ranges come from drawing the pairs at random again and again.</p>
+<h3>Good to know</h3>
+<p>Only two in ten rides were on a regular bike, so its band is wide. Where the bands do not touch, the difference between the bikes is safe.</p>
+
+<!-- hundred tartu | https://github.com/meliharik/tartu-bike-analysis/blob/main/analysis/page.py -->
+<h3>What it shows</h3>
+<p>A hundred real rides with GPS that start at the same moment. When the time that their way needs is over by half, {{hurry}} are still on the road.</p>
+<h3>How it was measured</h3>
+<p>What a way needs is learned from all rides, by its length and its climb: four in ten rides are faster. A ride that takes more than one and a half times as long counts as in no hurry. In the whole month that is true for {{hurry}} of 100 rides between two different stands, and the drawing has the same mix.</p>
+<h3>Good to know</h3>
+<p>In no hurry can also mean a stop at a shop or a red light too many. The data knows the time and not the reason.</p>
+
+<!-- calm tartu | https://github.com/meliharik/tartu-bike-analysis/blob/main/analysis/routes.py -->
+<h3>What it shows</h3>
+<p>Streets that riders use more often than the shortest ways would, and streets that they avoid.</p>
+<h3>How it was measured</h3>
+<p>{{matched}} rides of four days with GPS were laid on the streets of OpenStreetMap. Each one is compared with the shortest way between the same two points. The typical ride is {{detour}}% longer: half of the rides have a smaller detour, half a larger one.</p>
+<h3>Good to know</h3>
+<p>Cycle paths and main roads are what OpenStreetMap says today. Some of them were built or changed after 2019.</p>
+
+<!-- night tartu | https://github.com/meliharik/tartu-bike-analysis/blob/main/analysis/month.py -->
+<h3>What it shows</h3>
+<p>Bikes that arrived at the stand Metallica parkla and left it again, in the evening and night of 18 July 2019.</p>
+<h3>How it was measured</h3>
+<p>All rides that start or end at this stand. The lines on the map are the GPS tracks of those that have one.</p>
+
+<!-- way tartu | https://github.com/meliharik/tartu-bike-analysis/blob/main/analysis/routes.py -->
+<h3>What it shows</h3>
+<p>The real way of a ride and the way that the model names when it knows only the start and the end.</p>
+<h3>How it was measured</h3>
+<p>The model learned from {{train}} GPS rides of three days and was tested on {{test}} rides of a fourth day, 26 July. It has up to ten ways for every trip, from the shortest one to those that other riders took, and picks the likeliest. The score is the part of the real way that lies within 25 metres of the guess.</p>
+<h3>Good to know</h3>
+<p>Riders do not agree with each other either. When two people make the same trip, the way of one covers {{agree}}% of the way of the other.</p>
+
+<!-- end tartu | https://github.com/meliharik/tartu-bike-analysis/blob/main/analysis/routes.py -->
+<h3>What it shows</h3>
+<p>Where the model believes that a ride will end, while it sees more and more of the way.</p>
+<h3>How it was measured</h3>
+<p>Two things are put together: how often rides from this stand end at each other stand, and how well the way so far fits a ride to it. Tested on {{test}} rides of 26 July, a day that the model had never seen.</p>
+
+<!-- busy | site/make/compare.py -->
+<h3>What it shows</h3>
+<p>Rides a day for each stand in July 2019, the one month that all five cities share.</p>
+<h3>How it was measured</h3>
+<p>All rides of the month after the same cleaning, divided by the days and by the stands that were in use.</p>
+<h3>Good to know</h3>
+<p>The systems were not of the same age. Tartu had opened a month before and was new, in Oslo and Helsinki the bikes were an old habit. Rides for each stand say how busy a network is, not how good it is.</p>
+
+<!-- rhythm | site/make/compare.py -->
+<h3>What it shows</h3>
+<p>What share of a workday's rides starts in each hour, July 2019.</p>
+<h3>How it was measured</h3>
+<p>For each city the rides of all hours add up to 100, so a big city does not look busier than a small one.</p>
+<h3>Good to know</h3>
+<p>July is the month of holidays in all five cities. The peaks of the commute are higher in September.</p>
+
+<!-- weeks | site/make/compare.py -->
+<h3>What it shows</h3>
+<p>An average week in each city. The brighter a square, the larger the share of the week's rides that start in this hour.</p>
+<h3>How it was measured</h3>
+<p>All years of each city, in Tartu July 2019. Every city has its own total of 100, so the squares compare habits and not sizes. The number is the share of workday rides that start between six and nine or between three and six, in the last season.</p>
+<h3>Good to know</h3>
+<p>In Tartu the only month with open data is a month of holidays. In the other cities the seasons run at least from April to October.</p>
+
+<!-- hurry | site/make/compare.py -->
+<h3>What it shows</h3>
+<p>A hundred rides of every city. White are those that took more than one and a half times as long as their way needs.</p>
+<h3>How it was measured</h3>
+<p>What a way needs is learned in each city from its own rides, by length and climb: four in ten rides are faster. Only rides between two different stands count.</p>
+<h3>Good to know</h3>
+<p>Every city has its own scale. In a city where all riders are slow, slow is normal. The data knows the time and not the reason.</p>
+
+<!-- frost | bikelab/weather_model.py -->
+<h3>What it shows</h3>
+<p>Rides on a day at freezing point, compared with a day of 15 degrees that is the same in everything else.</p>
+<h3>How it was measured</h3>
+<p>A Poisson model of daily rides for each city. It compares only days of the same half month. The numbers for rain come from single hours: a wet hour against dry hours at the same time of the same weekday.</p>
+<h3>Good to know</h3>
+<p>Tartu is missing here, because its open data has one warm month only.</p>
+
+<!-- slope | bikelab/flows.py -->
+<h3>What it shows</h3>
+<p>Of 100 bikes that come or go, how many a stand loses for every ten metres of height.</p>
+<h3>How it was measured</h3>
+<p>One regression for each city over all its stands, in which busy stands count more. The table has the likely ranges. For Tartu the range includes zero.</p>
+<h3>Good to know</h3>
+<p>Tartu is also flatter than the others. The next screen compares slopes of the same steepness.</p>
+
+<!-- climb | bikelab/flows.py -->
+<h3>What it shows</h3>
+<p>How much longer a ride takes uphill than downhill, by the steepness of the way.</p>
+<h3>How it was measured</h3>
+<p>The same two stands in both directions, {{pairsall}} pairs of stands in five cities. The riders and the distance stay alike, only the slope changes. The table has the likely range of every point.</p>
+<h3>Good to know</h3>
+<p>Only Tartu had both kinds of bikes in the same weeks. That makes it a fair test of the motor.</p>
+
+<!-- known | bikelab/twograph.py -->
+<h3>What it shows</h3>
+<p>The share of the ups and downs at single stands that a forecast gets right one day before, known as R squared. The outline is the best possible.</p>
+<h3>How it was measured</h3>
+<p>A neural network on two graphs, trained and tested in each city on its own rides, always on later weeks than it learned from. For Tartu the network was trained in the other four cities. The best possible assumes that riders decide on their own, so that their number scatters like throws of dice.</p>
+<h3>Good to know</h3>
+<p>More rides at a stand make the forecast easier, because chance evens out. A high column does not mean a better model. The table has all methods.</p>
+
+<!-- graphs | bikelab/twograph.py -->
+<h3>What it shows</h3>
+<p>The two graphs on which the network computes. First the stands, each joined with those it trades the most bikes with. Then the routes between stands, joined when they share streets.</p>
+<h3>How it was measured</h3>
+<p>The first graph is counted from the rides of the training weeks. The second comes from the likely ways through the streets, and each route knows its length, climb, cycle lanes and traffic.</p>
+
+<!-- gain | bikelab/twograph.py -->
+<h3>What it shows</h3>
+<p>By how much the squared error of the forecast falls when the network also sees the graph of the routes.</p>
+<h3>How it was measured</h3>
+<p>The same network with one graph and with two, three times each from another random start, on the same test weeks.</p>
+<h3>Good to know</h3>
+<p>A result of almost zero is a result too. To make sure that the test could find an effect at all, I erased rides by a rule that only streets explain. The network with the streets found {{found}}% of the rule, the one without them {{foundblind}}%.</p>
+
+<!-- borrow | bikelab/forecast.py -->
+<h3>What it shows</h3>
+<p>How well three ways of forecasting do in Tartu, one day before, with more and more days of local rides to look at.</p>
+<h3>How it was measured</h3>
+<p>The violet network was trained in Helsinki, Oslo, Bergen and Trondheim. In Tartu it only looks at the last days, it is not trained there. All three are tested on the same seven days, 25 to 31 July 2019.</p>
+<h3>Good to know</h3>
+<p>Seven days are a small test, and differences of one or two points can be chance.</p>
+
+<!-- fall | site/make/compare.py -->
+<h3>What it shows</h3>
+<p>Rides in each year, when the year 2019 is 100.</p>
+<h3>How it was measured</h3>
+<p>All rides that are left after the same cleaning. The files of Oslo begin in April 2019, so its first year misses a winter in which few people ride. In Bergen the year 2026 ends with the bikes, in November.</p>
+<h3>Good to know</h3>
+<p>The weather moved no year by more than {{weathermax}}%. With the usual weather the numbers for 2026 are {{trondheim_calm}} in Trondheim, {{oslo_calm}} in Oslo and {{bergen_calm}} in Bergen.</p>
+
+<!-- hops | bikelab/stories.py -->
+<h3>What it shows</h3>
+<p>How many rides of each length were gone in 2023, compared with 2019.</p>
+<h3>How it was measured</h3>
+<p>Only stands that were used in both years count, and only months with rides in both. Length is the way through the streets between the two stands. Rides back to the same stand are left out.</p>
+<h3>Good to know</h3>
+<p>The pandemic, new prices and work from home came in the same years. They could make all rides fewer, but it is hard to see why they should take the short ones first. Scooters would.</p>
+
+<!-- commute | bikelab/describe.py -->
+<h3>What it shows</h3>
+<p>The share of workday rides that start in rush hour, six to nine and three to six.</p>
+<h3>How it was measured</h3>
+<p>All workdays of each year. A rising line means that the other rides fell faster than the commute, not that more people commute.</p>
+<h3>Good to know</h3>
+<p>The share is a sign and not a count. Nobody asked the riders where they were going.</p>

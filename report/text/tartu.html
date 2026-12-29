@@ -21,7 +21,7 @@
     <figure><h3>Rides by hour and weekday</h3><div id="weekgrid"></div><figcaption>The stands lock from one to five in the morning.</figcaption></figure>
     <div class="words">
       <h2>No morning rush to speak of</h2>
-      <p>In Oslo or Bergen the week stands on two legs, eight in the morning and four in the afternoon. In Tartu's first July the morning is a small step and the day climbs until the evening. A weekend day carries {{ (t.years[0].weekend_ratio * 100)|size }} of a workday. Students are away in July, and people were trying out something new.</p>
+      <p>In Oslo or Bergen the week stands on two legs, eight in the morning and four in the afternoon. In Tartu's first July the morning is a small step and the day climbs until the evening. Only {{ (t.years[0].rush_share * 100)|size }} of the workday rides start in rush hour. A weekend day carries {{ (t.years[0].weekend_ratio * 100)|size }} of a workday. Students are away in July, and people were trying out something new.</p>
     </div>
   </div>
 </section>
@@ -62,7 +62,7 @@
     <div class="words">
       <h2>The motor cancels the hill</h2>
       {% set K = t.kinds %}
-      <p>Tartu ran two kinds of bikes on the same hills in the same weeks, which makes it a clean experiment. On a regular bike the climb costs {{ by(K.regular.climb.bands, **{"from": 1.5}).slower|size }} more time than the way down at a slope of about two percent. On an electric bike it costs nothing that can be measured.</p>
+      <p>Tartu ran two kinds of bikes on the same hills in the same weeks, which makes it a clean experiment. On a regular bike the climb costs {{ by(K.regular.climb.bands, **{"from": 1.5}).slower|size }} more time than the way down at a slope of about two percent, likely between {{ by(K.regular.climb.bands, **{"from": 1.5}).low|size }} and {{ by(K.regular.climb.bands, **{"from": 1.5}).high|size }}. On an electric bike it costs {{ by(K.electric.climb.bands, **{"from": 1.5}).slower|size }}, and the likely range from −{{ by(K.electric.climb.bands, **{"from": 1.5}).low|size }} to +{{ by(K.electric.climb.bands, **{"from": 1.5}).high|size }} includes nothing at all.</p>
       <p>The effect reaches the trucks. Regular bikes drift downhill and pile up at the bottom, {{ (-K.regular.hill.per_10m)|one }} points for every ten metres. Electric bikes stay where they are. In Bergen, without motors, the drift is {{ (-hills.bergen.per_10m)|one }} points.</p>
     </div>
     <figure><h3>Extra time uphill, same pair of stations in both directions</h3><div class="plot" id="climb"></div></figure>

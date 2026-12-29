@@ -304,6 +304,7 @@ export class Stage {
     this.now = scene;
     document.body.dataset.scene = scene.id;
     body.toggle('photo', !!scene.photo);
+    body.toggle('flat', !!scene.sheet);
     if (scene.photo) {
       if (scene.strips) this.photos.off();
       else this.photos.on(scene.photo, scene.el, !was || !!was.photo);
@@ -431,7 +432,7 @@ export class Stage {
       g.fillRect(0, this.low - 26, this.W, this.H);
       g.restore();
     }
-    const text = !this.narrow && !this.now?.photo && this.now?.id !== 'numbers' && $('section.now .panel'); // nothing is drawn under the text
+    const text = !this.narrow && !this.now?.photo && !this.now?.sheet && $('section.now .panel'); // nothing is drawn under the text
     if (text) {
       const x = text.offsetLeft + text.offsetWidth,
         e = g.createLinearGradient(x + 4, 0, x + 40, 0);
@@ -597,6 +598,36 @@ export class Stage {
       g.fillStyle = '#fff';
       g.fillText(value, x + w, y);
     }
+    g.restore();
+  }
+  /** How long a kilometre is on the screen right now. */
+  scale(g, section) {
+    if (this.flying) return;
+    const q = this.room(section),
+      n = this.narrow,
+      m = [100, 200, 500, 1000, 2000, 5000].findLast(v => v * this.cam.k < (n ? 84 : 130)) || 100,
+      w = m * this.cam.k,
+      x = q.x + q.w - (n ? 6 : 4),
+      y = q.y + q.h - (n ? 10 : 2);
+    g.save();
+    g.lineCap = 'butt';
+    for (const [c, wide] of [
+      ['rgba(0,0,0,.88)', 6],
+      ['#93959b', 1.5],
+    ]) {
+      g.beginPath();
+      g.moveTo(x - w, y - 5);
+      g.lineTo(x - w, y);
+      g.lineTo(x, y);
+      g.lineTo(x, y - 5);
+      g.strokeStyle = c;
+      g.lineWidth = wide;
+      g.stroke();
+    }
+    this.label(g, m < 1000 ? `${m} m` : `${m / 1000} km`, x - w / 2, y - 13, {
+      size: n ? 12 : 14 * this.f,
+      color: '#c9c9c6',
+    });
     g.restore();
   }
   dot(g, x, y, r, c) {

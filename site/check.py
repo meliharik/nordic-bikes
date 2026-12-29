@@ -29,7 +29,10 @@ WIDER = "document.documentElement.scrollWidth - innerWidth"
 ROOM = """[...document.querySelectorAll('main > section')].map(s => { const p = s.querySelector('.panel');
     return [s.id, p.offsetTop, s.offsetHeight - p.offsetTop - p.offsetHeight] })"""
 OPEN = "[document.querySelector('#stage').style.opacity, document.body.classList.contains('cut')]"
+NOTE = "[document.querySelector('#note').open, document.querySelectorAll('#note tbody tr').length]"
 SHORT = {
+    "brief",
+    "method",
     "numbers",
     "diary",
     "day",
@@ -110,6 +113,7 @@ class Visitor:
                     break
             else:
                 self.fault(f"{i}: nothing answers the pointer")
+        self.notes(p, ids)
         for w, h in WINDOWS:
             p.set_viewport_size({"width": w, "height": h})
             p.wait_for_timeout(500)
@@ -121,6 +125,32 @@ class Visitor:
         p.context.close()
         return ids
 
+    def notes(self, p, ids):
+        """Every drawing has a note with a table, and every number of the page can be downloaded."""
+        links = p.evaluate("[...document.querySelectorAll('.how')].map(a => [a.closest('section').id, a.href])")
+        drawn = p.evaluate(
+            "[...document.querySelectorAll('section:not(.tall, [data-photo], [data-doors])')].map(s => s.id)"
+        )
+        if [i for i, _ in links] != drawn:
+            self.fault(f"notes for {[i for i, _ in links]}, but drawings are {drawn}")
+        for i, _ in links:
+            p.evaluate(f"document.getElementById('{i}').scrollIntoView()")
+            p.wait_for_timeout(250)
+            p.evaluate(f"document.querySelector('#{i} .how').click()")
+            p.wait_for_timeout(250)
+            opened, rows = p.evaluate(NOTE)
+            if not opened or rows < 2:
+                self.fault(f"{i}: the note has {rows} rows")
+            p.keyboard.press("ArrowDown")
+            if p.evaluate(NOW) != i:
+                self.fault(f"{i}: the arrow keys turn the page behind the note")
+            p.keyboard.press("Escape")
+            if p.evaluate(NOTE)[0]:
+                self.fault(f"{i}: the note stays open")
+        for u in p.evaluate("[...document.querySelectorAll('.finds a')].map(a => a.hash.slice(1))"):
+            if u not in ids:
+                self.fault(f"a finding leads to {u}, which is not there")
+
     def phones(self, url):
         for size in PHONES:
             p = self.page(size, has_touch=True, is_mobile=True, device_scale_factor=2)
@@ -128,7 +158,10 @@ class Visitor:
             p.wait_for_timeout(700)
             if p.evaluate(WIDER) > 0:
                 self.fault(f"phone {size}: wider than the screen")
-            if size[1] < 1000 and min(top for i, top, _ in p.evaluate(ROOM) if i not in ("numbers", "open")) < 250:
+            if (
+                size[1] < 1000
+                and min(top for i, top, _ in p.evaluate(ROOM) if i not in ("numbers", "brief", "method", "open")) < 250
+            ):
                 self.fault(f"phone {size}: the text covers the picture")
             p.context.close()
 

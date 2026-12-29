@@ -235,23 +235,27 @@ export function days(S, D) {
 export function hill(S, D) {
   const el = $('#hill'),
     of = k => D.hill[k].map(([a, b, v]) => [(a + b) / 2, v]),
+    range = k => D.hill[k].map(([a, b, , , l, h]) => [(a + b) / 2, l, h]),
     a = of('regular'),
     b = of('electric'),
     xs = a.map(p => p[0]),
-    sign = v => (v < 0 ? '−' : '+') + num(Math.abs(v)) + '%';
+    sign = v => (v < 0 ? '−' : '+') + num(Math.abs(v)) + '%',
+    say = (name, q) => `${name} ${sign(q[2])}, likely ${sign(q[4])} to ${sign(q[5])}`;
   return chart(
     S,
     el,
     new Chart(S, el, {
       x: [0, 2.75],
-      y: [-10, 30],
+      y: [-20, 47],
       xs,
       yt: [
+        [-20, '−20%'],
         [-10, '−10%'],
         [0, 'same'],
         [10, '+10%'],
         [20, '+20%'],
         [30, '+30%'],
+        [40, '+40%'],
       ],
       xt: [
         [0.02, 'flat'],
@@ -259,23 +263,37 @@ export function hill(S, D) {
         [2, '2 m'],
       ],
       lines: [
-        { name: 'Electric bike', color: GREY, w: 3.5, parts: [b], dots: true, at: b[1], off: [-24, 28] },
+        {
+          name: 'Electric bike',
+          color: GREY,
+          w: 3.5,
+          parts: [b],
+          band: range('electric'),
+          shade: 'rgba(119,122,128,.3)',
+          dots: true,
+          at: b[1],
+          off: [-24, 34],
+        },
         {
           name: 'Regular bike',
           color: REAL,
           w: 4,
           parts: [a],
+          band: range('regular'),
+          shade: 'rgba(255,255,255,.13)',
           dots: true,
           at: a[3],
-          off: [-70, -30],
-          offn: [-60, -24],
+          off: [-210, -30],
+          offn: [-120, -34],
         },
       ],
     }),
     {
-      text: 'Extra time uphill, by metres climbed in a hundred',
+      text: S.narrow
+        ? 'Extra time uphill, by metres climbed in a hundred'
+        : 'Extra time uphill, by metres climbed in a hundred. The bands are the likely ranges',
       read: i =>
-        `<b>${num(D.hill.regular[i][0], 1)} to ${num(D.hill.regular[i][1], 1)} m in a hundred</b><br>Regular bike ${sign(a[i][1])}<br>Electric bike ${sign(b[i][1])}`,
+        `<b>${num(D.hill.regular[i][0], 1)} to ${num(D.hill.regular[i][1], 1)} m in a hundred</b><br>${say('Regular bike', D.hill.regular[i])}<br>${say('Electric bike', D.hill.electric[i])}`,
     },
   );
 }

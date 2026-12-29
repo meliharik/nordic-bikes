@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from bikelab import context, crowds, exposure, sources, stories, trips
+from bikelab import context, crowds, exposure, flows, sources, stories, trips, weather_model
 from bikelab.geo import haversine, sun_elevation
 from bikelab.util import clean_json, day_number, read_json
 
@@ -147,3 +147,71 @@ def test_result_files_hold_plain_numbers(tmp_path):
     assert json.loads(json.dumps(x)) == {"1": 1.23457, "a": [1, 2], "b": None}
     (tmp_path / "x.json.gz").write_bytes(gzip.compress(b'{"ok": 1}'))
     assert read_json(tmp_path, "x") == {"ok": 1}
+
+
+def test_a_wet_year_is_not_a_bad_year():
+    """Three years with the same riders. The second one had three times the rain, and rain keeps people at home."""
+    rng = np.random.default_rng(4)
+    day = np.arange(day_number("2021-01-01"), day_number("2024-01-01"))
+    date = pd.to_datetime(day * 86400, unit="s")
+    season = np.sin((date.dayofyear.to_numpy() - 100) / 365 * 2 * np.pi)
+    rain = rng.exponential(2, len(day)) * np.where(date.year == 2022, 3, 1) * (rng.random(len(day)) < 0.5)
+    daily = pd.DataFrame(
+        {
+            "day": day,
+            "temp": 8 + 9 * season + rng.normal(0, 3, len(day)),
+            "rain": rain,
+            "wind": rng.gamma(4, 3, len(day)),
+            "cloud": rng.uniform(0, 100, len(day)),
+            "fresh_snow": rng.random(len(day)) < 0.03,
+            "daylight": 12 + 6 * season,
+            "dow": (day + 3) % 7,
+            "day_off": rng.random(len(day)) < 0.03,
+            "away": rng.random(len(day)) < 0.03,
+        }
+    )
+    dry = 300 * np.exp(0.4 * season)
+    n = rng.poisson(dry * np.exp(-0.05 * np.minimum(rain, 14)))
+    rides = pd.DataFrame({"day": np.repeat(day, n), "year": np.repeat(date.year, n)})
+    f = weather_model.daily_frame(rides, daily)
+    years = weather_model.normal_years(rides, daily, weather_model.fit(f), draws=100)["years"]
+    real = [n[date.year == y].sum() / dry[date.year == y].sum() for y in (2021, 2022, 2023)]
+    for y, share in zip(years, real):
+        assert y["trips"] == n[date.year == y["year"]].sum()
+        assert y["lo"] < y["weather"] < y["hi"]
+        assert y["weather"] == pytest.approx((share / np.mean(real) - 1) * 100, abs=1.5)
+    assert years[1]["weather"] < -4 and max(v["normal"] for v in years) / min(v["normal"] for v in years) < 1.02
+
+
+def test_the_price_of_a_hill_comes_with_a_range():
+    """Pairs of stands a kilometre apart, one of them 17 metres higher, and every way up takes a fifth longer."""
+    rng = np.random.default_rng(1)
+    pairs = 30
+    stands = pd.DataFrame({"lat": np.tile([0.0, 0.009], pairs), "lon": np.repeat(np.arange(pairs) * 1.0, 2)})
+    stands["elev"] = np.tile([0.0, 17.0], pairs)
+    rows = [
+        (2 * i + a, 2 * i + 1 - a, 300 * (1.2 if a == 0 else 1) * rng.lognormal(0, 0.2))
+        for i in range(pairs)
+        for a in (0, 1)
+        for _ in range(60)
+    ]
+    out = flows.hill_speed(pd.DataFrame(rows, columns=["o", "d", "dur"]), stands)
+    (band,) = out["bands"]
+    assert (out["pairs"], band["from"], band["to"]) == (pairs, 1.5, 2)
+    assert band["low"] < band["slower"] < band["high"]
+    assert band["slower"] == pytest.approx(20, abs=3)
+
+
+def test_an_hour_of_rain_is_compared_with_dry_hours_around_it():
+    rng = np.random.default_rng(2)
+    first, days = day_number("2025-03-03"), 7 * 30
+    day, hour = np.repeat(np.arange(first, first + days), 24), np.tile(np.arange(24), days)
+    rain = np.where(rng.random(len(day)) < 0.15, 1.0, 0.0)
+    n = rng.poisson(np.where(hour >= 6, 60, 0) * np.where(rain > 0, 0.7, 1))
+    rides = pd.DataFrame({"day": np.repeat(day, n), "hour": np.repeat(hour, n)})
+    weather = pd.DataFrame({"day": day, "hour": hour, "rain": rain, "holiday": 0})
+    q = weather_model.rain_by_moment(rides, weather)
+    for slot, v in q["slots"].items():
+        lo, hi = q["ranges"][slot]["steady"]
+        assert lo < v["steady"] < hi
+        assert v["steady"] == pytest.approx(-30, abs=4)

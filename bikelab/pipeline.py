@@ -75,6 +75,7 @@ def run(key, data, ctx, log=print):
             "away": W.linear_effect(m, "away", 1),
             "dow": [0.0] + [W.linear_effect(m, f"dow_{d}")[0] for d in range(1, 7)],
         }
+        out["weather"] |= W.normal_years(trips, daily, m)
         lo, hi, _ = W.odd_days(f, m)
         out["odd_days"] = {"quiet": lo, "busy": hi}
         hol = C.holiday_table(CITIES[key].country, sorted(trips["year"].unique().tolist()))

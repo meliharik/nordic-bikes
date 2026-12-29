@@ -21,7 +21,15 @@
   ]
  ],
  "credits": "Rides: open data of Helsinki Region Transport (HSL) and City Bike Finland. Map: OpenStreetMap contributors. Weather: Open Meteo.",
+ "dataset": "Helsinki city bike statistics, 2016 to 2025",
+ "licence": [
+  "CC BY 4.0",
+  "https://creativecommons.org/licenses/by/4.0/"
+ ],
+ "period": "2016-05/2025-10",
+ "place": "Helsinki and Espoo, Finland",
  "extra": {
+  "normalfrom": 2017,
   "day": {
    "start": 25200
   },
@@ -74,20 +82,20 @@
   }
  }
 }-->
-  <section id="open" data-part="When" data-photo="helsinki_open" data-way="streets">
+  <section id="open" data-part="In short" data-photo="helsinki_open" data-way="streets">
     <div class="panel">
       <h1>Helsinki by city bike</h1>
-      <p>Every ride of ten summers, from 2016 to 2025.</p>
+      <p>Every published ride of ten summers, from 2016 to 2025.</p>
       <dl class="nums">
         <div><dt>rides</dt><dd>{{rides}}</dd></div>
         <div><dt>stands</dt><dd>{{laststands}}</dd></div>
         <div><dt>kilometres</dt><dd>{{totalkm}}</dd></div>
       </dl>
-      <div class="row"><a class="go" href="#day">Start</a></div>
+      <div class="row"><a class="go" href="#day">Start</a><span class="by">By <a href="https://meliharik.dev/">Melih Arık</a>, {{updated}}</span></div>
     </div>
     <p class="credit">A city bike in Helsinki, 2021. {{by:helsinki_open}}</p>
   </section>
-  <section id="day" data-part="When">
+  <section id="day" data-part="In short">
     <div class="panel">
       <h2>One Thursday, {{maxdayn}} rides</h2>
       <p>On 6 June 2019 the holidays had just begun, and it was dry and 22 degrees. No other day had more rides. The map draws 6,500 of them, along likely ways, because the data only knows start and end.</p>
@@ -103,6 +111,22 @@
       <span id="out"></span>
     </div>
   </section>
+  <section id="brief" class="tall" data-part="In short">
+    <div class="panel sheet split">
+      <div>
+        <h2>Helsinki in six findings</h2>
+        <p>They come from {{rides}} rides, all that is left of {{published}} published ones after cleaning. Each line leads to its chart, and under each chart are its data and its method.</p>
+      </div>
+      <ol class="finds">
+        <li><a href="#normal"><b>{{fall}}%</b><span>of the rides are gone since the best year, 2019, although there are more stands now. The weather does not explain it.</span></a></li>
+        <li><a href="#morning"><b>{{lostmorning}}%</b><span>of the workday rides between six and nine were gone in 2023, compared with 2019 at the same stands. Working from home is the likely reason.</span></a></li>
+        <li><a href="#rail"><b>{{rail}}%</b><span>of all rides start or end beside a metro or train station. The bike is the first and the last mile.</span></a></li>
+        <li><a href="#strike"><b>+{{strike1}}%</b><span>rides on the first day of the strike in September 2021, when metro and trams stood still.</span></a></li>
+        <li><a href="#limit"><b>{{over24}}%</b><span>of the rides now last longer than half an hour, up from {{over23}}%, since the pass includes a full hour. The number of rides hardly changed.</span></a></li>
+        <li><a href="#tomorrow"><b>{{machine}}%</b><span>of the ups and downs at single stands can be seen one day ahead. Chance sets a limit at {{ceiling}}%.</span></a></li>
+      </ol>
+    </div>
+  </section>
   <section id="years" data-part="When">
     <div class="panel">
       <h2>The best year was 2019</h2>
@@ -115,10 +139,23 @@
       </div>
     </div>
   </section>
+  <section id="normal" data-part="When">
+    <div class="panel">
+      <h2>A cold summer cost {{cold}}%, a hot one gave {{hot}}%</h2>
+      <p>The summer of 2017 was cold, those of 2018 and 2024 were warm. I gave every year the weather that is usual for its weeks and counted again. The rise until 2019 and the fall after it stay. The small gain of 2024 does not.</p>
+      <div class="bars" style="--max:{{more24normalraw}}">
+        <h3>Rides in 2024, compared with 2023</h3>
+        <dl><div style="--v:{{more24raw}}"><dt>As counted</dt><dd>+{{more24}}%</dd></div><div class="ref" style="--v:{{more24normalraw}}"><dt>With the usual weather</dt><dd>−{{more24normal}}%</dd></div></dl>
+      </div>
+    </div>
+  </section>
   <section id="morning" data-part="When">
     <div class="panel">
       <h2>The morning never came back</h2>
       <p>Between six and nine {{lostmorning}}% of the workday rides were gone in 2023, compared with 2019 at the same stands. Working from home is the likely reason.</p>
+      <dl class="nums">
+        <div><dt>stands that were there in both years</dt><dd>{{leftstands}}</dd></div>
+      </dl>
     </div>
   </section>
   <section id="months" data-part="When">
@@ -128,6 +165,18 @@
       <div class="bars" style="--max:{{maxdayraw}}">
         <h3>Rides in one day</h3>
         <dl><div style="--v:{{maxdayraw}}"><dt>Busiest day<small>{{maxday}}</small></dt><dd>{{maxdayn}}</dd></div><div class="ref" style="--v:{{maxmonthraw}}"><dt>An average day in {{maxmonth}}</dt><dd>{{maxmonthn}}</dd></div><div class="ref" style="--v:{{minmonthraw}}"><dt>An average day in {{minmonth}}</dt><dd>{{minmonthn}}</dd></div><div style="--v:{{mindayraw}}"><dt>Quietest day<small>{{minday}}</small></dt><dd>{{mindayn}}</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="week" data-part="When">
+    <div class="panel">
+      <h2>The commute lost some of its weight</h2>
+      <p>One average week, and the brighter a square, the more rides start in this hour. The way to work and the way home still stand out, but less than before 2020. At the weekend the city rides all afternoon.</p>
+      <div class="bars" style="--max:{{free2025raw}}">
+        <h3>Workday rides that start in rush hour</h3>
+        <dl><div class="ref" style="--v:{{rush2019raw}}"><dt>2019</dt><dd>{{rush2019}}%</dd></div><div style="--v:{{rush2021raw}}"><dt>2021</dt><dd>{{rush2021}}%</dd></div><div style="--v:{{rush2025raw}}"><dt>2025</dt><dd>{{rush2025}}%</dd></div></dl>
+        <h3>Rides on a weekend day, for 100 on a workday</h3>
+        <dl><div class="ref" style="--v:{{free2019raw}}"><dt>2019</dt><dd>{{free2019}}</dd></div><div style="--v:{{free2025raw}}"><dt>2025</dt><dd>{{free2025}}</dd></div></dl>
       </div>
     </div>
   </section>
@@ -159,8 +208,8 @@
       <h2>A ride takes {{avgmin}} minutes on average</h2>
       <p>Half of all rides are over after {{midmin}} minutes. The edge at half an hour is the old price list, more about that on the next screen.</p>
       <dl class="rows">
+        <div><dt>The middle half of all rides</dt><dd>{{halfmin}} min</dd></div>
         <div><dt>Average distance</dt><dd>{{avgkm}} km</dd></div>
-        <div><dt>Shorter than five minutes</dt><dd>{{under5}}%</dd></div>
         <div><dt>Longer than an hour</dt><dd>{{over60}}%</dd></div>
         <div><dt>Back to the same stand</dt><dd>{{round}}%</dd></div>
         <div><dt>Farthest ride<small>{{fardate}}, {{fartime}}</small></dt><dd>{{farkm}} km</dd></div>
@@ -169,8 +218,8 @@
   </section>
   <section id="limit" data-part="The rides">
     <div class="panel">
-      <h2>Thirty extra minutes, and nobody new</h2>
-      <p>Until 2023 a pass included half an hour, and riders hurried to make it. Since 2024 it is a full hour. People keep the bike longer now, but the number of rides grew by only {{more24}}%.</p>
+      <h2>Thirty extra minutes, but no more rides</h2>
+      <p>Until 2023 a pass included half an hour, and riders hurried to make it. Since 2024 it is a full hour. People keep the bike longer now, but the rides grew by only {{more24}}%, and with the usual weather they would have become fewer.</p>
       <div class="bars" style="--max:{{over24raw}}">
         <h3>Rides over half an hour, of 100</h3>
         <dl><div class="ref" style="--v:{{over23raw}}"><dt>2023</dt><dd>{{over23}}</dd></div><div style="--v:{{over24raw}}"><dt>2024</dt><dd>{{over24}}</dd></div></dl>
@@ -188,10 +237,10 @@
       <h2>Cold is a slope, not a cliff</h2>
       <p>There is no temperature at which Helsinki puts the bike away. At freezing point {{t0}}% of the rides are gone, step by step.</p>
       <dl class="rows">
-        <div><dt>At freezing point<small>compared with 15 degrees</small></dt><dd>−{{t0}}%</dd></div>
-        <div><dt>At 20 degrees</dt><dd>+{{t20}}%</dd></div>
-        <div><dt>An hour of steady rain<small>on a workday morning</small></dt><dd>−{{rain_morning}}%</dd></div>
-        <div><dt>The same rain<small>on a weekend afternoon</small></dt><dd>−{{rain_weekend}}%</dd></div>
+        <div><dt>At freezing point<small>compared with 15 degrees, likely {{t0range}}</small></dt><dd>−{{t0}}%</dd></div>
+        <div><dt>At 20 degrees<small>likely {{t20range}}</small></dt><dd>+{{t20}}%</dd></div>
+        <div><dt>An hour of steady rain<small>on a workday morning, likely {{rain_morning_range}}</small></dt><dd>−{{rain_morning}}%</dd></div>
+        <div><dt>The same rain<small>on a weekend afternoon, likely {{rain_weekend_range}}</small></dt><dd>−{{rain_weekend}}%</dd></div>
       </dl>
     </div>
   </section>
@@ -205,12 +254,24 @@
   <section id="stands" data-part="The city">
     <div class="panel">
       <h2>{{top1}} is the busiest stand</h2>
-      <p>It stands at the metro of Ruoholahti. Every circle is a stand, and its size is the number of rides that start there.</p>
+      <p>It stands at the metro of Ruoholahti. Every circle is a stand, and its size is its rides a day since April 2024.</p>
       <div class="bars" style="--max:{{top1raw}}">
         <h3>Busiest stands, rides a day</h3>
         <dl id="top"><div style="--v:{{top1raw}}"><dt>{{top1}}</dt><dd>{{top1n}}</dd></div><div style="--v:{{top2raw}}"><dt>{{top2}}</dt><dd>{{top2n}}</dd></div><div style="--v:{{top3raw}}"><dt>{{top3}}</dt><dd>{{top3n}}</dd></div><div style="--v:{{top4raw}}"><dt>{{top4}}</dt><dd>{{top4n}}</dd></div><div style="--v:{{top5raw}}"><dt>{{top5}}</dt><dd>{{top5n}}</dd></div></dl>
         <h3>Quietest stand</h3>
         <dl id="low"><div class="ref" style="--v:{{quietraw}}"><dt>{{quiet}}</dt><dd>{{quietn}}</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="tide" data-part="The city">
+    <div class="panel">
+      <h2>By one o'clock {{tidebikes}} bikes have moved</h2>
+      <p>On a workday the bikes gather at the offices of Ruoholahti and Salmisaari and in the centre, and until the evening they flow back to the new homes at the western harbour and on Sompasaari. An amber circle has more bikes than at five in the morning, a blue one has fewer.</p>
+      <div class="bars" style="--max:{{gain1raw}}">
+        <h3>More bikes at {{tidehour}}</h3>
+        <dl class="more"><div style="--v:{{gain1raw}}"><dt>{{gain1}}</dt><dd>+{{gain1n}}</dd></div><div style="--v:{{gain2raw}}"><dt>{{gain2}}</dt><dd>+{{gain2n}}</dd></div><div style="--v:{{gain3raw}}"><dt>{{gain3}}</dt><dd>+{{gain3n}}</dd></div></dl>
+        <h3>Fewer bikes</h3>
+        <dl class="less"><div style="--v:{{lose1raw}}"><dt>{{lose1}}</dt><dd>−{{lose1n}}</dd></div><div style="--v:{{lose2raw}}"><dt>{{lose2}}</dt><dd>−{{lose2n}}</dd></div></dl>
       </div>
     </div>
   </section>
@@ -228,6 +289,23 @@
     <div class="panel">
       <h2>More than half of all rides touch a station</h2>
       <p>Only {{railstands}} stands are close to a metro or a train, but {{rail}}% of the rides start or end at one. In the morning the bikes bring people to the train, in the evening they carry them home.</p>
+    </div>
+  </section>
+  <section id="drivers" data-part="The city">
+    <div class="panel">
+      <h2>What lies around a busy stand</h2>
+      <p>I compared {{driversn}} stands by everything within 300 metres. Cafes, shops and a metro go together with more rides, height and distance from the centre with fewer. The dot is the best guess, the line is the likely range.</p>
+      <dl class="nums">
+        <div><dt>of the differences explained</dt><dd>{{driversr2}}%</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="find" data-part="The city">
+    <div class="panel">
+      <h2>Look up a stand</h2>
+      <p>Choose a name, or click on the map. The lines lead to the five stands where its rides end most often.</p>
+      <select id="stand" aria-label="Stand"></select>
+      <div id="found" aria-live="polite"></div>
     </div>
   </section>
   <section id="strike" data-part="The city">
@@ -267,11 +345,11 @@
       <p>How many bikes will leave each stand in each hour? Part of it is chance, so no forecast can pass {{ceiling}}%. Forecasts like this are the topic of my thesis.</p>
       <div class="bars" style="--max:{{ceilingraw}}">
         <h3>Ups and downs explained</h3>
-        <dl><div class="ref" style="--v:{{ceilingraw}}"><dt>The best possible</dt><dd>{{ceiling}}%</dd></div><div class="it" style="--v:{{machineraw}}"><dt>The machine</dt><dd>{{machine}}%</dd></div><div class="ref" style="--v:{{usualraw}}"><dt>The usual day</dt><dd>{{usual}}%</dd></div><div class="ref" style="--v:{{lastweekraw}}"><dt>Same hour last week</dt><dd>{{lastweek}}%</dd></div></dl>
+        <dl><div class="ref" style="--v:{{ceilingraw}}"><dt>The best possible</dt><dd>{{ceiling}}%</dd></div><div class="it" style="--v:{{machineraw}}"><dt>The machine</dt><dd>{{machine}}%</dd></div><div class="ref" style="--v:{{adjustedraw}}"><dt>The usual day, adjusted to yesterday</dt><dd>{{adjusted}}%</dd></div><div class="ref" style="--v:{{usualraw}}"><dt>The usual day</dt><dd>{{usual}}%</dd></div></dl>
       </div>
     </div>
   </section>
-  <section id="numbers" data-part="All numbers">
+  <section id="numbers" class="tall" data-part="All numbers">
     <div class="panel sheet">
       <h2>All numbers</h2>
       <div class="cols">
@@ -287,10 +365,14 @@
           <div><dt>Busiest hour</dt><dd>{{peak}}</dd></div>
           <div><dt>Most rides in one hour</dt><dd>{{recordn}}</dd></div>
           <div><dt>Most bikes out at once</dt><dd>{{once}}</dd></div>
+          <div><dt>Rush hour share in 2025</dt><dd>{{rush2025}}%</dd></div>
+          <div><dt>Weather effect on a year</dt><dd>up to {{weathermost}}%</dd></div>
         </dl></div>
         <div><h3>The rides</h3><dl>
           <div><dt>Average ride</dt><dd>{{avgmin}} min</dd></div>
           <div><dt>Typical ride, half are shorter</dt><dd>{{midmin}} min</dd></div>
+          <div><dt>The middle half</dt><dd>{{halfmin}} min</dd></div>
+          <div><dt>One in ten is longer than</dt><dd>{{tenthmin}} min</dd></div>
           <div><dt>Average distance</dt><dd>{{avgkm}} km</dd></div>
           <div><dt>Farthest ride</dt><dd>{{farkm}} km</dd></div>
           <div><dt>All rides</dt><dd>{{totalkm}} km</dd></div>
@@ -310,6 +392,8 @@
           <div><dt>Rides on the favourite trip</dt><dd>{{pair1n}}</dd></div>
           <div><dt>Rides that touch a station</dt><dd>{{rail}}%</dd></div>
           <div><dt>Bikes on vans, of 100 rides</dt><dd>{{vanlow}} to {{vanhigh}}</dd></div>
+          <div><dt>Bikes out of place at {{tidehour}}</dt><dd>{{tidebikes}}</dd></div>
+          <div><dt>{{holiday1}}</dt><dd>−{{holiday1n}}%</dd></div>
           <div><dt>Rides at freezing point</dt><dd>−{{t0}}%</dd></div>
           <div><dt>Steady rain, workday morning</dt><dd>−{{rain_morning}}%</dd></div>
           <div><dt>Steady rain, weekend</dt><dd>−{{rain_weekend}}%</dd></div>
@@ -323,9 +407,29 @@
           <div><dt>Better than luck</dt><dd>{{times}} times</dd></div>
           <div><dt>Tomorrow explained</dt><dd>{{machine}}%</dd></div>
           <div><dt>The usual day explains</dt><dd>{{usual}}%</dd></div>
+          <div><dt>Adjusted to yesterday</dt><dd>{{adjusted}}%</dd></div>
           <div><dt>The most that is possible</dt><dd>{{ceiling}}%</dd></div>
+          <div><dt>Misses an hour of the city by</dt><dd>{{machinemiss}}%</dd></div>
+          <div><dt>The best simple rule misses it by</dt><dd>{{rulemiss}}%</dd></div>
           <div><dt>Daily total explained</dt><dd>{{explained}}%</dd></div>
         </dl></div>
+      </div>
+    </div>
+  </section>
+  <section id="method" class="tall" data-part="All numbers">
+    <div class="panel sheet split">
+      <div>
+        <h2>How this was made</h2>
+        <p>Everything here can be checked and done again. The code, the tables and the findings are public.</p>
+        <p class="links"><a href="https://github.com/meliharik/nordic-bikes">Code</a><a href="{{tables}}">All tables</a><a href="https://github.com/{{repo}}/blob/main/FINDINGS.md">All findings</a></p>
+      </div>
+      <div class="told">
+        <div><h3>The data</h3><p>The open files of Helsinki Region Transport and City Bike Finland have every ride of ten summers, from May 2016 to October 2025: when it starts and ends, at which stands, and how far the bike rolled. They have no names, no ages and no GPS.</p></div>
+        <div><h3>What was left out</h3><p>{{published}} rides are published. {{duplicates}} of them are exact copies, {{falsestarts}} are false starts, {{over3h}} last longer than three hours and {{oddstands}} have no known stand in the area. {{rides}} are left.</p></div>
+        <div><h3>Counted and estimated</h3><p>Rides, days, hours and stands are plain counts. What rain, cold and height do is an estimate from comparisons, and it comes with a likely range. In 19 of 20 such studies the range would hold the true value.</p></div>
+        <div><h3>What it cannot say</h3><p>Who the riders are, why they ride and which streets they take. And two things that go together are not always cause and effect. Where I give a reason, the text says how sure it is.</p></div>
+        <div><h3>Use it</h3><p>Take the numbers, charts and tables, also for a newspaper, and link to this page. The rides are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. If you find a mistake, <a href="https://github.com/{{repo}}/issues">write to me on GitHub</a>.</p></div>
+        <div><h3>Who made it</h3><p><a href="https://meliharik.dev/">Melih Arık</a>, software engineer and master's student at the University of Tartu. The forecasts belong to my thesis. This is not a page of the city or of the operator.</p></div>
       </div>
     </div>
   </section>

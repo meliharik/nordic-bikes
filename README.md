@@ -21,11 +21,12 @@ This repository holds what they share, and the comparison of all five cities.
 | `results/` | Every number of the comparison as JSON |
 | `report/` | Writes `FINDINGS.md` from the results, for all four projects |
 | `site/` | [Makes the pages](site), for all four projects |
-| `docs/` | The page, served by GitHub Pages |
+| `docs/` | The page, served by GitHub Pages, with the table behind every chart in `docs/data` |
 
 ## What came out
 
-* **Four cities, one thermometer.** From 15 degrees down to 5, Oslo, Bergen, Trondheim and Helsinki each lose between 25 and 30 percent of their rides.
+* **Four cities, one thermometer.** From 15 degrees down to 5, Oslo, Bergen, Trondheim and Helsinki each lose between 25 and 29 percent of their rides.
+* **A good year can be a dry one.** With the weather that is usual for its weeks, no year in Norway moves by more than 5 percent, but some stories change: Oslo's best year since 2022 loses its lead, and Trondheim's jump of 2024 shrinks from 33 to 24 percent.
 * **In every city the lane wins.** At the same distance, a route with cycling infrastructure all the way draws between 26 percent (Trondheim) and 102 percent (Helsinki) more rides than one without. In none of the five cities does the range touch zero.
 * **The past already knows the street.** For stands with a history, neither graph matters: they change the squared error by less than 0.4 percent in Oslo, Bergen, Trondheim and Helsinki, and hiding the street details by less than 0.1 percent. Streets decide where people ride, not how tomorrow differs from today.
 * **I tried to break that result.** I erased 20 percent of Bergen's rides by a rule that only streets explain. A network that has never seen a street found 85 percent of the rule on its own, with the street details it was 88. The clearest street effect in real rides, lanes in Helsinki's rain, would lower a forecast's error by 0.03 percent if it were known exactly.
@@ -39,6 +40,7 @@ The idea goes back to [Behroozi and Shabanpour (2026)](https://doi.org/10.1038/s
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Same hour last week | −13.9% | −26.4% | −32.3% | 20.2% | 6.1% |
 | Usual level, refreshed every night | 37.5% | 32.0% | 27.3% | 38.2% | 56.3% |
+| Usual level, scaled by the last day | 41.0% | 32.2% | 27.9% | 58.9% | 57.0% |
 | Boosted trees | 45.8% | 36.2% | 31.5% | 62.7% | 52.8% |
 | Network without a graph | 45.5% | 36.0% | 31.5% | 62.7% | 50.8% |
 | Network with the graph of stands | 45.4% | 36.2% | 31.7% | 62.8% | 52.3% |
@@ -49,13 +51,13 @@ The idea goes back to [Behroozi and Shabanpour (2026)](https://doi.org/10.1038/s
 
 What is in the comparison:
 
-* **Usual level**: what a stand does at this hour of the week, refreshed every night. It is a stronger opponent than it looks.
+* **Usual level**: what a stand does at this hour of the week, refreshed every night. Multiplied by how busy the last day was, it is a stronger opponent than it looks, above all in Helsinki, where the season ends during the test.
 * **Boosted trees** with the same inputs as the networks.
 * **Three networks**: without a graph, with the graph of stands, with both graphs. Each is trained three times.
 * **Two placebos**: the street details hidden, and the details of one route handed to another at random.
 * **A ceiling**: the best possible score if riders decide independently of each other.
 
-Everything is scored on the last five weeks of each city (the last week in Tartu), 1, 3, 6 and 24 hours ahead. Ranges come from drawing whole test days again and again.
+Everything is scored on the last five weeks of each city (the last week in Tartu), 1, 3, 6 and 24 hours ahead, and this table is the average of the four. The pages show the forecast made one day before, which is a little harder. Ranges come from drawing whole test days again and again.
 
 ## The package
 
@@ -101,6 +103,8 @@ How the numbers become pages is written in [site](site). Helsinki needs 8 GB of 
 | --- | --- |
 | Temperature, rain over a day, holidays | Poisson regression with smooth curves and an own level for every half month |
 | An hour of rain | Every rainy hour against dry hours at the same time of the week nearby |
+| A year with the usual weather | The same Poisson model, checked on whole months |
+| What a hill costs | The same two stands in both directions |
 | Distance, lanes, main roads, hills | Gravity model with an own size for every origin and every destination |
 | What kind of stand is this? | K means on the hourly rhythm |
 | Why is this stand busy? | Ridge regression on its surroundings, scored on stands it has not seen |

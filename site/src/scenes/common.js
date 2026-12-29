@@ -434,7 +434,7 @@ export const pair = (id, make) => (S, D) => {
       cuts: o.cuts,
       marks: o.marks,
       lines: [
-        { name: a.name, color: GREY, w: 3, parts: [a.p], at: a.at, off: a.off, offn: a.offn },
+        { name: a.name, color: GREY, w: 3, parts: [a.p], at: a.at, off: a.off, offn: a.offn, dots: o.dots },
         {
           name: b.name,
           color: REAL,
@@ -444,6 +444,7 @@ export const pair = (id, make) => (S, D) => {
           at: b.at,
           off: b.off,
           offn: b.offn,
+          dots: o.dots,
         },
       ],
     }),
@@ -456,7 +457,7 @@ export const columns = (id, make) => (S, D) => {
   const el = $('#' + id),
     o = make(D, S),
     v = o.v,
-    low = Math.min(0, ...v),
+    low = Math.min(0, ...v, ...(o.range || []).map(r => r[0])),
     top = Math.max(0, ...v),
     [y, yt] = low < 0 ? [Math.ceil(-low / 10) * 10 * 1.06, []] : nice(top * 1.04),
     hi = o.mark ?? [];
@@ -472,8 +473,13 @@ export const columns = (id, make) => (S, D) => {
       xt: n => o.names(n).map((t, i) => [i, t]),
       top: low < 0,
       cols: v.map((q, i) => [i, q, hi.includes(i) ? '#fff' : '#6d7078']),
+      range: o.range?.map((r, i) => [i, ...r]),
       notes: v
-        .map((q, i) => (o.label === false && !(o.tell || hi).includes(i) ? null : [i, q, o.say ? o.say(q) : num(q)]))
+        .map((q, i) =>
+          o.label === false && !(o.tell || hi).includes(i)
+            ? null
+            : [i, o.range && q < 0 ? o.range[i][0] : q, o.say ? o.say(q) : num(q)],
+        )
         .filter(Boolean),
     }),
     { text: o.text, read: o.read },
@@ -531,11 +537,7 @@ export function balance(S, D) {
       x: [0, x1],
       y: [-m, m],
       xs: [],
-      yt: [
-        [-m, 'loses bikes'],
-        [0, 'even'],
-        [m, 'wins bikes'],
-      ],
+      yt: [-1, -0.5, 0, 0.5, 1].map(f => [f * m, f ? `${f < 0 ? '−' : '+'}${num(Math.abs(f * m))}` : 'even']),
       xt,
       points: P,
       lines: [
@@ -553,14 +555,40 @@ export function balance(S, D) {
       ],
     }),
     {
-      text: 'Every dot is a stand, by its height above the sea',
+      text: S.narrow
+        ? 'Bikes won or lost of 100, by height'
+        : 'Bikes won or lost, of 100 that come or go. Every dot is a stand, by its height above the sea',
       read: i =>
-        `<b>${P[i][2]}</b><br>${num(P[i][0])} m high<br>${Math.abs(P[i][1]) < 0.5 ? 'as many bikes come as go' : P[i][1] > 0 ? 'more bikes come than go' : 'more bikes go than come'}`,
+        `<b>${P[i][2]}</b><br>${num(P[i][0])} m high<br>${Math.abs(P[i][1]) < 0.5 ? 'as many bikes come as go' : `${num(Math.abs(P[i][1]))} of 100 bikes ${P[i][1] > 0 ? 'won' : 'lost'}`}`,
     },
   );
 }
 
 /* ================================================================ the city */
+/** Two circles that say how many rides a size means. */
+function sizes(S, g, el, most, R) {
+  if (S.flying) return;
+  const e = Math.pow(10, Math.floor(Math.log10(most))),
+    top = [5, 2, 1].map(k => k * e).find(v => v <= most * 0.8) || e / 2,
+    q = S.room(el),
+    r = R(top),
+    x = q.x + q.w - r - 6,
+    y = q.y + q.h - 58 * S.f;
+  g.save();
+  S.dot(g, x, y - r, r + 5, 'rgba(0,0,0,.8)');
+  for (const v of [top, top / 5]) {
+    const k = R(v);
+    S.ring(g, x, y - k, k, '#93959b', 1.4);
+    S.label(g, num(v, v < 1 ? 1 : 0), x - r - 10, y - (v === top ? 2 * r - 6 : 6), {
+      size: 14 * S.f,
+      color: '#c9c9c6',
+      align: 'right',
+    });
+  }
+  S.label(g, 'rides a day', x + r, y + 14 * S.f, { size: 14 * S.f, color: '#c9c9c6', align: 'right' });
+  g.restore();
+}
+
 export function stands(S, D) {
   const el = $('#stands'),
     T = S.stands,
@@ -660,6 +688,10 @@ export function stands(S, D) {
         names.forEach(k =>
           S.tag(g, T[k].name, S.X(T[k].x), S.Y(T[k].y), R(T[k]), { bold: true, avoid, size: S.narrow ? 14 : 16 * S.f }),
         );
+      }
+      if (!S.held) {
+        S.scale(g, el);
+        if (!S.narrow) sizes(S, g, el, most, v => Math.sqrt(v / most) * big * S.f);
       }
       return !calm && now - t0 < 2200;
     },
@@ -785,6 +817,7 @@ export function trips(S, D) {
         S.dot(g, S.X(s.x), S.Y(s.y), 5.5, hot >= 0 ? YOU : '#fff');
         S.tag(g, s.name, S.X(s.x), S.Y(s.y), 8, { bold: true, avoid, size: S.narrow ? 14 : 16 * S.f });
       }
+      S.scale(g, el);
       return !calm && S.now === this;
     },
   };
@@ -938,5 +971,3 @@ export function tomorrow(S, D) {
     },
   );
 }
-
-export const numbers = () => ({ a: 0, dim: 0.13, draw: () => false });

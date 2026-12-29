@@ -45,8 +45,25 @@
     <div class="words">
       <h2>It was the short hops that left</h2>
       <p>Rides under 750 metres fell by {{ short[2]|size }} to {{ short[0]|size }}. Rides over three and a half kilometres fell by {{ far[2]|size }} to {{ far[0]|size }}. Evenings lost more than mornings.</p>
-      <p>That is the footprint of the rental scooter, which came to these streets in the same years and is made for short, unplanned trips. The city of Bergen names the same cause.</p>
+      <p>That is the footprint of the rental scooter, which came to these streets in the same years and is made for short, unplanned trips. The city of Bergen, too, says that the fall began with the scooters.</p>
       {% call why("What the data cannot settle") %}<p>The pandemic, new prices and scooters all fall into the same four years. A pandemic alone would hit commutes as well as evenings, and a price rise would hit long and short rides alike, so the shape of the loss points to scooters. It does not prove it.</p>{% endcall %}
+    </div>
+  </div>
+  <div class="split">
+    <div class="words">
+      <h2>It was not the weather</h2>
+      {% set oy = o.weather.years %}{% set by_ = b.weather.years %}{% set ty = t.weather.years %}
+      {% macro fallen(y, a, z, k) %}{{ ((by(y, year=z)[k] / by(y, year=a)[k] - 1) * 100)|size }}{% endmacro %}
+      <p>A wet summer costs rides, so a good year can simply be a dry one. I gave every year the weather that is usual for its weeks and counted again. No year in the three cities moves by more than 5%. Bergen's fall from 2020 to 2026 is {{ fallen(by_, 2020, 2026, "normal") }} instead of {{ fallen(by_, 2020, 2026, "trips") }}.</p>
+      <p>Two stories change. Oslo's best year since 2022 loses its lead: with the usual weather 2026 has {{ by(oy, year=2026).normal|round(-3)|n0 }} rides and 2024 has {{ by(oy, year=2024).normal|round(-3)|n0 }}. And Trondheim's jump of 2024, when a bus pass began to unlock city bikes, shrinks from {{ fallen(ty, 2023, 2024, "trips") }} to {{ fallen(ty, 2023, 2024, "normal") }}. May 2024 was five degrees warmer than May 2023.</p>
+      {% call why("How this was measured") %}<p>The model of daily rides behind the temperature curve gives every day an effect of its weather. Each day is moved to the average effect that the weather of the same weeks had in all years, and the days are added up again. The ranges come from drawing the model again and again.</p>
+      <p>The model learns from single days. To see whether it holds for longer spells too, whole months were compared with the same months a year before and after. For every 10 rides that the model gives to the weather, the months show {{ (b.weather.check.slope * 10)|n0 }} in Bergen, {{ (o.weather.check.slope * 10)|n0 }} in Oslo and {{ (t.weather.check.slope * 10)|n0 }} in Trondheim. Some people only wait for the next dry day. That makes the true effect on a whole year smaller, not larger.</p>{% endcall %}
+    </div>
+  </div>
+  <div class="split">
+    <div class="words">
+      <h2>The commute goes last</h2>
+      <p>While the rides became fewer, the share of rush hour grew in all three cities. In Bergen it kept growing until the end, from {{ (year(b, 2020).rush_share * 100)|size }} of the workday rides in 2020 to {{ (year(b, 2026).rush_share * 100)|size }} in 2026. In Trondheim it reached {{ (year(t, 2023).rush_share * 100)|size }} in 2023 and fell to {{ (year(t, 2026).rush_share * 100)|size }}, because most of the rides that came with the bus pass start at other hours.</p>
     </div>
   </div>
   <dl class="facts" style="margin-top:clamp(56px,6vw,90px)">
@@ -157,6 +174,7 @@
       <h2>Bikes roll downhill and stay there</h2>
       <p>The higher a station sits, the more bikes it loses. In Bergen every ten metres of height cost a station {{ (-b.hill.per_10m)|one }} points of its balance, in Trondheim {{ (-t.hill.per_10m)|one }}, in Oslo {{ (-o.hill.per_10m)|one }}. People ride down and find another way back up.</p>
       <p>So the bikes have to be carried. For every hundred rides, trucks in Oslo move at least {{ o.trucks.lower|n0 }} bikes and at most {{ o.trucks.upper|n0 }}.</p>
+      <p>A stand can lose bikes month after month only if somebody brings new ones. So a stand far from even is also one that the trucks visit. In Bergen the riders themselves bring back what they take at {{ even(b.hill)|size }} of the stands, within one bike of a hundred, in Trondheim at {{ even(t.hill)|size }} and in Oslo at {{ even(o.hill)|size }}.</p>
       {% call why("How the truck work was bounded") %}<p>The lower number only undoes drift that never cancels out over the season. The upper number puts every station back to its morning level each night. What the operator really does lies between the two.</p>{% endcall %}
     </div>
     <figure>
@@ -165,6 +183,12 @@
       <div class="plot" id="hill"></div>
       <figcaption>One dot per station, sized by rides. Plus ten means arrivals outnumber departures by ten percent of all traffic there.</figcaption>
     </figure>
+  </div>
+  <div class="split">
+    <div class="words">
+      <h2>A tide that turns after lunch</h2>
+      <p>On an average workday {{ moved(o.stations).bikes|n0 }} bikes in Oslo stand somewhere else at {{ moved(o.stations).hour }} than at five in the morning. In Bergen it is {{ moved(b.stations).bikes|n0 }} at {{ moved(b.stations).hour }}, in Trondheim {{ moved(t.stations).bikes|n0 }} at {{ moved(t.stations).hour }}. In Oslo they roll from the north and east into the old centre and to the harbour, in Bergen they gather around the university. Until midnight most of them are back.</p>
+    </div>
   </div>
   <figure>
     <h3>Extra time uphill, on the same pair of stations in both directions</h3>

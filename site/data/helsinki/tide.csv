@@ -1,0 +1,455 @@
+stand,more_or_fewer_bikes_at_13:00_than_at_5:00,at_22:00
+Salmisaarenranta,38.2,3.4
+Erottajan aukio,35.0,6.3
+Itämerentori,32.5,4.4
+Eteläesplanadi,32.2,8.5
+Unioninkatu,25.4,11.7
+Töölönlahden puisto,23.1,7.6
+Porthania,21.8,1.8
+"Aalto-yliopisto (M), Korkeakouluaukio",21.8,0.4
+Varsapuistikko,20.5,1.3
+Rautatientori / länsi,20.4,3.8
+Meilahden sairaala,20.4,-4.3
+Kaapelitehdas,17.7,1.6
+Kalasatama (M),15.5,7.4
+Kasarmitori,15.4,0.8
+Rautatientori / itä,14.2,3.0
+Kanavaranta,14.1,12.0
+Senaatintori,12.9,2.8
+Viikin tiedepuisto,12.9,1.8
+Suomenlahdentie,11.9,3.5
+Narinkka,11.5,-6.3
+Töölönlahdenkatu,11.2,0.5
+Korkeasaari,11.1,0.9
+Leppävaarankäytävä,10.9,6.6
+Mannerheimintie,9.9,1.7
+A.I. Virtasen aukio,9.8,-2.8
+Petter Wetterin tie,9.8,3.5
+Valimotie,9.1,0.7
+Orionintie,9.1,2.0
+Vanha Kauppahalli,8.8,2.3
+Leppävaaranaukio,8.8,3.8
+Hernesaarenranta,8.4,7.9
+Rautatieläisenkatu,8.3,1.0
+Keilaniemi (M),8.3,-0.1
+Elimäenkatu,8.2,-1.6
+Verkkosaari,8.1,1.4
+Sähkömies,8.0,0.0
+Kiasma,7.9,1.0
+Asentajanpuisto,7.5,1.9
+"Aalto-yliopisto (M), Tietotie",7.3,-0.2
+Keilaranta,7.2,-0.9
+Vanha kirkkopuisto,7.0,2.1
+Valimon asema,7.0,-0.2
+Kauppakeskus Columbus,6.8,-0.4
+Gebhardinaukio,6.4,-1.4
+Ehrenströmintie,6.0,1.8
+Uimastadion,5.9,0.7
+Teollisuuskatu,5.6,0.1
+Kamppi (M),5.5,0.1
+Hietaniemenkatu,5.5,4.2
+Keilalahti,5.2,0.2
+Herttoniemi (M),5.1,-0.2
+Innopoli,5.1,-0.3
+Teurastamo,4.8,3.5
+Piispansilta,4.8,-0.6
+Pukinmäen asema,4.7,0.7
+Eerikinkatu,4.6,0.2
+Arabian kauppakeskus,4.6,3.2
+Seurasaari,4.4,0.6
+Roihupelto,4.3,2.6
+Itäkeskus (M),4.3,-0.6
+Ulappasilta,4.1,0.3
+Mellunmäki (M),3.8,0.9
+Malminkartanon asema,3.8,-0.1
+Tekniikantie,3.7,-0.7
+Maarinranta,3.5,-0.2
+Hakaniemi (M),3.4,4.8
+Puotila (M),3.4,1.3
+Länsiterminaali,3.3,1.1
+Länsituuli,3.3,0.6
+Baana,3.2,-0.2
+Eläinmuseo,3.2,-1.9
+Puotinharju,3.2,1.5
+Myllypuro (M),3.2,-2.1
+Säteri,3.1,-1.1
+Mosaiikkitori,2.9,-0.3
+Derby Business Park,2.9,0.6
+Malmin asema,2.8,-0.1
+Siilitie (M),2.6,3.4
+Voikukantie,2.6,0.7
+Koetilankuja,2.6,1.5
+Tapionaukio,2.5,0.1
+Lintulahdenkatu,2.4,0.2
+Itäkeskus Metrovarikko,2.4,0.1
+Rastila (M),2.1,1.1
+Ala-Malmin tori,2.1,0.2
+Kontula (M),1.9,-0.5
+Hagalundinpuisto,1.8,-0.8
+Tynnyritie,1.8,0.1
+Kaisaniemenpuisto,1.7,3.2
+Mustikkamaa,1.7,3.5
+Kauppakeskus Kaari,1.7,-0.1
+Revontulentie,1.6,-0.5
+Ratsutori,1.6,-0.3
+Abraham Wetterin tie,1.5,0.6
+Stenbäckinkatu,1.4,-0.9
+Paciuksenkaari,1.4,-0.5
+Käpylän asema,1.4,-0.6
+Oulunkylän asema,1.4,0.2
+Kruunuvuorenrannan lautta,1.4,0.5
+Ilmalan asema,1.3,-2.6
+Upseerinkatu,1.3,0.3
+Kalevankatu,1.2,0.3
+Näyttelijäntie,1.2,-0.4
+Hämeenlinnanväylä,1.2,0.2
+Tuulimäki,1.2,-0.8
+Urheilupuisto (M),1.2,1.4
+Malmin sairaala,1.1,-0.2
+Olarinluoma,1.1,0.8
+Mastokatu,1.0,3.4
+Vuosaaren liikuntapuisto,1.0,0.8
+Tapiolan urheilupuisto,1.0,1.7
+Laivasillankatu,0.9,-0.2
+Ruskeasuon varikko,0.9,-0.9
+Hertanmäenkatu,0.8,-2.8
+Pitäjänmäen asema,0.8,-0.9
+Tapanilan asema,0.8,0.0
+Hanasaari,0.8,0.5
+Kulttuuriaukio,0.8,-0.1
+Betonimies,0.8,-0.5
+Mellstenintie,0.8,0.8
+Ajomiehentie,0.7,0.4
+Tietäjä,0.7,-0.7
+Laajasalon ostoskeskus,0.6,-0.4
+Hankasuontie,0.6,0.2
+Westendinasema,0.6,0.1
+Majurinkulma,0.6,-0.1
+Väärämäentie,0.5,-0.4
+Pirkkolan liikuntapuisto,0.5,-0.2
+Gallen-Kallelan tie,0.5,0.2
+Elfvik,0.5,-0.1
+Esterinportti,0.4,-1.4
+Urhea-kampus,0.4,-0.8
+Punakiventie,0.4,0.3
+Lallukankuja,0.4,-0.1
+Paloheinän maja,0.4,0.1
+Aurinkotuulenkatu,0.3,0.3
+Heikinlaakso,0.3,0.2
+Kalannintie,0.3,-0.2
+Kannelmäen asema,0.3,-0.8
+Koivusaari (M),0.3,1.8
+Gransinmäki,0.3,-0.3
+Kesäkatu,0.2,0.1
+Huopalahden asema,0.2,-0.5
+Nokkala,0.2,0.0
+Mäkkylän asema,0.2,-0.6
+Pohjois-Haagan asema,0.1,-0.7
+Siltavoudintie,0.1,-0.7
+Maununneva,0.1,0.3
+Malminkartanonhuippu,0.1,-0.1
+Mankkaanaukio,0.1,-0.2
+Läkkitori,0.1,1.0
+Leppävaaran urheilupuisto,0.1,0.8
+Velodrominrinne,0.0,-0.1
+Marttila,-0.0,-0.5
+Kivikonlaita,0.0,-0.3
+Kivikon liikuntapuisto,0.0,0.1
+Puistolan VPK,-0.0,0.0
+Tilketori,0.0,-0.2
+Tuohipolku,-0.0,0.3
+Piispanportti,-0.0,-0.1
+Friisilänaukio,0.0,0.3
+Paciuksenkatu,-0.1,-0.6
+Saunalahdentie,-0.1,0.6
+Lepolantie,-0.1,-0.1
+Alakiventie,-0.1,-0.1
+Kurkimäki,-0.1,-0.6
+Jakomäki,-0.1,-0.2
+Kansallismuseo,-0.2,0.3
+Humikkalankuja,-0.2,-0.1
+Vanha Tapanilantie,-0.2,0.1
+Etupellonpuisto,-0.2,0.1
+Paloheinäntie,-0.2,0.5
+Paloheinän kirjasto,-0.2,-0.2
+Otaranta,-0.2,2.7
+Haukilahdenranta,-0.2,0.6
+Nuottaniementie,-0.2,0.1
+Avaruuskatu,-0.2,0.0
+Korppaanmäentie,-0.3,-0.9
+Ratapihantie,-0.3,-3.1
+Isosaarentie,-0.3,0.7
+Lettopolku,-0.3,-0.5
+Siltamäki,-0.3,0.1
+Mikkolantie,-0.3,-0.9
+Kuusisaari,-0.3,-0.3
+Ahertajantie,-0.3,-0.9
+Mäkitorpantie,-0.4,-0.1
+Helluntairaitti,-0.4,0.1
+Syystie,-0.4,-0.3
+Piikintie,-0.4,-0.2
+Honkasuo,-0.4,-0.1
+Jollas,-0.4,1.4
+Golfpolku,-0.4,-0.3
+Westendintie,-0.4,-0.3
+Lystimäensilta,-0.4,-0.2
+Kutsuntatie,-0.4,-0.3
+Vartioharjuntie,-0.5,0.1
+Teerisuontie,-0.5,-0.2
+Karviaistie,-0.5,-0.1
+Matinlahdenranta,-0.5,-0.1
+Nelikkotie,-0.5,-0.4
+Yhdyskunnankuja,-0.5,-0.1
+Leppävaaran uimahalli,-0.5,0.8
+Torpanranta,-0.6,1.2
+Puotilantie,-0.6,0.1
+Aurinkolahdenaukio,-0.6,0.8
+Kontulankaari,-0.6,-0.3
+Jakomäentie,-0.6,-0.4
+Trumpettikuja,-0.6,-0.0
+Mankkaanlaaksontie,-0.6,-0.1
+Kauppakorkeakoulu,-0.7,-1.0
+Koskelantie,-0.7,1.1
+Torpparinmäentie,-0.7,-0.0
+Kannelmäen liikuntapuisto,-0.7,0.7
+Metsänneidonpolku,-0.7,-1.0
+Tiistinkallio,-0.7,0.0
+Säterinrinne,-0.7,-0.5
+Radiokatu,-0.8,-1.4
+Huovitie,-0.8,-1.0
+Tuukkalantie,-0.8,-0.4
+Töyrynummi,-0.8,-0.1
+Saniaiskuja,-0.8,-0.3
+Savela,-0.8,0.4
+Haukilahdensolmu,-0.8,-0.1
+Haukilahdenaukio,-0.8,0.8
+Linnakepolku,-0.8,0.1
+Maistraatintori,-0.9,-2.2
+Meri-Rastilan tori,-0.9,-0.7
+Rukatunturintie,-0.9,0.5
+Halmetie,-0.9,0.2
+Laulurastaantie,-0.9,-0.1
+Lystimäki,-0.9,-0.1
+Vermo,-0.9,-0.2
+Gyldenintie,-1.0,-0.3
+Töölöntulli,-1.0,-0.2
+Kustaankartano,-1.0,-0.7
+Alppikylä,-1.0,0.1
+Kaustisentie,-1.0,-0.9
+Hauenkallio,-1.0,-0.8
+Toppelundinportti,-1.0,0.3
+Käskynhaltijantie,-1.1,-0.9
+Haakoninlahdenkatu,-1.1,0.1
+Siilitie 13,-1.1,-0.8
+Kivikonkaari,-1.1,-1.0
+Kotinummentie,-1.1,0.1
+Suurpellonaukio,-1.1,0.1
+Tupasaarentie,-1.2,-0.4
+Porolahden koulu,-1.2,-0.2
+Puotilan ostoskeskus,-1.2,0.7
+Koukkusaarentie,-1.2,-0.4
+Varustuksentie,-1.2,-0.5
+Toppelundintie,-1.2,-0.0
+Hauenkalliontie,-1.2,2.2
+Piispankallio,-1.2,-0.5
+Sallatunturintie,-1.3,-0.7
+Kuunkatu,-1.3,-0.7
+Itäportti,-1.3,-0.8
+Auringonkatu,-1.3,-0.8
+Lukutori,-1.3,-0.2
+Säterinniitty,-1.3,-0.4
+Pohjolanaukio,-1.4,-0.3
+Takomotie,-1.4,-0.7
+Von Daehnin katu,-1.4,-0.3
+Marjaniemi,-1.4,-0.2
+Puotinkylän kartano,-1.4,0.6
+Halkaisijantie,-1.4,-0.4
+Lokitie,-1.4,-0.5
+Tiistiläntie,-1.4,-0.7
+Komeetankatu,-1.4,-0.2
+Postipuun koulu,-1.4,-0.6
+Verkatehtaanpuisto,-1.5,0.8
+Tammisalon aukio,-1.5,0.5
+Kurkimäentie,-1.5,-0.4
+Huhtakuja,-1.5,-0.3
+Pajupillintie,-1.5,-1.1
+Matinkyläntie,-1.5,-0.3
+Pohjolankatu,-1.6,-0.8
+Vanha Viertotie,-1.6,-0.8
+Maunula,-1.6,-0.7
+Mamsellimyllynkatu,-1.6,-1.2
+Linnuntie,-1.6,-0.8
+Rajasaarentie,-1.7,-0.6
+Ruomelantie,-1.7,-1.0
+Laajalahden keskus,-1.7,-0.6
+Designmuseo,-1.8,-0.6
+Gunillantie,-1.8,-0.6
+Reiherintie,-1.8,-0.7
+Postipuisto,-1.8,-1.2
+Vuosaaren puistopolku,-1.8,-0.1
+Purjetie,-1.8,-0.7
+Ooppera,-1.9,4.8
+Kulosaari (M),-1.9,-0.3
+Tulisuontie,-1.9,-1.8
+Hakuninmaa,-1.9,-0.1
+Niittykumpu (M),-1.9,0.9
+Etuniementie,-1.9,-0.6
+Lastenlehto,-2.0,-1.1
+Puistokaari,-2.0,-1.1
+Humalniementie,-2.0,-0.5
+Rapakiventie,-2.0,-0.6
+Rummunlyöjänkatu,-2.0,-0.8
+Ruutikatu,-2.0,-1.4
+Vesakkotie,-2.1,-1.0
+Sumukuja,-2.1,-0.5
+Karhusuontie,-2.1,-0.3
+Annankatu,-2.2,0.7
+Kylävoudintie,-2.2,-1.0
+Leikosaarentie,-2.2,-0.9
+Pukinmäen liikuntapuisto,-2.2,-0.2
+Kuninkaantammi,-2.2,-0.4
+Vähäntuvantie,-2.2,-0.7
+Koivu-Mankkaa,-2.2,-0.9
+Mestarinkatu,-2.2,-2.6
+Painiitty,-2.2,0.4
+Aulangontie,-2.3,-1.0
+Herttoniemenranta,-2.4,-0.0
+Orpaanporras,-2.4,-1.8
+Jokipellontie,-2.4,-0.0
+Merisotilaantori,-2.5,-0.7
+Kirkkoherrantie,-2.5,-0.5
+Karhulantie,-2.5,0.4
+Tollinpolku,-2.5,-0.3
+Sateentie,-2.5,-0.4
+Pohjankulma,-2.5,-0.6
+Opastinsilta,-2.6,-12.5
+Viikin normaalikoulu,-2.6,2.5
+Koskelan varikko,-2.6,-1.7
+Haapasaarentie,-2.6,-0.3
+Komentajankatu,-2.6,0.5
+Ritarikatu,-2.7,-0.8
+Vallipolku,-2.7,-1.8
+Eteläinen Hesperiankatu,-2.8,1.2
+Kalkkihiekantie,-2.8,1.6
+Kaivonkatsojanpuisto,-2.8,0.3
+Mäntyviita,-2.8,-0.7
+Jäähalli,-2.9,1.4
+Munkkiniemen aukio,-2.9,1.6
+Arielinkatu,-2.9,6.0
+Jännetie,-2.9,-1.2
+Katariina Saksilaisen katu,-2.9,0.6
+Prinsessantie,-2.9,-1.9
+Kalevalantie,-2.9,-1.3
+Tontunmäentie,-2.9,-0.2
+Cygnaeuksenkatu,-3.0,-1.8
+Thalianaukio,-3.0,-1.1
+Hernepellontie,-3.0,-0.4
+Agronominkatu,-3.0,1.4
+Sinkilätie,-3.0,-0.1
+Margareetankuja,-3.1,-0.7
+Oravannahkatori,-3.1,-2.0
+Muusantori,-3.2,0.9
+Marjaniementie,-3.2,0.1
+Kaivopuisto,-3.3,3.9
+Sepetlahdentie,-3.3,-0.5
+Muurarinkuja,-3.3,-0.9
+Brahen puistikko,-3.4,-0.6
+Päijänteentie,-3.4,-1.8
+Sörnäinen (M),-3.5,0.3
+Diakoniapuisto,-3.5,-2.0
+Munkkivuoren ostoskeskus,-3.5,0.1
+Haukilahdenkatu,-3.5,0.1
+Muotoilijankatu,-3.5,0.6
+Relanderinaukio,-3.5,-0.9
+Kalkkipellonmäki,-3.5,-1.8
+Hietalahdentori,-3.6,-0.5
+Haapaniemenkatu,-3.6,2.4
+Herttoniemen kirkko,-3.6,-2.5
+Vallikatu,-3.7,-5.1
+Pihlajamäki,-3.8,-1.8
+Hakalehto,-3.8,-1.1
+Louhentori,-3.8,-1.1
+Lehtisaarentie,-3.9,-0.1
+Venttiilikuja,-4.0,-1.3
+Peukaloisentie,-4.0,-1.2
+Siilitie 9,-4.1,-1.9
+Viljelijäntie,-4.1,-0.4
+Jalavatie,-4.2,-1.7
+Pasilan asema,-4.2,-29.8
+Vilhonvuorenkatu,-4.2,2.6
+Leppäsuonaukio,-4.2,-10.5
+Otto Brandtin tie,-4.2,-0.4
+Ramsinniementie,-4.2,-1.7
+Marian Sairaala,-4.3,-1.8
+Brahen kenttä,-4.3,-1.5
+Laajalahden aukio,-4.3,4.3
+Eränkävijäntori,-4.3,-2.4
+Agnetankuja,-4.4,-0.2
+Pajamäki,-4.5,-1.2
+Perämiehenkatu,-4.8,-4.0
+Sammonpuistikko,-4.8,-1.4
+Kustaankatu,-4.8,-4.0
+Linnanmäki,-4.8,-2.9
+Sofianlehdonkatu,-4.8,-1.3
+Ida Aalbergin tie,-4.8,-1.4
+Haagan tori,-4.9,-0.6
+Postiljooninkatu,-4.9,-1.2
+Korppaantie,-5.0,-0.7
+Kriikunakuja,-5.0,0.1
+Niittymaa,-5.0,-0.4
+Heikkiläntie,-5.1,-1.0
+Isoisänsilta,-5.1,2.7
+Intiankatu,-5.2,-3.6
+Tyynenmerenkatu,-5.3,-2.4
+Käpyläntie,-5.3,-1.9
+Merihaka,-5.3,0.1
+Melkonkuja,-5.5,-1.6
+Heikkilänaukio,-5.5,-0.6
+Luoteisväylä,-5.5,-0.3
+Kiskontie,-5.5,-2.4
+Ulvilantie,-5.5,-1.7
+Tunnelitie,-5.5,-0.9
+Teljäntie,-5.6,-0.9
+Fleminginkatu,-5.7,-3.9
+Sepänkatu,-5.8,-3.1
+Jätkäsaarenlaituri,-6.0,-3.4
+Tilkantori,-6.0,0.6
+Mäkelänkatu,-6.1,-12.6
+Pernajantie,-6.1,-1.5
+Otsolahti,-6.3,-2.0
+Toinen linja,-6.6,-2.9
+Matinkartanontie,-6.7,-0.8
+Viiskulma,-6.8,-1.5
+Töölöntori,-6.9,-2.3
+Olympiastadion,-7.2,5.7
+Paavalinpuisto,-7.4,-3.2
+Vallilan varikko,-8.1,-9.7
+Kapteeninpuistikko,-8.4,-1.6
+Tenholantie,-8.4,-2.4
+Laivalahden puistotie,-8.4,0.5
+Kuikkarinne,-8.5,-2.0
+Liisanpuistikko,-8.7,2.8
+Arabiankatu,-8.7,2.2
+Messeniuksenkatu,-9.1,-2.1
+Länsisatamankatu,-9.2,-1.7
+Karhupuisto,-9.3,-11.3
+Huopalahdentie,-9.3,0.8
+Kuusitie,-9.8,-4.5
+Itälahdenkatu,-9.9,-1.9
+Juhana Herttuan tie,-10.1,-1.9
+Nordenskiöldinaukio,-10.2,-3.1
+Näkinsilta,-10.2,-1.8
+Jämeräntaival,-10.2,-5.0
+Lauttasaaren ostoskeskus,-10.4,-1.7
+Töölönkatu,-10.7,-1.7
+Ympyrätalo,-12.3,-1.3
+Kössi Koskisen aukio,-12.6,2.4
+Korjaamo,-12.7,-1.6
+Tilkanvierto,-12.7,-0.1
+Lauttasaarensilta,-13.4,-2.3
+Albertinkatu,-14.1,-3.5
+Välimerenkatu,-15.0,-3.4
+Apollonkatu,-16.1,-2.9
+Bermudankuja,-17.4,-4.3
+Länsisatamankuja,-18.4,-3.8
+Sompasaari,-37.4,-2.3

@@ -20,13 +20,22 @@ const FONTS = [
   ['Finlandica', 'finlandica-latin-wght-normal.woff2', '400 700'],
   ['Schibsted Grotesk', 'schibsted-grotesk-latin-wght-normal.woff2', '400 900'],
 ];
-const TYPE = { '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const TYPE = { '.webp': 'image/webp', '.woff2': 'font/woff2', '.csv': 'text/csv;charset=utf-8' };
+const UPDATED = '2026-12-29';
 
 const file = f => path.join(HERE, f),
   text = f => fs.readFileSync(file(f), 'utf8'),
   json = f => JSON.parse(text(f));
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 const PHOTOS = json('photos/photos.json');
+
+/** What stands behind a drawing, by screen. A note for one page goes before the one for all. */
+const NOTES = new Map(
+  [...text('pages/notes.html').matchAll(/<!-- (\w+)(?: (\w+))? \| (\S+) -->([^]*?)(?=<!--|$)/g)].map(
+    ([, scene, page, code, words]) => [`${scene} ${page ?? ''}`, { code, words: words.trim() }],
+  ),
+);
+const note = (scene, page) => NOTES.get(`${scene} ${page}`) || NOTES.get(`${scene} `);
 
 /** Every scene there is. A screen without a photo needs one with its name. */
 const SCENES = new Set(
@@ -53,8 +62,46 @@ function merge(a, b = {}) {
   return a;
 }
 
+/** The page and its tables as search engines read them. */
+function about(name, meta, canonical) {
+  const by = { '@type': 'Person', name: 'Melih Arık', url: 'https://meliharik.dev/' },
+    tables = fs.readdirSync(file(`data/${name}`)).filter(f => f !== 'find.csv');
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: '{{title}}',
+        description: '{{description}}',
+        author: by,
+        dateModified: UPDATED,
+        image: `${canonical}cover.jpg`,
+        mainEntityOfPage: canonical,
+        inLanguage: 'en',
+      },
+      {
+        '@type': 'Dataset',
+        name: meta.dataset,
+        description: `The tables behind the page {{title}}. ${meta.credits}`,
+        url: canonical,
+        creator: by,
+        license: meta.licence[1],
+        isAccessibleForFree: true,
+        temporalCoverage: meta.period,
+        spatialCoverage: meta.place,
+        distribution: tables.map(f => ({
+          '@type': 'DataDownload',
+          name: f,
+          encodingFormat: 'text/csv',
+          contentUrl: `${canonical}data/${f}`,
+        })),
+      },
+    ],
+  };
+}
+
 /** One page. `url` says where a file is found from this page, `canonical` is its public address. */
-function render(name, { url, style, code, canonical }) {
+function render(name, { url, style, code, canonical, where }) {
   const page = text(`pages/${name}.html`),
     end = page.indexOf('-->'),
     meta = JSON.parse(page.slice(4, end)),
@@ -88,8 +135,11 @@ function render(name, { url, style, code, canonical }) {
         `${p.urls.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">${i ? i + 1 : p.by}</a>`).join(' ')}, <a href="${p.licurl}" target="_blank" rel="noopener">${p.lic}</a>`,
     )
     .join('; ');
+  const [year] = UPDATED.split('-');
   const fixed = {
     ...meta,
+    updated: `${new Date(UPDATED).toLocaleString('en', { month: 'long' })} ${year}`,
+    tables: `https://github.com/${meta.repo}/tree/main/docs/${where ?? ''}data`,
     credits: `${meta.credits} Photos, cropped and darkened: ${credit}.`,
     more: meta.more.map(([u, t]) => `<a href="${u}">${t}</a>`).join(''),
   };
@@ -136,10 +186,33 @@ function render(name, { url, style, code, canonical }) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Melih Arık">
+<script type="application/ld+json">${JSON.stringify(about(name, meta, canonical)).replaceAll('</', '<\\/')}</script>
 ${FONTS.map(([, f]) => `<link rel="preload" href="${url('fonts/' + f)}" as="font" type="font/woff2" crossorigin>`).join('\n')}`;
 
+  // every drawing gets a link to its table, which opens the note that explains it
+  const has = f => fs.existsSync(file(`data/${name}/${f}.csv`)),
+    noted = [];
+  const main = words.replace(/<section id="(\w+)"[^]*?<\/section>/g, (section, id) => {
+    if (/^<section[^>]*(data-(photo|doors)|tall)/.test(section)) return section;
+    if (!note(id, name) || !has(id)) throw new Error(`${name}: ${id} has no ${has(id) ? 'note' : 'table'}`);
+    noted.push(id);
+    const link = `<p class="how-line"><a class="how" href="${url(`data/${name}/${id}.csv`)}" download="${name} ${id}.csv">Data and method</a></p>`,
+      end = section.search(/\n {4}<\/div>(\n {4}<div class="clock|\n {4}<p class="credit|\n {2}<\/section>)/);
+    if (end < 0) throw new Error(`${name}: ${id} has no panel`);
+    return `${section.slice(0, end)}\n      ${link}${section.slice(end)}`;
+  });
+  const notes = noted
+    .map(id => {
+      const { code, words } = note(id, name),
+        at = code.startsWith('https:') ? code : `https://github.com/meliharik/nordic-bikes/blob/main/${code}`;
+      return `<template id="n-${id}"><h2></h2>${words}<h3>The numbers</h3><p class="row"><a class="alt csv" download="${name} ${id}.csv">Download the table</a><a class="alt" href="${at}" target="_blank" rel="noopener">See the code</a></p><div class="table" tabindex="0" role="region" aria-label="Table"></div></template>`;
+    })
+    .join('\n');
+
   const parts = {
-    main: fill(words),
+    main: fill(main),
+    notes: fill(notes),
     meta: fill(head),
     photos,
     doors: doors ? fill(doors) : '',
@@ -189,11 +262,13 @@ if (where === '--one') {
   for (const [page, folder] of Object.entries(SITES[name])) {
     const base = folder ? '../files/' : 'files/',
       dir = path.join(where, folder);
-    fs.mkdirSync(dir, { recursive: true });
+    fs.rmSync(path.join(dir, 'data'), { recursive: true, force: true });
+    fs.cpSync(file(`data/${page}`), path.join(dir, 'data'), { recursive: true });
     fs.writeFileSync(
       path.join(dir, 'index.html'),
       render(page, {
-        url: f => base + copy(f),
+        url: f => (f.startsWith('data/') ? `data/${path.basename(f)}` : base + copy(f)),
+        where: folder,
         style: `<link rel="stylesheet" href="${base}${css}">`,
         code: `<script type="module" src="${base}${js}"></script>`,
         canonical: `${WEB}${repo}/${folder}`,
@@ -203,6 +278,16 @@ if (where === '--one') {
   for (const f of fs.readdirSync(file('fonts')).filter(f => f.endsWith('.txt')))
     fs.copyFileSync(file('fonts/' + f), path.join(files, f));
   fs.writeFileSync(path.join(where, '.nojekyll'), '');
+  fs.writeFileSync(
+    path.join(where, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${Object.values(SITES[name])
+  .map(folder => `  <url><loc>${WEB}${repo}/${folder}</loc><lastmod>${UPDATED}</lastmod></url>`)
+  .join('\n')}
+</urlset>
+`,
+  );
 } else {
   console.error(
     `node build.mjs <${Object.keys(SITES).join('|')}> <docs folder>\nnode build.mjs <page> --one <file.html>`,

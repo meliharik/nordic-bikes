@@ -145,12 +145,29 @@ def chg(v):
     return f"{'+' if v > 0 else chr(8722)}{abs(v):.0f}%"
 
 
+def moved(stations):
+    """Bikes that stand elsewhere at the fullest hour of an average workday than at five in the morning, and that hour."""
+    total = [[sum(s["tide"][5 : 6 + k]) for s in stations if s["active"]] for k in range(9)]
+    bikes = [sum(v for v in level if v > 0) for level in total]
+    k = bikes.index(max(bikes))
+    return {"bikes": bikes[k], "hour": f"{k + 6}:00"}
+
+
+def even(hill):
+    """Share of stands where riders bring back what they take, within one bike of a hundred."""
+    return sum(abs(q["net"]) < 1 for q in hill["dots"]) / len(hill["dots"]) * 100
+
+
 ENV = jinja2.Environment(
     loader=jinja2.FileSystemLoader(HERE / "text"), autoescape=True, trim_blocks=True, lstrip_blocks=True
 )
 ENV.filters.update(n0=n0, one=one, million=million, size=size, words=spelled, chg=chg)
 ENV.globals.update(
-    NAMES=NAMES, SITES=SITES, by=lambda rows, **kw: next(q for q in rows if all(q[k] == v for k, v in kw.items()))
+    NAMES=NAMES,
+    SITES=SITES,
+    moved=moved,
+    even=even,
+    by=lambda rows, **kw: next(q for q in rows if all(q[k] == v for k, v in kw.items())),
 )
 
 
@@ -255,6 +272,7 @@ def numbers(keys, load):
     name = [NAMES[k] for k in keys]
     out = ["## All the numbers"]
     for k in keys:
+        usual = {y["year"]: y for y in (A[k].get("weather") or {}).get("years", [])}
         rows = [
             [
                 y["year"],
@@ -266,6 +284,8 @@ def numbers(keys, load):
                 f"{y['rush_share'] * 100:.0f}%",
                 f"{y['weekend_ratio'] * 100:.0f}%",
                 f"{y['round_share'] * 100:.1f}%",
+                *([f"{round(usual[y['year']]['normal'], -3):,.0f}"] if usual else []),
+                *([sign(usual[y["year"]]["weather"], 1)] if usual else []),
             ]
             for y in A[k]["years"]
         ]
@@ -279,6 +299,7 @@ def numbers(keys, load):
             "Rush hour share",
             "Weekend day against workday",
             "Round trips",
+            *(["Rides with the usual weather", "Effect of the weather"] if usual else []),
         ]
         out += [f"### {NAMES[k]} by year", table(rows, head)]
     w = [k for k in keys if A[k].get("weather")]

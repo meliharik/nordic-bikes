@@ -1,0 +1,69 @@
+stand,partner_1,partner_2,partner_3,partner_4
+AHHAA,Soola,Uueturu,Eeden,Papli
+Aleksandri,Pargi,Kuu,Uueturu,Soola
+Anne saun,Annelinn,Põhja puiestee,Soola,Kalda tee
+Annelinn,Annelinna kiir,Kivilinna,Anne saun,Eeden
+Annelinna gümnaasium,Annelinn,Anne saun,Annelinna kiir,Kivilinna
+Annelinna keskus,Annelinna kiir,Kaunase puiestee,Eeden,Kalda tee
+Annelinna kiir,Annelinna keskus,Annelinn,Anne saun,Mõisavahe
+Aparaaditehas,Uueturu,Aleksandri,Sõbra,Soola
+Aura veekeskus,Soola,Tarmeko,Sõpruse sild,Uueturu
+EMÜ spordihoone,Torni,Uueturu,Pirogovi plats,Näituse
+ERM,Vahi,Roosi,Uueturu,Orava
+Eeden,Kaunase puiestee,Annelinna keskus,Ihaste,Soola
+Ihaste,Eeden,Annelinna keskus,Annelinna kiir,Annelinn
+J. Hurda,Uueturu,Pirogovi plats,Torni,K. E. von Baeri
+K. E. von Baeri,Uueturu,Näituse,Veeriku,Pirogovi plats
+Kaare,Lõunakeskus,Uueturu,Rahu,Raja
+Kalda tee,Eeden,Anne saun,Soola,Uueturu
+Kannikese,Veeriku,Lõunakeskus,Tulbi,Uueturu
+Karete,Rahu,Postimaja,Lõunakeskus,Kopli
+Kaunase puiestee,Eeden,Annelinna keskus,Kalda tee,Annelinn
+Kivilinna,Annelinn,Annelinna keskus,Kaunase puiestee,Põhja puiestee
+Kopli,Karete,Rahu,Uueturu,Postimaja
+Kuu,Pargi,Uueturu,Aleksandri,Rahu
+Kvissentali,Põllu,Vabadussild,ERM,Uueturu
+Lossi,Uueturu,Pirogovi plats,Näituse,Vanemuise park
+Lõunakeskus,Raja,Uueturu,Ränilinn,Kannikese
+Maarjamõisa,Lõunakeskus,Uueturu,W. Ostwaldi,Veeriku
+Magistri,Uueturu,Vabadussild,Soola,Raatuse kool
+Mõisavahe,Annelinna kiir,Annelinna keskus,Uueturu,Anne saun
+Näituse,Veeriku,Pirogovi plats,Uueturu,K. E. von Baeri
+Orava,Vahi,Vabadussild,Uueturu,ERM
+Papli,Uueturu,Soola,Turusild,Anne saun
+Pargi,Uueturu,Aleksandri,Kuu,Soola
+Pirogovi plats,Uueturu,Veeriku,Näituse,Soola
+Postimaja,Rahu,Kopli,Karete,Sõbra
+Põhja puiestee,Anne saun,Soola,Uueturu,Eeden
+Põllu,Vahi,Uueturu,Vabadussild,Kvissentali
+Raatuse,Raatuse kool,Uueturu,Pirogovi plats,Roosi
+Raatuse kool,Raatuse,Uueturu,Ülejõe park,Roosi
+Rahu,Uueturu,Karete,Sõbra,Viie tee rist
+Raja,Lõunakeskus,Uueturu,Ränilinn,Aleksandri
+Raudteejaam,Veeriku,Aparaaditehas,Uueturu,Lõunakeskus
+Riiamäe,Uueturu,Aparaaditehas,Pirogovi plats,Lõunakeskus
+Roosi,Uueturu,Soola,Vabadussild,ERM
+Ränilinn,Lõunakeskus,Tamme puiestee,Karete,Rahu
+Rüütli,Uueturu,Vabadussild,J. Hurda,Soola
+Sepa turg,Tarmeko,Karete,Rahu,Annelinna keskus
+Soola,Eeden,Turusild,Papli,Roosi
+Sõbra,Rahu,Uueturu,Aparaaditehas,Karete
+Sõpruse sild,Tarmeko,Eeden,Uueturu,Anne saun
+Tamme gümnaasium,Lõunakeskus,Uueturu,Veeriku,Raja
+Tamme kool,Tamme staadion,Uueturu,Tamme puiestee,Viie tee rist
+Tamme puiestee,Lõunakeskus,Viie tee rist,Tamme kool,Ränilinn
+Tamme staadion,Tamme kool,Tamme puiestee,Uueturu,Lõunakeskus
+Tarmeko,Sõpruse sild,Soola,Uueturu,Sepa turg
+Torni,Uueturu,Lõunakeskus,Pirogovi plats,EMÜ spordihoone
+Tulbi,Veeriku,Kannikese,Lõunakeskus,Pirogovi plats
+Turusild,Uueturu,Eeden,Soola,Papli
+TÜ raamatukogu,Aparaaditehas,Uueturu,Soola,Vanemuise park
+Tähtvere spordipark,Pirogovi plats,Vabadussild,Uueturu,Torni
+Uueturu,Eeden,Soola,Vabadussild,Pirogovi plats
+Vabadussild,Uueturu,Soola,Magistri,Roosi
+Vahi,Põllu,ERM,Orava,Vabadussild
+Vanemuise park,Uueturu,Pirogovi plats,Veeriku,TÜ raamatukogu
+Veeriku,Kannikese,Näituse,Raudteejaam,Pirogovi plats
+Viie tee rist,Rahu,Tamme puiestee,Lõunakeskus,Uueturu
+W. Ostwaldi,Lõunakeskus,Uueturu,Raatuse,Vanemuise park
+Ülejõe park,Uueturu,Raatuse kool,Roosi,Raatuse

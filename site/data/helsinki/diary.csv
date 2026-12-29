@@ -1,0 +1,78 @@
+day,first_hour,stands,hour_after,rides,usual_rides
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,0,34,14.0
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,1,42,7.0
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,2,86,7.0
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,3,228,4.0
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,4,274,7.5
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,5,224,10.5
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,6,162,8.0
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,7,135,15.5
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,8,66,29.5
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,9,41,21.0
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,10,33,16.5
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,11,23,13.5
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,12,8,9.5
+picnic,2024-05-01 08:00,Kaivopuisto and Laivasillankatu and Ehrenströmintie,13,3,6.5
+gold,2019-05-26 18:00,Eteläesplanadi and Senaatintori,0,0,8.0
+gold,2019-05-26 18:00,Eteläesplanadi and Senaatintori,1,1,7.0
+gold,2019-05-26 18:00,Eteläesplanadi and Senaatintori,2,1,5.0
+gold,2019-05-26 18:00,Eteläesplanadi and Senaatintori,3,0,4.0
+gold,2019-05-26 18:00,Eteläesplanadi and Senaatintori,4,3,1.0
+gold,2019-05-26 18:00,Eteläesplanadi and Senaatintori,5,88,1.0
+gold,2019-05-26 18:00,Eteläesplanadi and Senaatintori,6,127,0.5
+gold,2019-05-26 18:00,Eteläesplanadi and Senaatintori,7,9,0.0
+gold,2019-05-26 18:00,Eteläesplanadi and Senaatintori,8,0,0.0
+gold,2019-05-26 18:00,Eteläesplanadi and Senaatintori,9,2,0.0
+gold,2019-05-26 18:00,Eteläesplanadi and Senaatintori,10,0,0.0
+moon,2018-07-27 17:00,Hernesaarenranta and Kaivopuisto and Ehrenströmintie and Liisanpuistikko and Hietaniemenkatu and Isoisänsilta,0,87,43.0
+moon,2018-07-27 17:00,Hernesaarenranta and Kaivopuisto and Ehrenströmintie and Liisanpuistikko and Hietaniemenkatu and Isoisänsilta,1,93,45.0
+moon,2018-07-27 17:00,Hernesaarenranta and Kaivopuisto and Ehrenströmintie and Liisanpuistikko and Hietaniemenkatu and Isoisänsilta,2,121,38.0
+moon,2018-07-27 17:00,Hernesaarenranta and Kaivopuisto and Ehrenströmintie and Liisanpuistikko and Hietaniemenkatu and Isoisänsilta,3,95,46.5
+moon,2018-07-27 17:00,Hernesaarenranta and Kaivopuisto and Ehrenströmintie and Liisanpuistikko and Hietaniemenkatu and Isoisänsilta,4,111,37.5
+moon,2018-07-27 17:00,Hernesaarenranta and Kaivopuisto and Ehrenströmintie and Liisanpuistikko and Hietaniemenkatu and Isoisänsilta,5,94,38.0
+moon,2018-07-27 17:00,Hernesaarenranta and Kaivopuisto and Ehrenströmintie and Liisanpuistikko and Hietaniemenkatu and Isoisänsilta,6,361,27.0
+moon,2018-07-27 17:00,Hernesaarenranta and Kaivopuisto and Ehrenströmintie and Liisanpuistikko and Hietaniemenkatu and Isoisänsilta,7,171,18.0
+moon,2018-07-27 17:00,Hernesaarenranta and Kaivopuisto and Ehrenströmintie and Liisanpuistikko and Hietaniemenkatu and Isoisänsilta,8,68,20.5
+moon,2018-07-27 17:00,Hernesaarenranta and Kaivopuisto and Ehrenströmintie and Liisanpuistikko and Hietaniemenkatu and Isoisänsilta,9,35,11.0
+moon,2018-07-27 17:00,Hernesaarenranta and Kaivopuisto and Ehrenströmintie and Liisanpuistikko and Hietaniemenkatu and Isoisänsilta,10,3,9.0
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,0,74,31.0
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,1,78,27.5
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,2,125,34.0
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,3,195,34.0
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,4,208,32.5
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,5,140,36.5
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,6,96,35.5
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,7,95,37.0
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,8,75,33.5
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,9,63,26.5
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,10,41,26.0
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,11,68,35.5
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,12,181,35.5
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,13,222,27.5
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,14,6,27.0
+flow,2019-08-10 12:00,Lintulahdenkatu and Vilhonvuorenkatu,15,13,20.5
+stadium,2024-07-28 14:00,Ooppera and Olympiastadion,0,43,20.5
+stadium,2024-07-28 14:00,Ooppera and Olympiastadion,1,42,17.5
+stadium,2024-07-28 14:00,Ooppera and Olympiastadion,2,77,20.5
+stadium,2024-07-28 14:00,Ooppera and Olympiastadion,3,64,19.0
+stadium,2024-07-28 14:00,Ooppera and Olympiastadion,4,131,27.0
+stadium,2024-07-28 14:00,Ooppera and Olympiastadion,5,97,20.5
+stadium,2024-07-28 14:00,Ooppera and Olympiastadion,6,62,23.0
+stadium,2024-07-28 14:00,Ooppera and Olympiastadion,7,63,14.0
+stadium,2024-07-28 14:00,Ooppera and Olympiastadion,8,47,8.5
+stadium,2024-07-28 14:00,Ooppera and Olympiastadion,9,238,4.0
+stadium,2024-07-28 14:00,Ooppera and Olympiastadion,10,16,3.0
+stadium,2024-07-28 14:00,Ooppera and Olympiastadion,11,2,2.0
+rave,2020-08-01 19:00,Isoisänsilta,0,12,6.5
+rave,2020-08-01 19:00,Isoisänsilta,1,14,7.5
+rave,2020-08-01 19:00,Isoisänsilta,2,11,9.0
+rave,2020-08-01 19:00,Isoisänsilta,3,13,8.5
+rave,2020-08-01 19:00,Isoisänsilta,4,7,9.0
+rave,2020-08-01 19:00,Isoisänsilta,5,18,4.0
+rave,2020-08-01 19:00,Isoisänsilta,6,43,6.5
+rave,2020-08-01 19:00,Isoisänsilta,7,97,2.5
+rave,2020-08-01 19:00,Isoisänsilta,8,64,3.0
+rave,2020-08-01 19:00,Isoisänsilta,9,17,0.0
+rave,2020-08-01 19:00,Isoisänsilta,10,1,0.0
+rave,2020-08-01 19:00,Isoisänsilta,11,3,0.5
+rave,2020-08-01 19:00,Isoisänsilta,12,0,1.0

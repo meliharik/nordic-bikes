@@ -1,0 +1,10 @@
+method,explained_percent,one_hour_ahead,one_day_ahead,average_miss_bikes,whole_city_miss_percent
+same hour last week,20.2,20.2,20.2,0.687,28.6
+usual level,38.2,38.2,38.2,0.692,57.4
+"usual level, scaled by the last day",58.9,59.8,58.1,0.544,19.2
+boosted trees,62.7,63.7,62.0,0.525,13.2
+"network, no graph",62.7,63.7,61.9,0.523,13.0
+station graph,62.8,63.9,61.9,0.526,13.2
+station and route graph,62.7,63.9,61.9,0.526,13.2
+"two graphs, streets hidden",62.8,63.9,61.9,0.526,13.2
+"two graphs, streets shuffled",62.7,63.9,61.9,0.526,13.2

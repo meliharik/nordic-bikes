@@ -147,17 +147,16 @@ def hill_speed(trips, stations, min_trips=40):
     up = np.abs(r[:, 0])
     ratio = np.where(r[:, 0] >= 0, r[:, 1], -r[:, 1])
     grade = up / r[:, 2] * 100
-    b = [(0, 0.5), (0.5, 1), (1, 1.5), (1.5, 2), (2, 3), (3, 4), (4, 6), (6, 12)]
-    out = [
-        {
-            "from": lo,
-            "to": hi,
-            "slower": float((np.exp(np.median(ratio[(grade >= lo) & (grade < hi)])) - 1) * 100),
-            "pairs": int(((grade >= lo) & (grade < hi)).sum()),
-        }
-        for lo, hi in b
-        if ((grade >= lo) & (grade < hi)).sum() >= 12
-    ]
+    rng = np.random.default_rng(0)
+    pct = lambda v: float((np.exp(v) - 1) * 100)
+    out = []
+    for lo, hi in [(0, 0.5), (0.5, 1), (1, 1.5), (1.5, 2), (2, 3), (3, 4), (4, 6), (6, 12)]:
+        v = ratio[(grade >= lo) & (grade < hi)]
+        if len(v) < 12:
+            continue
+        again = np.median(rng.choice(v, (1000, len(v))), axis=1)
+        a, b = np.quantile(again, [0.025, 0.975])
+        out.append({"from": lo, "to": hi, "slower": pct(np.median(v)), "pairs": len(v), "low": pct(a), "high": pct(b)})
     return {"pairs": int(len(r)), "bands": out}
 
 

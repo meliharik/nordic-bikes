@@ -1,4 +1,4 @@
-import { $, YOU, REAL, GREY, calm, clamp, mix, out, ease, num, tip } from '../lib.js';
+import { $, MONTH, calm, clamp, mix, out, num } from '../lib.js';
 import { pair, columns } from './common.js';
 
 const hh = h => `${h % 24}:00`,
@@ -50,21 +50,31 @@ export const morning = columns('morning', D => {
 });
 
 /** What an hour of steady rain does to different moments of the week. */
-export const rain = columns('rain', D => {
+export const rain = columns('rain', (D, S) => {
   const R = D.rain,
     N = ['Morning\ncommute', 'Workday\nnoon', 'Afternoon\ncommute', 'Workday\nevening', 'Weekend\nafternoon'],
-    S = ['Morn.', 'Noon', 'Aft.', 'Even.', 'Wkend'];
+    F = ['Morn.', 'Noon', 'Aft.', 'Even.', 'Wkend'];
   return {
     v: R.map(r => r[2]),
+    range: R.map(r => [r[4], r[5]]),
     mark: [0],
     say: minus,
     step: 10,
-    text: 'Rides lost in an hour of steady rain',
-    names: n => (n ? S : N),
+    text: S.narrow
+      ? 'Rides lost in an hour of steady rain'
+      : 'Rides lost in an hour of steady rain. The thin line is the likely range',
+    names: n => (n ? F : N),
     read: i =>
-      `<b>${N[i].replace('\n', ' ')}</b><br>light rain ${minus(R[i][1])}<br>steady rain ${minus(R[i][2])}<br>heavy rain ${minus(R[i][3])}`,
+      `<b>${N[i].replace('\n', ' ')}</b><br>light rain ${minus(R[i][1])}<br>steady rain ${minus(R[i][2])}, likely ${num(-R[i][5])} to ${num(-R[i][4])}<br>heavy rain ${minus(R[i][3])}`,
   };
 });
+
+/** The first and the last day of a week that is counted from New Year on. */
+const day = k =>
+  [0, 6]
+    .map(d => new Date(Date.UTC(2025, 0, 1 + 7 * k + d)))
+    .map(d => `${d.getUTCDate()} ${MONTH[d.getUTCMonth()]}`)
+    .join(' to ');
 
 /** Workday rides from week to week at the end of summer, when the university starts. */
 export const term = columns('term', D => {
@@ -75,9 +85,9 @@ export const term = columns('term', D => {
     mark: [hi],
     label: false,
     say: q => num(q),
-    text: 'Workday rides, week by week. 100 is the average of these weeks',
-    names: n => w.map((k, i) => (k === 27 ? 'July' : k === 31 ? 'August' : k === 36 ? 'September' : '')),
-    read: i => `<b>Week ${w[i]}</b><br>${num(v[i])} for every 100 rides of an average week`,
+    text: 'Workday rides, week by week. Early August is 100',
+    names: () => w.map(k => ({ 27: 'July', 31: 'August', 36: 'September' })[k] || ''),
+    read: i => `<b>${day(w[i])}</b><br>${num(v[i])} rides for every 100 in early August`,
   };
 });
 

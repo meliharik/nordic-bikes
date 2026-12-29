@@ -189,8 +189,7 @@ def small_gains(one, two):
 
 
 def curve(q, x):
-    i = int(np.argmin(np.abs(np.array(q["x"]) - x)))
-    return q["mid"][i]
+    return float(np.interp(x, q["x"], q["mid"]))
 
 
 def tartu(R, P):

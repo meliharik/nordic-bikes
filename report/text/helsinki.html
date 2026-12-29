@@ -52,6 +52,16 @@
     <h3>Workday rides in 2023 compared with 2019, by hour</h3>
     <div class="plot" id="left"></div>
   </figure>
+  <div class="split">
+    <div class="words">
+      <h2>A cold summer, a hot one, and the rest</h2>
+      {% set hy = h.weather.years %}
+      <p>I gave every year the weather that is usual for its weeks and counted again. The cold summer of 2017 cost {{ by(hy, year=2017).weather|size }} of the rides, the hot one of 2018 gave {{ by(hy, year=2018).weather|size }}, and the warm one of 2024 gave {{ by(hy, year=2024).weather|size }}. All other years move by less than one percent. The fall since 2019 stays as deep as it was: {{ ((by(hy, year=2025).trips / by(hy, year=2019).trips - 1) * 100)|size }} as counted, {{ ((by(hy, year=2025).normal / by(hy, year=2019).normal - 1) * 100)|size }} with the usual weather.</p>
+      <p>The commute lost weight. In 2019 {{ (year(2019).rush_share * 100)|size }} of the workday rides started in rush hour, in 2021 {{ (year(2021).rush_share * 100)|size }}, and by 2025 it was {{ (year(2025).rush_share * 100)|size }} again.</p>
+      {% call why("How this was measured") %}<p>The model of daily rides behind the temperature curve gives every day an effect of its weather. Each day is moved to the average effect that the weather of the same weeks had in all years, and the days are added up again. The ranges come from drawing the model again and again.</p>
+      <p>The model learns from single days. To see whether it holds for longer spells too, whole months were compared with the same months a year before and after. For every 10 rides that the model gives to the weather, the months show {{ (h.weather.check.slope * 10)|n0 }}. Some people only wait for the next dry day. That makes the true effect on a whole year smaller, not larger.</p>{% endcall %}
+    </div>
+  </div>
 </section>
 
 <section class="part" id="strike">
@@ -78,6 +88,7 @@
       <p>Only {{ h.rail.rail_stands }} of {{ h.rail.stands }} stands are within {{ h.rail.metres }} metres of a metro or train station. More than half of all rides, {{ h.rail.either|size }}, touch one of them.</p>
       <p>The day has a tide. At five in the morning {{ h.rail.to[5]|size }} of the rides end at a station, at eleven at night {{ h.rail.to[23]|size }}. In the evening the bikes leave the stations and carry people home.</p>
       <p>The ten busiest pairs of stands in the city have one thing in common: exactly one end is at a station.</p>
+      <p>On an average workday {{ moved(h.stations).bikes|n0 }} bikes stand somewhere else at {{ moved(h.stations).hour }} than at five in the morning. They gather at the offices of Ruoholahti and Salmisaari and in the centre, and they leave the new homes at the western harbour and on Sompasaari.</p>
     </div>
     <div>
       <figure>
@@ -105,7 +116,7 @@
       <h2>Thirty extra minutes, and nobody new</h2>
       {% set x = h.limit["2023"] %}{% set y = h.limit["2024"] %}
       <p>Until 2023 a pass included half an hour per ride, and the data falls off a cliff at minute thirty. In 2024 the limit moved to sixty.</p>
-      <p>Rides over half an hour went from {{ x.over_old|one }}% to {{ y.over_old|one }}% of the total. The typical ride barely changed, from {{ x.median|one }} to {{ y.median|one }} minutes, and the number of rides grew by {{ ((year(2024).trips / year(2023).trips - 1) * 100)|size }}. The longer limit made people keep the bike longer. It did not bring more people to it.</p>
+      <p>Rides over half an hour went from {{ x.over_old|one }}% to {{ y.over_old|one }}% of the total. The typical ride barely changed, from {{ x.median|one }} to {{ y.median|one }} minutes, and the number of rides grew by {{ ((year(2024).trips / year(2023).trips - 1) * 100)|size }}. The longer limit made people keep the bike longer. It did not bring more people to it. With the usual weather in both years the rides would even have become fewer, by {{ ((by(h.weather.years, year=2024).normal / by(h.weather.years, year=2023).normal - 1) * 100)|size }}.</p>
     </div>
   </div>
 </section>
@@ -282,7 +293,7 @@
     <div class="words">
       <h2>Two graphs, hardly a difference</h2>
       {% set fm = h.forecast.models %}
-      <p>September and October are moody months. The plain habit of a stand explains {{ (fm["usual level"].r2 * 100)|size }} of the change, a model that also sees the weather and the last hours {{ (fm["boosted trees"].r2 * 100)|size }}.</p>
+      <p>September and October are moody months. The plain habit of a stand explains {{ (fm["usual level"].r2 * 100)|size }} of the change, a model that also sees the weather and the last hours {{ (fm["boosted trees"].r2 * 100)|size }}. A simpler step takes most of that way: multiply the habit by how busy the last day was, and it explains {{ (fm["usual level, scaled by the last day"].r2 * 100)|size }}.</p>
       <p>{{ fc_text }}</p>
       <p>The dashed line marks the ceiling. A stand in Helsinki sees {{ h.forecast.mean|one }} rides an hour, so {{ ((1 - h.forecast.ceiling) * 100)|n0 }}% of the change is single people deciding to ride or not. No model can know that.</p>
       <p>What the two graphs are, how they learn, and what they say about bike lanes is in the <a href="https://github.com/meliharik/nordic-bikes/blob/main/FINDINGS.md#two-graphs-of-the-same-city">findings about all five cities</a>.</p>

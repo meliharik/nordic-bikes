@@ -14,7 +14,8 @@ export function nice(top) {
 
 /** A chart on the stage. Lines draw themselves from left to right, columns grow, and the pointer reads the values.
  *  o: x and y ranges, xt and yt ticks as [value, text], lines with parts of [x, y] points, cols as [x, y, colour],
- *  notes as [x, y, text], marks as [x, text, up] for an upright line, xs the places the pointer can stop at. */
+ *  notes as [x, y, text], marks as [x, text, up] for an upright line, xs the places the pointer can stop at.
+ *  What is likely is a range: [x, low, high] for columns, a band around a line. */
 export class Chart {
   constructor(S, el, o) {
     this.S = S;
@@ -175,6 +176,19 @@ export class Chart {
         g.fill();
       });
     }
+    if (o.range && u >= 1)
+      for (const [x, lo, hi] of o.range)
+        for (const [c, w] of [
+          ['#000', 6],
+          ['#fff', 2],
+        ]) {
+          g.beginPath();
+          g.moveTo(this.X(x), this.Y(lo));
+          g.lineTo(this.X(x), this.Y(hi));
+          g.strokeStyle = c;
+          g.lineWidth = w;
+          g.stroke();
+        }
     if (o.ceil)
       for (const [i, [x, y]] of o.ceil.entries()) {
         const w = (this.X(1) - this.X(0)) * 0.74,
@@ -266,12 +280,13 @@ export class Chart {
     g.beginPath();
     g.rect(b.x - 12, b.y - 60, (b.w + 24) * u, b.h + 120);
     g.clip();
-    if (o.band) {
+    for (const [band, color] of [[o.band, 'rgba(255,255,255,.13)'], ...(o.lines || []).map(l => [l.band, l.shade])]) {
+      if (!band) continue;
       g.beginPath();
-      o.band.forEach(([x, l], i) => g[i ? 'lineTo' : 'moveTo'](this.X(x), this.Y(l)));
-      o.band.toReversed().forEach(([x, , h]) => g.lineTo(this.X(x), this.Y(h)));
+      band.forEach(([x, l], i) => g[i ? 'lineTo' : 'moveTo'](this.X(x), this.Y(l)));
+      band.toReversed().forEach(([x, , h]) => g.lineTo(this.X(x), this.Y(h)));
       g.closePath();
-      g.fillStyle = 'rgba(255,255,255,.13)';
+      g.fillStyle = color;
       g.fill();
     }
     g.lineJoin = g.lineCap = 'round';

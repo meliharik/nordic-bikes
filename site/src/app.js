@@ -1,6 +1,7 @@
 import { $, calm } from './lib.js';
 import { Stage } from './stage.js';
 import { picture, doors } from './photo.js';
+import { notes } from './notes.js';
 import * as scenes from './scenes/index.js';
 
 const D = JSON.parse($('#data').textContent),
@@ -91,7 +92,7 @@ over.addEventListener('click', e => S.now?.click?.(...pos(e), e));
 const repo = $('.give').href;
 addEventListener('keydown', e => {
   // arrows go from screen to screen, except where a slider needs them. S gives a star
-  if (e.target.matches('input') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.matches('input, select') || $('#note').open || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 's' || e.key === 'S') {
     $('.stars').classList.add('given');
     return open(repo, '_blank', 'noopener');
@@ -110,6 +111,7 @@ addEventListener('keydown', e => {
   e.preventDefault();
   p.scrollIntoView();
 });
+notes();
 $('.stars').addEventListener('click', () => $('.stars').classList.add('given'));
 $('#copy').onclick = async e => {
   const b = e.currentTarget,

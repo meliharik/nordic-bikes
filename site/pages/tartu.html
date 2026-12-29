@@ -20,9 +20,16 @@
    "Other cities"
   ]
  ],
- "credits": "Rides: city of Tartu, July 2019, every ride of one month. Map: OpenStreetMap contributors."
+ "credits": "Rides: city of Tartu, July 2019, every ride of one month. Map: OpenStreetMap contributors. Weather: Open Meteo.",
+ "dataset": "Tartu bike share statistics, July 2019",
+ "licence": [
+  "CC BY-SA 3.0",
+  "https://creativecommons.org/licenses/by-sa/3.0/"
+ ],
+ "period": "2019-07-01/2019-07-31",
+ "place": "Tartu, Estonia"
 }-->
-  <section id="open" data-part="One bike" data-photo="tartu_open" data-way="streets">
+  <section id="open" data-part="In short" data-photo="tartu_open" data-way="streets">
     <div class="panel">
       <h1>Tartu by city bike</h1>
       <p>Every ride of July 2019, the first summer of the city's shared bikes.</p>
@@ -31,11 +38,11 @@
         <div><dt>bikes</dt><dd>{{bikes}}</dd></div>
         <div><dt>kilometres</dt><dd>{{totalkm}}</dd></div>
       </dl>
-      <div class="row"><a class="go" href="#bike">Start</a></div>
+      <div class="row"><a class="go" href="#bike">Start</a><span class="by">By <a href="https://meliharik.dev/">Melih Arık</a>, {{updated}}</span></div>
     </div>
     <p class="credit">Bike 2240 at its stand. {{by:tartu_open}}</p>
   </section>
-  <section id="bike" data-part="One bike">
+  <section id="bike" data-part="In short">
     <div class="panel">
       <h2>This bike went out {{b_rides}} times</h2>
       <p>The photo was taken on 14 July at 16:26. In the data, bike 2240 left that stand in the very same minute. Here is its whole month, one ride after another.</p>
@@ -46,6 +53,22 @@
         <div><dt>Most rides in one day<small>{{b_day}}</small></dt><dd>{{b_dayn}}</dd></div>
         <div><dt>Farthest ride<small>{{b_fardate}}, in the evening</small></dt><dd>{{b_far}} km</dd></div>
       </dl>
+    </div>
+  </section>
+  <section id="brief" class="tall" data-part="In short">
+    <div class="panel sheet split">
+      <div>
+        <h2>Tartu in six findings</h2>
+        <p>They come from {{rides}} rides of one month, July 2019, and from GPS tracks of four days. Each line leads to its chart, and under each chart are its data and its method.</p>
+      </div>
+      <ol class="finds">
+        <li><a href="#hundred"><b>{{hurry}}%</b><span>of the rides were in no hurry. They took more than one and a half times as long as their way needs.</span></a></li>
+        <li><a href="#week"><b>{{rush}}%</b><span>of all workday rides started in rush hour, but {{evening}}% after six in the evening. Tartu rode after work and not only to work.</span></a></li>
+        <li><a href="#hill"><b>+{{hill_regular}}%</b><span>time is what a gentle hill costs on a regular bike. On an electric one it is too small to measure.</span></a></li>
+        <li><a href="#calm"><b>+{{detour}}%</b><span>is the detour of a typical ride. It leads over cycle paths and away from main roads.</span></a></li>
+        <li><a href="#way"><b>{{machine}}%</b><span>of the real way is found by a machine that knows only the start and the end. Another rider on the same trip shares {{agree}}% of it.</span></a></li>
+        <li><a href="#tomorrow"><b>{{borrowed}}%</b><span>of the ups and downs at single stands can be seen one day ahead, by a model that learned in other cities. Chance sets a limit at {{ceiling}}%.</span></a></li>
+      </ol>
     </div>
   </section>
   <section id="day" data-part="When">
@@ -88,6 +111,18 @@
       </div>
     </div>
   </section>
+  <section id="week" data-part="When">
+    <div class="panel">
+      <h2>The week belongs to the evening</h2>
+      <p>An average week of July, and the brighter a square, the more rides start in this hour. On workdays the bright hours begin when work ends. At the weekend the whole afternoon is out.</p>
+      <div class="bars" style="--max:100">
+        <h3>Workday rides that start</h3>
+        <dl><div class="ref" style="--v:{{rush}}"><dt>In rush hour, 6 to 9 and 15 to 18</dt><dd>{{rush}}%</dd></div><div style="--v:{{evening}}"><dt>After 18:00</dt><dd>{{evening}}%</dd></div></dl>
+        <h3>Rides on a weekend day, for 100 on a workday</h3>
+        <dl><div style="--v:{{free}}"><dt>July 2019</dt><dd>{{free}}</dd></div></dl>
+      </div>
+    </div>
+  </section>
   <section id="far" data-part="The rides" data-photo="tartu_bridge" data-way="columns">
     <div class="panel">
       <h2>{{totalkm}} km in one month</h2>
@@ -104,8 +139,8 @@
       <h2>A ride takes {{avgmin}} minutes on average</h2>
       <p>Half of all rides are over after {{midmin}} minutes. The sharp edge at one hour is the price list: the first hour is free, each further hour costs a euro.</p>
       <dl class="rows">
+        <div><dt>The middle half of all rides</dt><dd>{{halfmin}} min</dd></div>
         <div><dt>Average distance</dt><dd>{{avgkm}} km</dd></div>
-        <div><dt>Shorter than five minutes</dt><dd>{{under5}}%</dd></div>
         <div><dt>Longer than an hour</dt><dd>{{over60}}%</dd></div>
         <div><dt>Farthest ride<small>{{fardate}}, from {{farplace}} and back</small></dt><dd>{{farkm}} km</dd></div>
         <div><dt>Longest ride<small>{{longdate}}, five hours were the limit</small></dt><dd>{{longtime}}</dd></div>
@@ -118,7 +153,7 @@
       <p>Riding up takes longer than riding down. On a regular bike it costs a lot, on an electric one next to nothing. Eight in ten rides were electric.</p>
       <div class="bars" style="--max:{{hill_regular}}">
         <h3>Extra time uphill, where the street rises almost two metres in a hundred</h3>
-        <dl><div style="--v:{{hill_regular}}"><dt>Regular bike</dt><dd>+{{hill_regular}}%</dd></div><div class="ref" style="--v:{{hill_electric}}"><dt>Electric bike</dt><dd>+{{hill_electric}}%</dd></div></dl>
+        <dl><div style="--v:{{hill_regular}}"><dt>Regular bike<small>likely {{hill_regular_range}}</small></dt><dd>+{{hill_regular}}%</dd></div><div class="ref" style="--v:{{hill_electric}}"><dt>Electric bike<small>likely {{hill_electric_range}}, so it can be zero</small></dt><dd>+{{hill_electric}}%</dd></div></dl>
       </div>
     </div>
   </section>
@@ -154,6 +189,18 @@
         <dl id="top"><div style="--v:{{top1n}}"><dt>{{top1}}</dt><dd>{{top1n}}</dd></div><div style="--v:{{top2n}}"><dt>{{top2}}</dt><dd>{{top2n}}</dd></div><div style="--v:{{top3n}}"><dt>{{top3}}</dt><dd>{{top3n}}</dd></div><div style="--v:{{top4n}}"><dt>{{top4}}</dt><dd>{{top4n}}</dd></div><div style="--v:{{top5n}}"><dt>{{top5}}</dt><dd>{{top5n}}</dd></div></dl>
         <h3>Quietest stand</h3>
         <dl id="low"><div class="ref" style="--v:{{quietn}}"><dt>{{quiet}}</dt><dd>{{quietn}}</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="tide" data-part="The city">
+    <div class="panel">
+      <h2>By eleven o'clock {{tidebikes}} bikes have moved</h2>
+      <p>On a workday morning they leave Annelinn and gather in the old town and at the shopping centre in the south. In the evening they go home again. An amber circle has more bikes than at five in the morning, a blue one has fewer.</p>
+      <div class="bars" style="--max:{{gain1raw}}">
+        <h3>More bikes at {{tidehour}}</h3>
+        <dl class="more"><div style="--v:{{gain1raw}}"><dt>{{gain1}}</dt><dd>+{{gain1n}}</dd></div><div style="--v:{{gain2raw}}"><dt>{{gain2}}</dt><dd>+{{gain2n}}</dd></div><div style="--v:{{gain3raw}}"><dt>{{gain3}}</dt><dd>+{{gain3n}}</dd></div></dl>
+        <h3>Fewer bikes</h3>
+        <dl class="less"><div style="--v:{{lose1raw}}"><dt>{{lose1}}</dt><dd>−{{lose1n}}</dd></div><div style="--v:{{lose2raw}}"><dt>{{lose2}}</dt><dd>−{{lose2n}}</dd></div></dl>
       </div>
     </div>
   </section>
@@ -194,7 +241,14 @@
       <div class="track"><svg id="hist" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"></svg><span style="left:29%">arriving</span><span style="left:82%">leaving</span><input id="nscrub" type="range" min="0" max="1000" value="0" aria-label="Time on 18 July"></div>
     </div>
   </section>
-
+  <section id="find" data-part="The city">
+    <div class="panel">
+      <h2>Look up a stand</h2>
+      <p>Choose a name, or click on the map. The lines lead to the five stands where its rides end most often.</p>
+      <select id="stand" aria-label="Stand"></select>
+      <div id="found" aria-live="polite"></div>
+    </div>
+  </section>
   <section id="guess" data-part="The machine" data-photo="tartu_mirror" data-way="lights">
     <div class="panel">
       <h2>Can a machine guess where a bike goes?</h2>
@@ -232,11 +286,11 @@
       <p>How many bikes will leave each stand in each hour? Part of it is chance, so no forecast can pass {{ceiling}}%. One month is too short to learn from, so the machine practised on other cities first. Forecasts like this are the topic of my thesis.</p>
       <div class="bars" style="--max:{{ceiling}}">
         <h3>Ups and downs explained</h3>
-        <dl><div class="ref" style="--v:{{ceiling}}"><dt>The best possible</dt><dd>{{ceiling}}%</dd></div><div class="it" style="--v:{{borrowed}}"><dt>The machine</dt><dd>{{borrowed}}%</dd></div><div class="ref" style="--v:{{usual}}"><dt>The usual day</dt><dd>{{usual}}%</dd></div><div class="ref" style="--v:{{week}}"><dt>Same hour last week</dt><dd>{{week}}%</dd></div></dl>
+        <dl><div class="ref" style="--v:{{ceiling}}"><dt>The best possible</dt><dd>{{ceiling}}%</dd></div><div class="it" style="--v:{{borrowed}}"><dt>The machine</dt><dd>{{borrowed}}%</dd></div><div class="ref" style="--v:{{usual}}"><dt>The usual day</dt><dd>{{usual}}%</dd></div><div class="ref" style="--v:{{local}}"><dt>Trained only in Tartu</dt><dd>{{local}}%</dd></div></dl>
       </div>
     </div>
   </section>
-  <section id="numbers" data-part="All numbers">
+  <section id="numbers" class="tall" data-part="All numbers">
     <div class="panel sheet">
       <h2>All numbers</h2>
       <div class="cols">
@@ -251,11 +305,17 @@
           <div><dt>Quietest hour</dt><dd>5:00</dd></div>
           <div><dt>Most rides in one hour</dt><dd>{{recordn}}</dd></div>
           <div><dt>Most bikes out at once</dt><dd>{{once}}</dd></div>
+          <div><dt>Workday rides in rush hour</dt><dd>{{rush}}%</dd></div>
+          <div><dt>Workday rides after 18:00</dt><dd>{{evening}}%</dd></div>
+          <div><dt>Rides from 22:00 to 5:00</dt><dd>{{nightshare}}%</dd></div>
         </dl></div>
         <div><h3>The rides</h3><dl>
           <div><dt>Average ride</dt><dd>{{avgmin}} min</dd></div>
           <div><dt>Typical ride, half are shorter</dt><dd>{{midmin}} min</dd></div>
+          <div><dt>The middle half</dt><dd>{{halfmin}} min</dd></div>
+          <div><dt>One in ten is longer than</dt><dd>{{tenthmin}} min</dd></div>
           <div><dt>Average distance</dt><dd>{{avgkm}} km</dd></div>
+          <div><dt>Shorter than five minutes</dt><dd>{{under5}}%</dd></div>
           <div><dt>Farthest ride</dt><dd>{{farkm}} km</dd></div>
           <div><dt>Longest ride</dt><dd>{{longtime}}</dd></div>
           <div><dt>All rides together</dt><dd>{{totalkm}} km</dd></div>
@@ -275,6 +335,9 @@
           <div><dt>Longer than the shortest way</dt><dd>{{detour}}%</dd></div>
           <div><dt>On cycle paths</dt><dd>{{cycle}}%</dd></div>
           <div><dt>On main roads</dt><dd>{{main}}%</dd></div>
+          <div><dt>Bikes out of place at {{tidehour}}</dt><dd>{{tidebikes}}</dd></div>
+          <div><dt>Uphill on a regular bike</dt><dd>+{{hill_regular}}%</dd></div>
+          <div><dt>Uphill on an electric bike</dt><dd>+{{hill_electric}}%</dd></div>
         </dl></div>
         <div><h3>The machine</h3><dl>
           <div><dt>Part of the way it finds</dt><dd>{{machine}}%</dd></div>
@@ -287,7 +350,28 @@
           <div><dt>Tomorrow explained</dt><dd>{{borrowed}}%</dd></div>
           <div><dt>The usual day explains</dt><dd>{{usual}}%</dd></div>
           <div><dt>The most that is possible</dt><dd>{{ceiling}}%</dd></div>
+          <div><dt>Rides with a GPS track</dt><dd>{{gpsrides}}</dd></div>
+          <div><dt>Misses an hour of the city by</dt><dd>{{miss}}%</dd></div>
+          <div><dt>The usual day misses it by</dt><dd>{{usualmiss}}%</dd></div>
         </dl></div>
+      </div>
+    </div>
+  </section>
+  <section id="method" class="tall" data-part="All numbers">
+    <div class="panel sheet split">
+      <div>
+        <h2>How this was made</h2>
+        <p>Everything here can be checked and done again. The code, the tables and the findings are public.</p>
+        <p class="links"><a href="https://github.com/{{repo}}">Code</a><a href="{{tables}}">All tables</a><a href="https://github.com/{{repo}}/blob/main/FINDINGS.md">All findings</a></p>
+      </div>
+      <div class="told">
+        <div><h3>The data</h3><p>The city of Tartu published every ride of July 2019, with its bike, its two stands and the kind of ticket, but no names. For 18, 19, 25 and 26 July it also published where each bike was, {{gpspoints}} million points in all.</p></div>
+        <div><h3>What was left out</h3><p>The workbook has {{published}} rows. {{technicians}} are trips of technicians, {{falsestarts}} are false starts, {{oddstands}} do not begin or end at a public stand, {{over3h}} are longer than three hours and {{unreadable}} cannot be read. {{rides}} rides are left.</p></div>
+        <div><h3>What was repaired</h3><p>In {{repaired}} rows the start is missing. I took the stand where the bike had stopped before. Where the start is known, this rule is right in {{repairedright}} of 100 cases.</p></div>
+        <div><h3>Counted and estimated</h3><p>Rides, days, hours and stands are plain counts. What a hill costs is an estimate and comes with a likely range. In 19 of 20 such studies the range would hold the true value.</p></div>
+        <div><h3>What it cannot say</h3><p>Anything about today. This was the second month of the system, in the holidays, with new bikes and warm weather. Winter and term time are missing, and so are the reasons why people ride.</p></div>
+        <div><h3>Use it</h3><p>Take the numbers, charts and tables, also for a newspaper, and link to this page. The rides are published under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, and so are the tables made from them. If you find a mistake, <a href="https://github.com/{{repo}}/issues">write to me on GitHub</a>.</p></div>
+        <div><h3>Who made it</h3><p><a href="https://meliharik.dev/">Melih Arık</a>, software engineer and master's student at the University of Tartu. The forecasts belong to my thesis. This is not a page of the city or of the operator.</p></div>
       </div>
     </div>
   </section>

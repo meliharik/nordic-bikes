@@ -1,9 +1,17 @@
 """The makers of the page data: numbers that travel as text, streets that become lines, and the side of the sea."""
 
+import json
+from pathlib import Path
+
 import citymap
+import closer
 import numpy as np
-from pack import pack, pack_line
+import pandas as pd
+from pack import drawn, likely, pack, pack_line, tidy
 from shapely.geometry import LineString, box
+
+
+SITE = Path(__file__).parent.parent / "site"
 
 
 def unpack(text):
@@ -43,3 +51,50 @@ def test_the_sea_is_on_the_right_hand_of_the_coast():
     north = LineString([(0, -1), (0, 11)])
     (water,) = citymap.sea([north], box(-5, 0, 5, 10))
     assert water.bounds == (0, 0, 5, 10)
+
+
+def test_a_range_reads_from_small_to_large():
+    assert likely(-30.3, -24.0) == "24 to 30"
+    assert likely(-4.4, 8.1) == "−4 to 8"
+    assert likely(-0.2, 9.6) == "0 to 10"
+    assert likely(0.35, 1.52, 1) == "0.3 to 1.5"
+
+
+def test_bikes_that_came_in_the_morning_are_there_at_noon():
+    work, home = np.zeros(24), np.zeros(24)
+    work[8], work[16] = 6, -6  # six bikes come at eight and leave at four
+    home[8], home[16] = -6, 6
+    stands = [
+        {"sid": 3, "name": "Work", "active": True, "tide": work.tolist()},
+        {"sid": 5, "name": "Home", "active": True, "tide": home.tolist()},
+        {"sid": 9, "name": "Closed", "active": False, "tide": work.tolist()},
+    ]
+    D, F = {}, {}
+    closer.tide(stands, D, F)
+    assert (F["tidebikes"], F["tidehour"], F["gain1"], F["lose1"]) == ("6", "9:00", "Work", "Home")
+    ((sid, *level), _) = D["tide"]
+    assert (sid, len(level), level[2], level[3], level[-1]) == (3, 19, 0, 600, 0)  # hundredths, five to midnight
+
+
+def test_the_profile_of_a_single_stand():
+    first = (pd.Timestamp("2024-12-01") - pd.Timestamp(0)).days
+    day = np.repeat(np.arange(first, first + 62), 3)  # December and January, three rides a day from the first stand
+    o, d = np.zeros(len(day), int), np.tile([1, 1, 0], 62)
+    D = {"stands": [["A"], ["B"]], "order": [0]}
+    closer.profiles(o, d, day, np.full(len(day), 17), np.full(len(day), 600), [2024, 2025], D)
+    ((k, rate, hours, to, minutes, back),) = D["find"]
+    assert (k, minutes, back, to[0]) == (0, 10, 33.33, [1, 66.67])
+    assert rate == [2, 2]  # the average of three that leave and one that comes back
+    assert hours[17] == 1000 and sum(hours) == 1000
+
+
+def test_the_norwegian_pages_quote_helsinki_correctly():
+    # the bikes of Helsinki count their kilometres, the note of the Norwegian pages has the difference as a typed number
+    longer = json.loads((SITE / "data/helsinki.facts.json").read_text())["longer"]
+    assert f"the real total is {longer}% larger than this way" in (SITE / "pages/notes.html").read_text()
+
+
+def test_a_label_rounds_like_the_text_beside_it():
+    # 5.4698 is 5 in the text. With one decimal it would be 5.5, and the label under the bar would say 6
+    assert drawn(5.4698) == 5.47 and drawn([5.4698, 1]) == [5.47, 1.0]
+    assert tidy([["Oslo", 2018, 5.4698]]) == [["Oslo", 2018, 5.5]]

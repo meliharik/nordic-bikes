@@ -24,7 +24,15 @@
   ]
  ],
  "credits": "Rides: open data of Trondheim Bysykkel. Map: OpenStreetMap contributors. Weather: Open Meteo.",
+ "dataset": "Trondheim city bike statistics, 2018 to 2026",
+ "licence": [
+  "NLOD 2.0",
+  "https://data.norge.no/nlod/en/2.0"
+ ],
+ "period": "2018-05/2026-11",
+ "place": "Trondheim, Norway",
  "extra": {
+  "normalfrom": 2019,
   "day": {
    "start": 25200
   },
@@ -44,20 +52,20 @@
   }
  }
 }-->
-  <section id="open" data-part="When" data-photo="trondheim_open" data-way="streets">
+  <section id="open" data-part="In short" data-photo="trondheim_open" data-way="streets">
     <div class="panel">
       <h1>Trondheim by city bike</h1>
-      <p>Every ride from May 2018 to November 2026, in the city with the first lift for bikes.</p>
+      <p>Every published ride from May 2018 to November 2026, in the city with the first lift for bikes.</p>
       <dl class="nums">
         <div><dt>rides</dt><dd>{{rides}}</dd></div>
         <div><dt>stands</dt><dd>{{laststands}}</dd></div>
-        <div><dt>kilometres</dt><dd>{{totalkm}}</dd></div>
+        <div><dt>kilometres at least</dt><dd>{{totalkm}}</dd></div>
       </dl>
-      <div class="row"><a class="go" href="#day">Start</a></div>
+      <div class="row"><a class="go" href="#day">Start</a><span class="by">By <a href="https://meliharik.dev/">Melih Arık</a>, {{updated}}</span></div>
     </div>
     <p class="credit">City bikes in the centre of Trondheim. {{by:trondheim_open}}</p>
   </section>
-  <section id="day" data-part="When">
+  <section id="day" data-part="In short">
     <div class="panel">
       <h2>One Tuesday, {{maxdayn}} rides</h2>
       <p>On 27 August 2019 the university had just started, and it was dry and 23 degrees. No other day had more rides. The lines are likely ways, the data only knows where a ride starts and ends.</p>
@@ -73,6 +81,22 @@
       <span id="out"></span>
     </div>
   </section>
+  <section id="brief" class="tall" data-part="In short">
+    <div class="panel sheet split">
+      <div>
+        <h2>Trondheim in six findings</h2>
+        <p>They come from {{rides}} rides, all that is left of {{published}} published ones after cleaning. Each line leads to its chart, and under each chart are its data and its method.</p>
+      </div>
+      <ol class="finds">
+        <li><a href="#normal"><b>+{{up24}}%</b><span>rides came in 2024, when the bus pass began to unlock city bikes. The warm spring had a part in it. With the usual weather it is +{{up24normal}}%.</span></a></li>
+        <li><a href="#week"><b>{{rush2026}}%</b><span>of the workday rides started in rush hour in 2026, down from {{rush2023}}% in 2023. Most of the new rides came at other hours.</span></a></li>
+        <li><a href="#term"><b>{{termtimes}}×</b><span>as many rides start on a workday in late August as in the middle of July. The students are back.</span></a></li>
+        <li><a href="#balance"><b>{{per10}}</b><span>of 100 bikes are lost at a stand for every ten metres that it lies higher. People ride down and find another way back up.</span></a></li>
+        <li><a href="#weather"><b>{{t0}}%</b><span>of the rides are gone on a day at freezing point, compared with 15 degrees. An hour of steady rain takes {{rain_morning}}% of the morning commute.</span></a></li>
+        <li><a href="#tide"><b>{{tidebikes}}</b><span>bikes have changed places by one o'clock on a workday. They go to the harbour and to the campus and come back until the evening.</span></a></li>
+      </ol>
+    </div>
+  </section>
   <section id="years" data-part="When">
     <div class="panel">
       <h2>A bus pass brought riders back</h2>
@@ -80,6 +104,18 @@
       <div class="bars" style="--max:{{topyearraw}}">
         <h3>Rides in one year</h3>
         <dl><div style="--v:{{topyearraw}}"><dt>The best, {{topyear}}</dt><dd>{{topyearn}}</dd></div><div style="--v:{{y2020raw}}"><dt>The year after, 2020</dt><dd>{{y2020}}</dd></div><div style="--v:{{y2024raw}}"><dt>With the bus pass, 2024</dt><dd>{{y2024}}</dd></div><div style="--v:{{lastyearraw}}"><dt>The last, {{lastyear}}</dt><dd>{{lastyearn}}</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="normal" data-part="When">
+    <div class="panel">
+      <h2>The bus pass had help from the weather</h2>
+      <p>May 2024 had {{may24}} degrees on average, after {{may23}} the year before. So I gave every year the weather that is usual for its weeks and counted again. A smaller jump is left. More than half of it was lost in 2025, and 2026 won back more than that.</p>
+      <div class="bars" style="--max:{{up26raw}}">
+        <h3>More rides in 2024 than in 2023</h3>
+        <dl><div style="--v:{{up24raw}}"><dt>As counted</dt><dd>+{{up24}}%</dd></div><div class="ref" style="--v:{{up24normalraw}}"><dt>With the usual weather</dt><dd>+{{up24normal}}%</dd></div></dl>
+        <h3>More rides in 2026 than in 2023</h3>
+        <dl><div style="--v:{{up26raw}}"><dt>As counted</dt><dd>+{{up26}}%</dd></div><div class="ref" style="--v:{{up26normalraw}}"><dt>With the usual weather</dt><dd>+{{up26normal}}%</dd></div></dl>
       </div>
     </div>
   </section>
@@ -96,6 +132,18 @@
       <div class="bars" style="--max:{{maxdayraw}}">
         <h3>Rides in one day</h3>
         <dl><div style="--v:{{maxdayraw}}"><dt>Busiest day<small>{{maxday}}</small></dt><dd>{{maxdayn}}</dd></div><div class="ref" style="--v:{{maxmonthraw}}"><dt>An average day in {{maxmonth}}</dt><dd>{{maxmonthn}}</dd></div><div class="ref" style="--v:{{minmonthraw}}"><dt>An average day in {{minmonth}}</dt><dd>{{minmonthn}}</dd></div><div style="--v:{{mindayraw}}"><dt>Quietest day<small>{{minday}}</small></dt><dd>{{mindayn}}</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="week" data-part="When">
+    <div class="panel">
+      <h2>Most new rides came outside rush hour</h2>
+      <p>One average week, and the brighter a square, the more rides start in this hour. Until 2023 the commute took a growing part of the workday. Since the bus pass unlocks the bikes, its part gets smaller again.</p>
+      <div class="bars" style="--max:{{free2026raw}}">
+        <h3>Workday rides that start in rush hour</h3>
+        <dl><div class="ref" style="--v:{{rush2023raw}}"><dt>2023</dt><dd>{{rush2023}}%</dd></div><div style="--v:{{rush2026raw}}"><dt>2026</dt><dd>{{rush2026}}%</dd></div></dl>
+        <h3>Rides on a weekend day, for 100 on a workday</h3>
+        <dl><div class="ref" style="--v:{{free2023raw}}"><dt>2023</dt><dd>{{free2023}}</dd></div><div style="--v:{{free2026raw}}"><dt>2026</dt><dd>{{free2026}}</dd></div></dl>
       </div>
     </div>
   </section>
@@ -116,7 +164,7 @@
       <h2>A lift for bikes, 130 metres long</h2>
       <p>In 1993 Trondheim built the first bike lift in the world. A footplate pushes riders up the steep hill at the old bridge. City bikes still need vans, which carry at least {{vanlow}} of them for every 100 rides.</p>
       <dl class="nums">
-        <div><dt>kilometres ridden</dt><dd>{{totalkm}}</dd></div>
+        <div><dt>kilometres at least</dt><dd>{{totalkm}}</dd></div>
         <div><dt>times around the Earth</dt><dd>{{earth}}</dd></div>
       </dl>
     </div>
@@ -125,10 +173,10 @@
   <section id="balance" data-part="The rides">
     <div class="panel">
       <h2>Ten metres higher, {{per10}} bikes fewer</h2>
-      <p>The higher a stand, the more bikes leave it and the fewer come back. Of 100 bikes that come or go, every ten metres of height cost it {{per10}}. The line shows the rule.</p>
+      <p>The higher a stand, the more bikes leave it and the fewer come back. Of 100 bikes that come or go, every ten metres of height cost it {{per10}}, likely {{per10range}}. The line shows the rule.</p>
       <div class="bars" style="--max:{{climb2raw}}">
         <h3>Extra time uphill, on the same way</h3>
-        <dl><div style="--v:{{climb1raw}}"><dt>Street rises 1 m in 100</dt><dd>+{{climb1}}%</dd></div><div style="--v:{{climb2raw}}"><dt>Street rises 2 to 3 m in 100</dt><dd>+{{climb2}}%</dd></div></dl>
+        <dl><div style="--v:{{climb1raw}}"><dt>Street rises 1 to 1.5 m in 100<small>likely {{climb1range}}</small></dt><dd>+{{climb1}}%</dd></div><div style="--v:{{climb2raw}}"><dt>Street rises 2 to 3 m in 100<small>likely {{climb2range}}</small></dt><dd>+{{climb2}}%</dd></div></dl>
       </div>
     </div>
   </section>
@@ -137,8 +185,8 @@
       <h2>A ride takes {{avgmin}} minutes on average</h2>
       <p>Half of all rides are over after {{midmin}} minutes. One in five takes less than five.</p>
       <dl class="rows">
-        <div><dt>Average distance</dt><dd>{{avgkm}} km</dd></div>
-        <div><dt>Shorter than five minutes</dt><dd>{{under5}}%</dd></div>
+        <div><dt>The middle half of all rides</dt><dd>{{halfmin}} min</dd></div>
+        <div><dt>Average distance<small>from stand to stand</small></dt><dd>{{avgkm}} km</dd></div>
         <div><dt>Longer than an hour</dt><dd>{{over60}}%</dd></div>
         <div><dt>Back to the same stand</dt><dd>{{round}}%</dd></div>
         <div><dt>Farthest ride<small>{{fardate}}, {{farfrom}} to {{farto}}</small></dt><dd>{{farkm}} km</dd></div>
@@ -150,22 +198,34 @@
       <h2>Cold is a slope, not a cliff</h2>
       <p>There is no temperature at which Trondheim puts the bike away. At freezing point {{t0}}% of the rides are gone, step by step.</p>
       <dl class="rows">
-        <div><dt>At freezing point<small>compared with 15 degrees</small></dt><dd>−{{t0}}%</dd></div>
-        <div><dt>At 20 degrees</dt><dd>+{{t20}}%</dd></div>
-        <div><dt>An hour of steady rain<small>on a workday morning</small></dt><dd>−{{rain_morning}}%</dd></div>
-        <div><dt>The same rain<small>on a weekend afternoon</small></dt><dd>−{{rain_weekend}}%</dd></div>
+        <div><dt>At freezing point<small>compared with 15 degrees, likely {{t0range}}</small></dt><dd>−{{t0}}%</dd></div>
+        <div><dt>At 20 degrees<small>likely {{t20range}}</small></dt><dd>+{{t20}}%</dd></div>
+        <div><dt>An hour of steady rain<small>on a workday morning, likely {{rain_morning_range}}</small></dt><dd>−{{rain_morning}}%</dd></div>
+        <div><dt>The same rain<small>on a weekend afternoon, likely {{rain_weekend_range}}</small></dt><dd>−{{rain_weekend}}%</dd></div>
       </dl>
     </div>
   </section>
   <section id="stands" data-part="The city">
     <div class="panel">
       <h2>The busiest stand is at the student house</h2>
-      <p>Studentersamfundet is the house of the student society. Every circle is a stand, and its size is the number of rides that start there. The ten busiest make {{top10}}% of all rides.</p>
+      <p>Studentersamfundet is the house of the student society. Every circle is a stand, and its size is its rides a day since April 2025. In all the years the ten busiest made {{top10}}% of the rides.</p>
       <div class="bars" style="--max:{{top1raw}}">
         <h3>Busiest stands, rides a day</h3>
         <dl id="top"><div style="--v:{{top1raw}}"><dt>{{top1}}</dt><dd>{{top1n}}</dd></div><div style="--v:{{top2raw}}"><dt>{{top2}}</dt><dd>{{top2n}}</dd></div><div style="--v:{{top3raw}}"><dt>{{top3}}</dt><dd>{{top3n}}</dd></div><div style="--v:{{top4raw}}"><dt>{{top4}}</dt><dd>{{top4n}}</dd></div><div style="--v:{{top5raw}}"><dt>{{top5}}</dt><dd>{{top5n}}</dd></div></dl>
         <h3>Quietest stand</h3>
         <dl id="low"><div class="ref" style="--v:{{quietraw}}"><dt>{{quiet}}</dt><dd>{{quietn}}</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="tide" data-part="The city">
+    <div class="panel">
+      <h2>By one o'clock {{tidebikes}} bikes have moved</h2>
+      <p>On a workday morning the bikes go to the harbour and to the campus, and until the evening they come back to Ila in the west and to Lilleby in the east. An amber circle has more bikes than at five in the morning, a blue one has fewer.</p>
+      <div class="bars" style="--max:{{gain1raw}}">
+        <h3>More bikes at {{tidehour}}</h3>
+        <dl class="more"><div style="--v:{{gain1raw}}"><dt>{{gain1}}</dt><dd>+{{gain1n}}</dd></div><div style="--v:{{gain2raw}}"><dt>{{gain2}}</dt><dd>+{{gain2n}}</dd></div><div style="--v:{{gain3raw}}"><dt>{{gain3}}</dt><dd>+{{gain3n}}</dd></div></dl>
+        <h3>Fewer bikes</h3>
+        <dl class="less"><div style="--v:{{lose1raw}}"><dt>{{lose1}}</dt><dd>−{{lose1n}}</dd></div><div style="--v:{{lose2raw}}"><dt>{{lose2}}</dt><dd>−{{lose2n}}</dd></div></dl>
       </div>
     </div>
   </section>
@@ -177,6 +237,14 @@
         <h3>Rides in all the years, both ways</h3>
         <dl id="pairs"><div style="--v:{{pair1raw}}"><dt>{{pair1}}</dt><dd>{{pair1n}}</dd></div><div style="--v:{{pair2raw}}"><dt>{{pair2}}</dt><dd>{{pair2n}}</dd></div><div style="--v:{{pair3raw}}"><dt>{{pair3}}</dt><dd>{{pair3n}}</dd></div><div style="--v:{{pair4raw}}"><dt>{{pair4}}</dt><dd>{{pair4n}}</dd></div><div style="--v:{{pair5raw}}"><dt>{{pair5}}</dt><dd>{{pair5n}}</dd></div></dl>
       </div>
+    </div>
+  </section>
+  <section id="find" data-part="The city">
+    <div class="panel">
+      <h2>Look up a stand</h2>
+      <p>Choose a name, or click on the map. The lines lead to the five stands where its rides end most often.</p>
+      <select id="stand" aria-label="Stand"></select>
+      <div id="found" aria-live="polite"></div>
     </div>
   </section>
   <section id="guess" data-part="The machine" data-photo="trondheim_gate" data-way="tunnel">
@@ -204,11 +272,11 @@
       <p>How many bikes will leave each stand in each hour? Mostly one or none, and that is chance. No forecast can pass {{ceiling}}%. Forecasts like this are the topic of my thesis.</p>
       <div class="bars" style="--max:{{ceilingraw}}">
         <h3>Ups and downs explained</h3>
-        <dl><div class="ref" style="--v:{{ceilingraw}}"><dt>The best possible</dt><dd>{{ceiling}}%</dd></div><div class="it" style="--v:{{machineraw}}"><dt>The machine</dt><dd>{{machine}}%</dd></div><div class="ref" style="--v:{{usualraw}}"><dt>The usual day</dt><dd>{{usual}}%</dd></div><div class="ref" style="--v:{{lastweekraw}}"><dt>Same hour last week</dt><dd>{{lastweek}}%</dd></div></dl>
+        <dl><div class="ref" style="--v:{{ceilingraw}}"><dt>The best possible</dt><dd>{{ceiling}}%</dd></div><div class="it" style="--v:{{machineraw}}"><dt>The machine</dt><dd>{{machine}}%</dd></div><div class="ref" style="--v:{{usualraw}}"><dt>The usual day</dt><dd>{{usual}}%</dd></div><div class="ref" style="--v:{{adjustedraw}}"><dt>The usual day, adjusted to yesterday</dt><dd>{{adjusted}}%</dd></div></dl>
       </div>
     </div>
   </section>
-  <section id="numbers" data-part="All numbers">
+  <section id="numbers" class="tall" data-part="All numbers">
     <div class="panel sheet">
       <h2>All numbers</h2>
       <div class="cols">
@@ -224,13 +292,17 @@
           <div><dt>Busiest hour</dt><dd>{{peak}}</dd></div>
           <div><dt>Most rides in one hour</dt><dd>{{recordn}}</dd></div>
           <div><dt>Most bikes out at once</dt><dd>{{once}}</dd></div>
+          <div><dt>Rush hour share in 2026</dt><dd>{{rush2026}}%</dd></div>
+          <div><dt>Weather effect on a year</dt><dd>up to {{weathermost}}%</dd></div>
         </dl></div>
         <div><h3>The rides</h3><dl>
           <div><dt>Average ride</dt><dd>{{avgmin}} min</dd></div>
           <div><dt>Typical ride, half are shorter</dt><dd>{{midmin}} min</dd></div>
-          <div><dt>Average distance</dt><dd>{{avgkm}} km</dd></div>
+          <div><dt>The middle half</dt><dd>{{halfmin}} min</dd></div>
+          <div><dt>One in ten is longer than</dt><dd>{{tenthmin}} min</dd></div>
+          <div><dt>Average way between stands</dt><dd>{{avgkm}} km</dd></div>
           <div><dt>Farthest ride</dt><dd>{{farkm}} km</dd></div>
-          <div><dt>All rides</dt><dd>{{totalkm}} km</dd></div>
+          <div><dt>All rides, at least</dt><dd>{{totalkm}} km</dd></div>
           <div><dt>Time in the saddle</dt><dd>{{hours}} h</dd></div>
           <div><dt>Shorter than five minutes</dt><dd>{{under5}}%</dd></div>
           <div><dt>Longer than an hour</dt><dd>{{over60}}%</dd></div>
@@ -247,6 +319,8 @@
           <div><dt>Rides on the favourite trip</dt><dd>{{pair1n}}</dd></div>
           <div><dt>Different trips ridden</dt><dd>{{pairsused}}</dd></div>
           <div><dt>Bikes on vans, of 100 rides</dt><dd>{{vanlow}} to {{vanhigh}}</dd></div>
+          <div><dt>Bikes out of place at {{tidehour}}</dt><dd>{{tidebikes}}</dd></div>
+          <div><dt>{{holiday1}}</dt><dd>−{{holiday1n}}%</dd></div>
           <div><dt>Rides at freezing point</dt><dd>−{{t0}}%</dd></div>
           <div><dt>Steady rain, workday morning</dt><dd>−{{rain_morning}}%</dd></div>
           <div><dt>Steady rain, weekend</dt><dd>−{{rain_weekend}}%</dd></div>
@@ -260,9 +334,29 @@
           <div><dt>Better than luck</dt><dd>{{times}} times</dd></div>
           <div><dt>Tomorrow explained</dt><dd>{{machine}}%</dd></div>
           <div><dt>The usual day explains</dt><dd>{{usual}}%</dd></div>
+          <div><dt>Adjusted to yesterday</dt><dd>{{adjusted}}%</dd></div>
           <div><dt>The most that is possible</dt><dd>{{ceiling}}%</dd></div>
+          <div><dt>Misses an hour of the city by</dt><dd>{{machinemiss}}%</dd></div>
+          <div><dt>The best simple rule misses it by</dt><dd>{{rulemiss}}%</dd></div>
           <div><dt>Daily total explained</dt><dd>{{explained}}%</dd></div>
         </dl></div>
+      </div>
+    </div>
+  </section>
+  <section id="method" class="tall" data-part="All numbers">
+    <div class="panel sheet split">
+      <div>
+        <h2>How this was made</h2>
+        <p>Everything here can be checked and done again. The code, the tables and the findings are public.</p>
+        <p class="links"><a href="https://github.com/meliharik/nordic-bikes">Code</a><a href="{{tables}}">All tables</a><a href="https://github.com/{{repo}}/blob/main/FINDINGS.md">All findings</a></p>
+      </div>
+      <div class="told">
+        <div><h3>The data</h3><p>The open files of Trondheim Bysykkel have every ride since May 2018: when it starts and ends, and at which stands. They have no names, no ages and no GPS. This page counts the rides until the end of the season in November 2026.</p></div>
+        <div><h3>What was left out</h3><p>{{published}} rides are published. {{duplicates}} of them are exact copies, {{falsestarts}} are false starts, {{over3h}} last longer than three hours and {{oddstands}} have no known stand. {{rides}} are left.</p></div>
+        <div><h3>Counted and estimated</h3><p>Rides, days, hours and stands are plain counts. What rain, cold and height do is an estimate from comparisons, and it comes with a likely range. In 19 of 20 such studies the range would hold the true value.</p></div>
+        <div><h3>What it cannot say</h3><p>Who the riders are, why they ride and which streets they take. And two things that go together are not always cause and effect. Where I give a reason, the text says how sure it is.</p></div>
+        <div><h3>Use it</h3><p>Take the numbers, charts and tables, also for a newspaper, and link to this page. The rides are published under <a href="https://data.norge.no/nlod/en/2.0">NLOD 2.0</a>. If you find a mistake, <a href="https://github.com/{{repo}}/issues">write to me on GitHub</a>.</p></div>
+        <div><h3>Who made it</h3><p><a href="https://meliharik.dev/">Melih Arık</a>, software engineer and master's student at the University of Tartu. The forecasts belong to my thesis. This is not a page of the city or of Trondheim Bysykkel.</p></div>
       </div>
     </div>
   </section>

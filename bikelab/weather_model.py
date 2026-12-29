@@ -107,6 +107,82 @@ def explained(f, fitted):
     return {"calendar": r(cal), "calendar_and_weather": r(fitted)}
 
 
+WEATHER = ("temp", "rain", "wind", "fresh_snow", "cloud")
+
+
+def normal_years(trips, daily, fitted, draws=500, seed=0):
+    """Every year twice: as it was, and as it would have been with normal weather.
+
+    Normal is the average weather of the same weeks over all years of the study. The model above compares days that lie
+    at most two weeks apart. Using it for whole years assumes that the cost of single rainy days adds up, so months()
+    checks that before anybody believes it.
+    """
+    d = daily.dropna(subset=[*WEATHER, "daylight", "dow"])
+    d = d[(d["day"] >= trips["day"].min()) & (d["day"] <= trips["day"].max())].reset_index(drop=True)
+    date = pd.to_datetime(d["day"] * 86400, unit="s")
+    first = int(trips["day"].min())
+    n = np.bincount(trips["day"].to_numpy("int64") - first, minlength=int(d["day"].max()) - first + 1)
+    n = n[d["day"].to_numpy("int64") - first].astype(float)
+
+    X, names = _design(d, fitted["knots"])
+    use = [i for i, v in enumerate(names) if v.split("_")[0] in WEATHER or v in WEATHER]
+    at = [fitted["names"].index(names[i]) for i in use]
+    X, b = X[:, use], fitted["model"].params[at]
+    V = fitted["model"].cov_params()[np.ix_(at, at)]
+    season = np.minimum(date.dt.dayofyear.to_numpy(), 365) - 1
+    year = date.dt.year.to_numpy()
+    years = np.unique(year)
+
+    def against_normal(b):
+        """How much more or less the weather of each day gave than usual at that time of the year."""
+        w = np.exp(X @ b)
+        usual = np.bincount(season, w, 365) / np.maximum(1, np.bincount(season, minlength=365))
+        ring = np.r_[usual[-15:], usual, usual[:15]]
+        return w / np.convolve(ring, np.ones(31) / 31, "valid")[season]
+
+    known = np.array([n[year == y].sum() for y in years])
+    total = (
+        trips.groupby("year").size().reindex(years).to_numpy(float)
+    )  # also the rides of days without a weather record
+    extra = lambda b: (
+        (known / np.array([(n / r)[year == y].sum() for r in [against_normal(b)] for y in years]) - 1) * 100
+    )
+    mid = extra(b)
+    rng = np.random.default_rng(seed)
+    many = np.array([extra(v) for v in rng.multivariate_normal(b, V, draws)])
+    lo, hi = np.quantile(many, [0.025, 0.975], axis=0)
+    out = [
+        {
+            "year": int(y),
+            "trips": int(total[i]),
+            "normal": float(total[i] / (1 + mid[i] / 100)),
+            "weather": float(mid[i]),
+            "lo": float(lo[i]),
+            "hi": float(hi[i]),
+        }
+        for i, y in enumerate(years)
+    ]
+    return {"years": out, "check": _months(n, against_normal(b), date)}
+
+
+def _months(n, ratio, date):
+    """Do whole months move as the sum of their days says? One means yes, zero means that rides are only put off."""
+    f = pd.DataFrame({"n": n, "w": n / ratio, "y": date.dt.year, "m": date.dt.month})
+    f = f[f["n"] > 0.02 * np.quantile(n, 0.995)]
+    g = f.groupby(["y", "m"]).agg(n=("n", "sum"), w=("w", "sum"), days=("n", "size")).reset_index()
+    g = g[g["days"] >= 24].reset_index(drop=True)
+    y, x = np.log(g["n"] / g["days"]), np.log(g["n"] / g["w"])
+    # a month is compared with the same month one year before and after, so growth and season drop out
+    key = {(a, b): i for i, (a, b) in enumerate(zip(g["y"], g["m"]))}
+    trio = [(key[a, b], key[a - 1, b], key[a + 1, b]) for a, b in key if (a - 1, b) in key and (a + 1, b) in key]
+    if len(trio) < 20:
+        return None
+    k = np.array(trio)
+    dy, dx = (v.to_numpy()[k[:, 0]] - (v.to_numpy()[k[:, 1]] + v.to_numpy()[k[:, 2]]) / 2 for v in (y, x))
+    fit = sm.RLM(dy, sm.add_constant(dx), M=sm.robust.norms.HuberT()).fit()
+    return {"months": len(trio), "slope": float(fit.params[1]), "se": float(fit.bse[1])}
+
+
 def odd_days(f, fitted, top=14):
     ratio = f["n"].to_numpy(float) / fitted["model"].fittedvalues
     e = f.assign(ratio=ratio, expected=fitted["model"].fittedvalues)
@@ -182,23 +258,25 @@ def rain_by_moment(trips, hourly, min_expected=5):
         "weekend 11 to 18": (dow >= 5) & (hr >= 11) & (hr < 18),
     }
     bands = [("light", 0.1, 0.5), ("steady", 0.5, 1.5), ("heavy", 1.5, 99)]
-    out = {}
+    out, ranges = {}, {}
     base = use & (rain < 0.05)
+    day = np.arange(H) // 24
+    # whole days are drawn again and again, because the hours of one wet day are not independent of each other
+    draws = np.random.default_rng(0).multinomial(d1 - d0 + 1, np.ones(d1 - d0 + 1) / (d1 - d0 + 1), 1000)
+    per_day = lambda m, v: np.bincount(day[m], v[m], d1 - d0 + 1)
     for name, m in slots.items():
-        z = n[base & m].sum() / exp[base & m].sum()
-        out[name] = {
-            b: float(
-                (
-                    n[use & m & (rain >= lo) & (rain < hi)].sum() / exp[use & m & (rain >= lo) & (rain < hi)].sum() / z
-                    - 1
-                )
-                * 100
-            )
-            for b, lo, hi in bands
-            if (use & m & (rain >= lo) & (rain < hi)).sum() >= 8
-        }
+        dry_n, dry_e = per_day(base & m, n), per_day(base & m, exp)
+        out[name], ranges[name] = {}, {}
+        for b, lo, hi in bands:
+            wet = use & m & (rain >= lo) & (rain < hi)
+            if wet.sum() < 8:
+                continue
+            wet_n, wet_e = per_day(wet, n), per_day(wet, exp)
+            loss = lambda w: ((w @ wet_n) / (w @ wet_e) / ((w @ dry_n) / (w @ dry_e)) - 1) * 100
+            out[name][b] = float(loss(np.ones(len(dry_n))))
+            ranges[name][b] = np.quantile(loss(draws), [0.025, 0.975]).tolist()
     ev = _spell(n, exp, use, np.nan_to_num(rain), hr)
-    return {"slots": out, "spell": ev}
+    return {"slots": out, "ranges": ranges, "spell": ev}
 
 
 def _spell(n, exp, use, rain, hr):

@@ -4,8 +4,8 @@ Everything that makes the pages of all five cities, from the words to the finish
 
 | Folder | Content |
 | --- | --- |
-| `pages/` | The words, one file for each page. Every number is a name in double braces |
-| `data/` | What the pages draw, and the numbers behind the names (`*.facts.json`) |
+| `pages/` | The words, one file for each page. Every number is a name in double braces. `notes.html` has the data and the method behind every drawing |
+| `data/` | What the pages draw, the numbers behind the names (`*.facts.json`), and a folder of tables for each page |
 | `make/` | Makes `data/` from the rides and the results of the study: `city.py` for one city, `compare.py` for several. Tartu has GPS and [a script of its own](https://github.com/meliharik/tartu-bike-analysis/blob/main/analysis/page.py) |
 | `photos/` | The photos, who took them, and which part of each has to be seen |
 | `src/` | The code: `stage.js` is the map, `chart.js` the charts, `passage.js` the ways from a photo into the data, `scenes/` one part for every screen |
@@ -17,7 +17,7 @@ node build.mjs norway ../../norway-bike-analysis/docs  # Norway, Oslo, Bergen an
 node build.mjs tartu --one tartu.html                  # one page in one file that opens anywhere
 ```
 
-The build stops when a page asks for a number that does not exist, or for a screen that nobody has drawn.
+The build stops when a page asks for a number that does not exist, for a screen that nobody has drawn, or when a drawing has no note or no table.
 
 `python check.py hub=../docs` walks through the finished pages like a visitor, on several window sizes, on phones and without motion, and `python cover.py hub=../docs` takes the pictures for link previews. Both need `pip install playwright` and `playwright install chromium`.
 
