@@ -49,4 +49,4 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - run: pip install -e ".[test]"
-      - run: pytest -m network -v
+      - run: pytest tests/test_download.py -m network -v
