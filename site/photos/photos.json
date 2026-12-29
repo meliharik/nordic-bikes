@@ -424,6 +424,81 @@
   "url": "https://unsplash.com/photos/zvor9AUIR_I",
   "alt": "Someone on a yellow city bike in Helsinki, pink tulips in front"
  },
+ "helsinki_tram": {
+  "w": 2200,
+  "h": 1516,
+  "box": [
+   0.3,
+   0.2,
+   0.99,
+   0.98
+  ],
+  "phone": [
+   0.42,
+   0.3,
+   0.99,
+   0.98
+  ],
+  "focus": [
+   0.7,
+   0.8
+  ],
+  "by": "Eric Fischer",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Tram_and_bikeshare_station_(42309761411).jpg",
+  "alt": "A row of yellow city bikes in front of a green tram in Helsinki"
+ },
+ "oslo_row": {
+  "w": 2200,
+  "h": 1539,
+  "box": [
+   0.02,
+   0.05,
+   0.99,
+   0.98
+  ],
+  "phone": [
+   0.1,
+   0.05,
+   0.95,
+   0.98
+  ],
+  "focus": [
+   0.45,
+   0.7
+  ],
+  "by": "Helge Høifødt",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Oslo_bysykkel_2016.jpg",
+  "alt": "Blue and white city bikes in the spring sun in Oslo"
+ },
+ "bergen_drops": {
+  "w": 2094,
+  "h": 1680,
+  "box": [
+   0.02,
+   0.1,
+   0.98,
+   0.98
+  ],
+  "phone": [
+   0.02,
+   0.1,
+   0.9,
+   0.9
+  ],
+  "focus": [
+   0.55,
+   0.6
+  ],
+  "by": "Wiki.cullin",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Bergen_Bysykkel_-_Bicycle_02.jpg",
+  "alt": "Rain drops on the blue frame of a city bike in Bergen"
+ },
  "star_silhouette": {
   "w": 2200,
   "h": 1523,
