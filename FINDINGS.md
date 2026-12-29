@@ -1,14 +1,12 @@
 # Nordic bikes: all findings
 
-The text of [the page](https://meliharik.github.io/nordic-bikes/) and the numbers behind its charts. Written by `site/findings.py` in [nordic-bikes](https://github.com/meliharik/nordic-bikes) from the result files, so it always matches them.
+41 million city bike rides in Oslo, Bergen, Trondheim, Helsinki and Tartu: what moves a city's bikes, and whether a model that knows the streets forecasts them better.
+
+This is the long version of [the page](https://meliharik.github.io/nordic-bikes/). `report/findings.py` in [nordic-bikes](https://github.com/meliharik/nordic-bikes) writes it from the result files, so its numbers always match them.
 
 ## Four cities, one thermometer
 
 Oslo, Bergen, Trondheim and Helsinki lie on different seas, up to twenty degrees of longitude apart, and still their temperature curves are nearly the same curve. From 15 degrees down to 5 each of them loses between 25% and 30% of its rides.
-
-*Chart: Rides at each temperature, compared with 15 degrees*
-
-*Chart: Rides lost in an hour of steady rain*
 
 ## In every city the lane wins
 
@@ -20,21 +18,11 @@ Main roads are a messier story. They repel in Bergen and Tartu. In Oslo they com
 >
 > A gravity model with its own size for every origin and every destination. Distance, climb, cycling infrastructure and main roads along the most likely route compete for the rest. Cities build lanes where people already ride, so the numbers describe a pattern. They do not promise what a new lane will do.
 
-*Chart: Rides with cycling infrastructure all the way, against none*
-
-*Chart: Rides with a main road all the way, against none*
-
 ## The same bike, five habits
 
 Bergen commutes: a weekend day there has 47% of the rides of a workday. Oslo and Helsinki ride late. In Tartu's first summer the day climbs until the evening, and 37% of the rides took far longer than the way needed, twice as many as anywhere else.
 
-*Chart: Rides by hour and weekday*
-
-*Chart: Pull of a destination by street distance*
-
-*Chart: What ten metres of height cost a stand*
-
-*Chart: At a glance*
+**At a glance**
 
 |  | Oslo | Bergen | Trondheim | Helsinki | Tartu |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -57,8 +45,6 @@ In the first graph every stand is a point. Lines connect stands that trade many 
 
 In the second graph every busy route is a point of its own. It knows its length, its climb, its bike lanes and its traffic, and it is connected to the routes that share its streets.
 
-*Chart: How a forecast is made*
-
 * **Every stand looks back.** At its last six hours, the same hour yesterday and a week ago, the weather, the calendar and what is around it.
 * **Stands talk.** Each one hears from the stands it trades bikes with, from its neighbours and from those with the same rhythm.
 * **Routes talk.** A route mixes the news of its two ends with its climb, lanes and traffic, listens to routes on the same streets, and reports back to both ends.
@@ -76,10 +62,6 @@ On top of that the graphs add next to nothing. Letting stands listen to the stan
 >
 > Every network was trained three times and the three forecasts averaged. The boosted trees see the same inputs. Ranges come from drawing whole test days again and again. The ceiling assumes that riders decide independently of each other: whatever is left after that is luck.
 
-*Chart: Share of the change between hours and stands that each forecast explains*
-
-*Chart: What each piece adds: reduction of the squared error*
-
 ## The past already knows the street
 
 I ran the same network with the street details hidden, and once more with the details of one route handed to another at random. In the four cities with long records the forecast does not notice: the error changes by less than 0.1%. In Tartu the real details help by 2.2%, but details handed out at random help almost as much (1.6%).
@@ -88,37 +70,21 @@ That does not make streets useless. A stand that has been there for a year carri
 
 Even there the effect is small. For new stands it is clear only in Oslo, where lanes and traffic add 2.6 points. In steady rain it is clear only in Helsinki.
 
-*Chart: Forecasting a stand with a past: what street details add*
-
-*Chart: Guessing a stand without a past: what street details add*
-
-*Chart: Riders kept in steady rain with more lanes around*
-
 ## I tried to prove myself wrong
 
 A test that finds nothing may simply be blind. So before believing it I tried to break it in three ways.
 
-*Chart: Plant an effect that only streets explain*
-
 I went through the rides of Bergen and erased 20% of them: in rain, a ride vanished with a chance equal to the share of its way without a bike lane. A network that has never seen a street found 85% of that rule on its own, from the last hours and the surroundings of each stand. With the street details it found 88%, and the difference could be chance.
-
-*Chart: Give the second graph more routes*
 
 It holds the 600 busiest routes of a city. In Trondheim they carry 43% of the rides, in Oslo only 11%. So I gave Trondheim 2,400 routes, enough for 85% of its rides. The gain moved from 0.1% to 0.2%, and chance alone could still make it.
 
-*Chart: Ask what the real effect is worth*
-
 The clearest street effect in all rides is small: in Helsinki's steady rain, stands with more lanes around keep 2.7% more riders per step. A forecast that knew this exactly would lower its squared error by 0.03%, at the upper end of the likely range by 0.07%.
-
-*Chart: What is left to win*
 
 ## The best model for Tartu has never been there
 
 Tartu has published one month. So I let the same network learn elsewhere, on millions of rides in Oslo, Bergen, Trondheim and Helsinki, and then forecast Tartu without any training there. After three days of local rides to look at, it beats the plain rule and every network trained in Tartu.
 
 With all 24 days before the test it explains 59% of the change, the rule 56% and the network trained in Tartu 55%. Extra training in Tartu made it worse, probably because a few weeks teach it the weather of just those weeks.
-
-*Chart: Forecast for the last week of July in Tartu, by days of local history*
 
 ## What I take into the thesis
 
@@ -137,7 +103,12 @@ The code, the data notes and every number on these pages are [on GitHub](https:/
 
 What to keep in mind: the forecasts are tested on autumn weeks in Norway and Finland and on one July week in Tartu. The networks are small and were trained on a laptop sized machine. Larger ones may squeeze out more. The street features are built from map tags, and a missing tag looks like a missing lane.
 
-## The numbers behind the charts
+## Sources
+
+* Rides: Oslo, Bergen and Trondheim Bysykkel (NLOD 2.0), Helsinki Region Transport and City Bike Finland (CC BY 4.0), Tartu City Government (CC BY 3.0). Weather: Open Meteo, CC BY 4.0. Map data: OpenStreetMap contributors, ODbL.
+* The two graph idea: Behroozi and Shabanpour, [Multilevel graph neural networks for bikeshare demand modeling using station and route features](https://doi.org/10.1038/s44333-026-00110-7), npj Sustainable Mobility and Transport 3, 41 (2026). The network in this project is my own small version, not a copy of theirs.
+
+## All the numbers
 
 ### Oslo by year
 

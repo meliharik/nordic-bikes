@@ -1,196 +1,293 @@
-{% extends "base.html" %}
-{% block title %}Tartu, first summer{% endblock %}
-{% block description %}Every ride of July 2019, the first full month of Tartu's bike share, and {{ q.matched|n0 }} of them followed street by street.{% endblock %}
-{% macro why(title) %}<details class="more"><summary>{{ title }}</summary><div>{{ caller() }}</div></details>{% endmacro %}
-{% block main %}
-{% set hero_label = "Real paths of rides in Tartu on 26 July 2019" %}
-{% set hero_title = "Tartu, first summer" %}
-{% set hero_text = "On 8 June 2019 Tartu put 750 bikes on its streets, two thirds of them with a motor. This page follows every ride of the first full month. On four days the bikes also reported where they were. The lines are real paths." %}
-{% set hero_pick = false %}
-{% include "hero.html" %}
-
-<section class="part" id="month">
-  <div class="split">
-    <div class="words">
-      <h2>One month here, one year there</h2>
-      <p>Riders made {{ t.overview.trips|n0 }} rides in July 2019. The bikes of Trondheim, a city twice the size, needed all of 2023 for {{ trondheim_2023|n0 }}.</p>
-      <p>Each bike went out {{ more.per_bike|one }} times a day. Two in three rides used the free trial that came with the launch.</p>
+<!--{
+ "id": "tartu",
+ "title": "Tartu by city bike",
+ "description": "What {{rides}} rides say about the first summer of Tartu's shared bikes: when and where people rode, which streets they chose, and how well a machine can guess them.",
+ "maplabel": "Map of Tartu. What it shows is also written in the text beside it.",
+ "first": "open",
+ "repo": "meliharik/tartu-bike-analysis",
+ "lastpart": "All numbers",
+ "starphoto": "star_silhouette",
+ "photos": [
+  "tartu_open",
+  "tartu_bridge",
+  "tartu_parked",
+  "tartu_mirror",
+  "star_silhouette"
+ ],
+ "more": [
+  [
+   "https://meliharik.github.io/nordic-bikes/",
+   "Other cities"
+  ]
+ ],
+ "credits": "Rides: city of Tartu, July 2019, every ride of one month. Map: OpenStreetMap contributors."
+}-->
+  <section id="open" data-part="One bike" data-photo="tartu_open" data-way="streets">
+    <div class="panel">
+      <h1>Tartu by city bike</h1>
+      <p>Every ride of July 2019, the first summer of the city's shared bikes.</p>
+      <dl class="nums">
+        <div><dt>rides</dt><dd>{{rides}}</dd></div>
+        <div><dt>bikes</dt><dd>{{bikes}}</dd></div>
+        <div><dt>kilometres</dt><dd>{{totalkm}}</dd></div>
+      </dl>
+      <div class="row"><a class="go" href="#bike">Start</a></div>
     </div>
-    <figure>
-      <h3>Rides on each day of July 2019</h3>
-      <div class="plot" id="days"></div>
-      <figcaption>The quietest day, Saturday the 6th, was 13 degrees and wet. The busiest, Tuesday the 23rd, was 22 degrees and dry.</figcaption>
-    </figure>
-  </div>
-  <div class="split flip">
-    <figure><h3>Rides by hour and weekday</h3><div id="weekgrid"></div><figcaption>The stands lock from one to five in the morning.</figcaption></figure>
-    <div class="words">
-      <h2>No morning rush to speak of</h2>
-      <p>In Oslo or Bergen the week stands on two legs, eight in the morning and four in the afternoon. In Tartu's first July the morning is a small step and the day climbs until the evening. A weekend day carries {{ (t.years[0].weekend_ratio * 100)|size }} of a workday. Students are away in July, and people were trying out something new.</p>
+    <p class="credit">Bike 2240 at its stand. {{by:tartu_open}}</p>
+  </section>
+  <section id="bike" data-part="One bike">
+    <div class="panel">
+      <h2>This bike went out {{b_rides}} times</h2>
+      <p>The photo was taken on 14 July at 16:26. In the data, bike 2240 left that stand in the very same minute. Here is its whole month, one ride after another.</p>
+      <dl class="rows">
+        <div><dt>On the road</dt><dd>{{b_km}} km</dd></div>
+        <div><dt>With a rider</dt><dd>{{b_hours}} hours</dd></div>
+        <div><dt>Stands it has seen</dt><dd>{{b_stands}} of {{stands}}</dd></div>
+        <div><dt>Most rides in one day<small>{{b_day}}</small></dt><dd>{{b_dayn}}</dd></div>
+        <div><dt>Farthest ride<small>{{b_fardate}}, in the evening</small></dt><dd>{{b_far}} km</dd></div>
+      </dl>
     </div>
-  </div>
-</section>
-
-<section class="part" id="fun">
-  <div class="split">
-    <div class="words">
-      <h2>More than a third of the rides were for the ride</h2>
-      <p>Every pair of stands has a time that a direct ride needs. In Tartu {{ wander.tartu.share|size }} of all rides took far longer than that, with detours, stops, or no hurry at all. In the Norwegian cities it is {{ [wander.trondheim.share, wander.bergen.share, wander.oslo.share]|min|size }} to {{ [wander.trondheim.share, wander.bergen.share, wander.oslo.share]|max|size }}.</p>
-      {% set g = t.wandering.groups.member %}
-      <p>It was not the free trial. People with a bus card or a yearly pass wandered as often ({{ g["bus card"].share|size }} and {{ g.year.share|size }}) as people who paid nothing ({{ g["free trial"].share|size }}). Only day tickets stand out, with {{ g.day.share|size }}.</p>
-      {% call why("How a ride is called wandering") %}<p>Expected time comes from distance and climb of the likely route. The ratio of real to expected time falls into two overlapping bell curves, a narrow one around the direct ride and a wide one far to the right. Each ride belongs to the wide one with some probability, and the share is the average of those. Rides back to the same stand are not counted here. They would add another {{ (t.overview.round_share * 100)|size }} of all rides.</p>{% endcall %}
+  </section>
+  <section id="day" data-part="When">
+    <div class="panel">
+      <h2>One Friday, {{friday}} rides</h2>
+      <p>Now all bikes together. Each white line is a real ride of 26 July, drawn from its GPS track, each dot a bike on its way. {{fridaydrawn}} tracks were clean enough to draw.</p>
+      <dl class="nums">
+        <div><dt>kilometres</dt><dd>{{fridaykm}}</dd></div>
+        <div><dt>at the same time</dt><dd>{{fridaymost}}</dd></div>
+      </dl>
     </div>
-    <div>
-      <figure><h3>Share of wandering rides</h3><div id="wander"></div></figure>
-      <figure style="margin-top:52px"><h3>Share of wandering rides through the day, Tartu</h3><div class="plot" id="wanderday"></div></figure>
+    <div class="clock small">
+      <button type="button" id="play" aria-label="Pause"></button>
+      <output id="time">07:00</output>
+      <div class="track"><svg id="dayhist" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"></svg><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time of day"></div>
+      <span id="out"></span>
     </div>
-  </div>
-</section>
-
-<section class="part" id="concert">
-  <div class="split flip">
-    <figure>
-      <h3>Bikes at the stand called Metallica parkla, 18 July 2019</h3>
-      <div class="plot" id="metallica"></div>
-      <figcaption>Every half hour. Above the line bikes arrive, below they leave.</figcaption>
-    </figure>
-    <div class="words">
-      <h2>For one night there was a station called Metallica</h2>
-      <p>On 18 July the band played on the old airfield outside the city. The data has a stand that exists only that day, named after the car park beside it. {{ more.concert.arrivals }} bikes came before and during the show, {{ more.concert.departures }} left again, {{ more.concert.leave[44:48]|sum }} of them after ten at night.</p>
-      <p>Researchers later used the GPS points of that day to map where the crowd went.</p>
+  </section>
+  <section id="days" data-part="When">
+    <div class="panel">
+      <h2>{{maxdaylong}} the {{maxdaynum}}rd was the busiest day</h2>
+      <p>It was warm and dry. The quietest was a cool and wet {{mindaylong}}, the {{mindaynum}}th, with less than half as many rides.</p>
+      <div class="bars" style="--max:{{maxdayraw}}">
+        <h3>Rides in one day</h3>
+        <dl><div style="--v:{{maxdayraw}}"><dt>Busiest, {{maxday}}</dt><dd>{{maxdayn}}</dd></div><div class="ref" style="--v:{{avgdayraw}}"><dt>Average</dt><dd>{{avgday}}</dd></div><div style="--v:{{mindayraw}}"><dt>Quietest, {{minday}}</dt><dd>{{mindayn}}</dd></div></dl>
+        <h3>By weekday, on average</h3>
+        <dl><div style="--v:{{maxweekraw}}"><dt>{{maxweek}}, the busiest</dt><dd>{{maxweekn}}</dd></div><div style="--v:{{minweekraw}}"><dt>{{minweek}}, the quietest</dt><dd>{{minweekn}}</dd></div></dl>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="part" id="motor">
-  <div class="split">
-    <div class="words">
+  </section>
+  <section id="hours" data-part="When">
+    <div class="panel">
+      <h2>Five in the afternoon is the busiest hour</h2>
+      <p>On an average day {{maxhourn}} rides start between five and six. The morning is only a small step on workdays, and people keep riding until night.</p>
+      <div class="bars" style="--max:{{recordn}}">
+        <h3>Rides in one hour, on average</h3>
+        <dl><div style="--v:{{maxhourn}}"><dt>Busiest, {{maxhour}}</dt><dd>{{maxhourn}}</dd></div><div style="--v:{{minhourn}}"><dt>Quietest, {{minhour}}</dt><dd>{{minhourn}}</dd></div></dl>
+        <h3>Records of the month</h3>
+        <dl><div style="--v:{{recordn}}"><dt>Most rides in one hour<small>Thu 18 July, from 17:00</small></dt><dd>{{recordn}}</dd></div><div style="--v:{{once}}"><dt>Most bikes out at once<small>{{onceat}}</small></dt><dd>{{once}}</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="far" data-part="The rides" data-photo="tartu_bridge" data-way="columns">
+    <div class="panel">
+      <h2>{{totalkm}} km in one month</h2>
+      <p>Put together, the rides go ten times around the Earth. That is {{totalhours}} hours in the saddle.</p>
+      <dl class="nums">
+        <div><dt>rides a day for each bike</dt><dd>{{perbike}}</dd></div>
+        <div><dt>km a day for each bike</dt><dd>{{bikekmday}}</dd></div>
+      </dl>
+    </div>
+    <p class="credit">Kaarsild, the arch bridge, at night. {{by:tartu_bridge}}</p>
+  </section>
+  <section id="length" data-part="The rides">
+    <div class="panel">
+      <h2>A ride takes {{avgmin}} minutes on average</h2>
+      <p>Half of all rides are over after {{midmin}} minutes. The sharp edge at one hour is the price list: the first hour is free, each further hour costs a euro.</p>
+      <dl class="rows">
+        <div><dt>Average distance</dt><dd>{{avgkm}} km</dd></div>
+        <div><dt>Shorter than five minutes</dt><dd>{{under5}}%</dd></div>
+        <div><dt>Longer than an hour</dt><dd>{{over60}}%</dd></div>
+        <div><dt>Farthest ride<small>{{fardate}}, from {{farplace}} and back</small></dt><dd>{{farkm}} km</dd></div>
+        <div><dt>Longest ride<small>{{longdate}}, five hours were the limit</small></dt><dd>{{longtime}}</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="hill" data-part="The rides">
+    <div class="panel">
       <h2>The motor cancels the hill</h2>
-      {% set K = t.kinds %}
-      <p>Tartu ran two kinds of bikes on the same hills in the same weeks, which makes it a clean experiment. On a regular bike the climb costs {{ by(K.regular.climb.bands, **{"from": 1.5}).slower|size }} more time than the way down at a slope of about two percent. On an electric bike it costs nothing that can be measured.</p>
-      <p>The effect reaches the trucks. Regular bikes drift downhill and pile up at the bottom, {{ (-K.regular.hill.per_10m)|one }} points for every ten metres. Electric bikes stay where they are. In Bergen, without motors, the drift is {{ (-hills.bergen.per_10m)|one }} points.</p>
+      <p>Riding up takes longer than riding down. On a regular bike it costs a lot, on an electric one next to nothing. Eight in ten rides were electric.</p>
+      <div class="bars" style="--max:{{hill_regular}}">
+        <h3>Extra time uphill, where the street rises almost two metres in a hundred</h3>
+        <dl><div style="--v:{{hill_regular}}"><dt>Regular bike</dt><dd>+{{hill_regular}}%</dd></div><div class="ref" style="--v:{{hill_electric}}"><dt>Electric bike</dt><dd>+{{hill_electric}}%</dd></div></dl>
+      </div>
     </div>
-    <figure><h3>Extra time uphill, same pair of stations in both directions</h3><div class="plot" id="climb"></div></figure>
-  </div>
-</section>
+  </section>
+  <section id="hundred" data-part="The rides">
+    <div class="panel">
+      <h2>{{hurry}} of 100 rides were in no hurry</h2>
+      <p>A hundred real rides start together. Each gets half as much time again as its way needs. When the time is up, {{hurry}} are still out: detours, stops, no hurry.</p>
+      <div class="bars" style="--max:{{hday}}">
+        <h3>By hour, of 100 rides</h3>
+        <dl><div style="--v:{{hurry_h8}}"><dt>Eight in the morning</dt><dd>{{hurry_h8}}</dd></div><div style="--v:{{hurry_h12}}"><dt>Noon</dt><dd>{{hurry_h12}}</dd></div><div style="--v:{{hurry_h21}}"><dt>Nine in the evening</dt><dd>{{hurry_h21}}</dd></div></dl>
+        <h3>By ticket</h3>
+        <dl><div style="--v:{{hyear}}"><dt>Yearly pass</dt><dd>{{hyear}}</dd></div><div style="--v:{{hday}}"><dt>Day ticket</dt><dd>{{hday}}</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="docks" data-part="The city" data-photo="tartu_parked" data-way="dots">
+    <div class="panel">
+      <h2>After {{wait}} minutes a parked bike is gone again</h2>
+      <p>Half of all bikes wait less than that for their next rider. At five in the afternoon it is {{wait17}} minutes, around midnight {{wait0}} hours.</p>
+      <dl class="nums">
+        <div><dt>stands</dt><dd>{{stands}}</dd></div>
+        <div><dt>times a bike moved without a rider</dt><dd>{{moved}}</dd></div>
+      </dl>
+    </div>
+    <p class="credit">In front of Tartu Kaubamaja. {{by:tartu_parked}}</p>
+  </section>
+  <section id="stands" data-part="The city">
+    <div class="panel">
+      <h2>Three in ten rides start at just ten stands</h2>
+      <p>Every circle is a stand, and its size is the number of rides that start there. The other sixty share the rest.</p>
+      <div class="bars" style="--max:{{top1n}}">
+        <h3>Busiest stands, rides a day</h3>
+        <dl id="top"><div style="--v:{{top1n}}"><dt>{{top1}}</dt><dd>{{top1n}}</dd></div><div style="--v:{{top2n}}"><dt>{{top2}}</dt><dd>{{top2n}}</dd></div><div style="--v:{{top3n}}"><dt>{{top3}}</dt><dd>{{top3n}}</dd></div><div style="--v:{{top4n}}"><dt>{{top4}}</dt><dd>{{top4n}}</dd></div><div style="--v:{{top5n}}"><dt>{{top5}}</dt><dd>{{top5n}}</dd></div></dl>
+        <h3>Quietest stand</h3>
+        <dl id="low"><div class="ref" style="--v:{{quietn}}"><dt>{{quiet}}</dt><dd>{{quietn}}</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="trips" data-part="The city">
+    <div class="panel">
+      <h2>The favourite trip takes {{pairmin}} minutes</h2>
+      <p>Kannikese and Veeriku are {{pairkm}} km apart, and people rode between them {{pair1n}} times. A line joins two stands, and the brighter it is, the more rides it had.</p>
+      <div class="bars" style="--max:{{pair1raw}}">
+        <h3>Rides in July, both ways</h3>
+        <dl id="pairs"><div style="--v:{{pair1raw}}"><dt>{{pair1}}</dt><dd>{{pair1n}}</dd></div><div style="--v:{{pair2raw}}"><dt>{{pair2}}</dt><dd>{{pair2n}}</dd></div><div style="--v:{{pair3raw}}"><dt>{{pair3}}</dt><dd>{{pair3n}}</dd></div><div style="--v:{{pair4raw}}"><dt>{{pair4}}</dt><dd>{{pair4n}}</dd></div><div style="--v:{{pair5raw}}"><dt>{{pair5}}</dt><dd>{{pair5n}}</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="calm" data-part="The city">
+    <div class="panel">
+      <h2>A calm street is worth a detour</h2>
+      <p>For four days the city published the exact way of every ride. The typical one is {{detour}}% longer than the shortest way, and it leads away from the cars.</p>
+      <div class="bars" style="--max:{{cycle}}">
+        <h3>Part of the way on cycle paths</h3>
+        <dl><div style="--v:{{cycle}}"><dt>Real rides</dt><dd>{{cycle}}%</dd></div><div class="ref" style="--v:{{cycle_short}}"><dt>Shortest ways</dt><dd>{{cycle_short}}%</dd></div></dl>
+        <h3>Part of the way on main roads</h3>
+        <dl><div style="--v:{{main}}"><dt>Real rides</dt><dd>{{main}}%</dd></div><div class="ref" style="--v:{{main_short}}"><dt>Shortest ways</dt><dd>{{main_short}}%</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="night" data-part="The city">
+    <div class="panel">
+      <h2>One evening, {{came}} bikes went to see Metallica</h2>
+      <p>On 18 July the band played on the old airfield. The data has a stand that exists only for that day. Its name is Metallica parkla, the Metallica car park.</p>
+      <dl class="nums">
+        <div><dt>came</dt><dd>{{came}}</dd></div>
+        <div><dt>left again</dt><dd>{{left}}</dd></div>
+        <div><dt>of them after ten</dt><dd>{{late}}</dd></div>
+      </dl>
+    </div>
+    <div class="clock small">
+      <output id="ntime">15:00</output>
+      <div class="track"><svg id="hist" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"></svg><span style="left:29%">arriving</span><span style="left:82%">leaving</span><input id="nscrub" type="range" min="0" max="1000" value="0" aria-label="Time on 18 July"></div>
+    </div>
+  </section>
 
-<section class="part" id="paths">
-  <div class="lead">
-    <h2>Riders pay ten percent extra for a calmer street</h2>
-    {% set B = q.behaviour %}
-    <p>On four days the bikes sent their position every {{ more.gps_seconds|n0 }} seconds, {{ (more.gps_points / 1e6)|one }} million points in all. Matched to the street map, that gives {{ q.matched|n0 }} rides with a known path. The typical ride is {{ B.detour_median|size }} longer than the shortest way, and the extra metres buy something: {{ B.bike_share|size }} of the distance is on cycling infrastructure instead of {{ B.bike_share_short|size }}, and only {{ B.main_share|size }} on main roads instead of {{ B.main_share_short|size }}.</p>
-  </div>
-  <figure>
-    <div class="pickrow" id="streetpick"></div>
-    <div class="map" id="streets"></div>
-    <figcaption id="streetnote"></figcaption>
-  </figure>
-  <div class="split">
-    <div class="words">
-      {% set F = q.preferences.feels_like %}
-      <h2>What a metre feels like</h2>
-      <p>Search for the street prices that make the cheapest path look most like the paths people rode, and you read their taste. A metre beside heavy traffic feels like {{ F.main|one }} metres. A metre on a cycle path feels like {{ (F.bike * 100)|n0 }} centimetres. Every metre of climb is worth a detour of {{ q.preferences.climb_metres|n0 }} metres.</p>
+  <section id="guess" data-part="The machine" data-photo="tartu_mirror" data-way="lights">
+    <div class="panel">
+      <h2>Can a machine guess where a bike goes?</h2>
+      <p>I asked it three things: which streets a rider takes, where the ride ends, and how many bikes will leave tomorrow. It learned from one part of the rides and was tested on the other.</p>
     </div>
-    <figure><h3>Perceived length of one metre</h3><div id="taste"></div><figcaption>Found on 700 rides from three days by random search. A calm street counts as one.</figcaption></figure>
-  </div>
-</section>
+    <p class="credit">The bridge and the river make a wheel. {{by:tartu_mirror}}</p>
+  </section>
+  <section id="way" data-part="The machine">
+    <div class="panel">
+      <h2>A machine finds {{machine}}% of the way</h2>
+      <div class="read">
+        <p>It learned from {{train}} rides. Then it got {{test}} new ones, only the start and the end, and had to name the streets. White is the real way, violet its guess.</p>
+        <div class="bars" style="--max:{{machine}}">
+          <h3>Part of the real way that was guessed</h3>
+          <dl><div class="it" style="--v:{{machine}}"><dt>The machine</dt><dd>{{machine}}%</dd></div><div class="ref" style="--v:{{agree}}"><dt>Another rider, same trip</dt><dd>{{agree}}%</dd></div><div class="ref" style="--v:{{shortest}}"><dt>The shortest way</dt><dd>{{shortest}}%</dd></div></dl>
+        </div>
+        <div class="row"><button type="button" class="alt" id="try">Try it yourself</button></div>
+      </div>
+      <div class="say" role="status" hidden></div>
+    </div>
+  </section>
 
-<section class="part act" id="ml">
-  <div class="lead">
-    <h2>The interesting part</h2>
-    <p>Can a machine ride like the people of Tartu? It learned from 18, 19 and 25 July. Then it was asked about Friday the 26th, {{ q.test|n0 }} rides it had never seen.</p>
-  </div>
-</section>
+  <section id="end" data-part="The machine">
+    <div class="panel">
+      <h2>Halfway there, the bike gives itself away</h2>
+      <p>Here the machine does not know the end. It sees the way so far and guesses the stand. The bigger a violet circle, the more it believes in it.</p>
+      <div class="bars"><h3>Right stand named, of 100 rides</h3></div>
+      <svg id="curve" viewBox="0 0 440 158" role="img" aria-label="At the start the machine names the right stand for {{end0}} of 100 rides, halfway for {{end50}}, and after eighty percent of the way for {{end80}}."></svg>
+    </div>
+  </section>
 
-<section class="part" id="route" style="padding-top:clamp(70px,8vw,120px)">
-  <div class="split">
-    <div class="words">
-      <h2>Given start and end, which streets?</h2>
-      <p>The shortest path shares {{ L["shortest path"].overlap|size }} of the way with the real ride. Prefer streets that others used and it is {{ L["streets others used"].overlap|size }}. The best model collects up to ten candidate paths, among them real rides of other people, and learns to pick one. It gets {{ L["pick among candidates"].overlap|size }}. If it may name three, the best of them shares {{ q.ranker.best_of_three|size }}.</p>
-      <p>That sounds modest until you ask how much two people agree. Take two rides between the same stands and they share {{ q.ranker.riders_agree|size }} of the way. On those rides the model reaches {{ q.ranker.model_same_rides|size }}. It knows you better than the person who rode there yesterday.</p>
+  <section id="tomorrow" data-part="The machine">
+    <div class="panel">
+      <h2>Tomorrow is {{borrowed}}% predictable</h2>
+      <p>How many bikes will leave each stand in each hour? Part of it is chance, so no forecast can pass {{ceiling}}%. One month is too short to learn from, so the machine practised on other cities first. Forecasts like this are the topic of my thesis.</p>
+      <div class="bars" style="--max:{{ceiling}}">
+        <h3>Ups and downs explained</h3>
+        <dl><div class="ref" style="--v:{{ceiling}}"><dt>The best possible</dt><dd>{{ceiling}}%</dd></div><div class="it" style="--v:{{borrowed}}"><dt>The machine</dt><dd>{{borrowed}}%</dd></div><div class="ref" style="--v:{{usual}}"><dt>The usual day</dt><dd>{{usual}}%</dd></div><div class="ref" style="--v:{{week}}"><dt>Same hour last week</dt><dd>{{week}}%</dd></div></dl>
+      </div>
     </div>
-    <figure>
-      <h3>Share of the real path that the prediction covers</h3>
-      <div id="routeladder"></div>
-      <figcaption>A piece of street counts as covered when the prediction passes within 25 metres. {{ q.test|n0 }} test rides.</figcaption>
-    </figure>
-  </div>
-  <figure>
-    <h3>Fourteen test rides, from the worst guess to the best</h3>
-    <div class="slide" style="max-width:640px;margin:6px 0 10px"><output id="ridename"></output><input class="plain" type="range" min="0" max="13" step="1" value="8" id="ride" aria-label="Test ride"></div>
-    <div class="map" id="ridemap"></div>
-  </figure>
-  <div class="split flip">
-    <figure><h3>Right way out of a junction</h3><div id="junctions"></div><figcaption>{{ q.turns.junctions|n0 }} junctions with {{ q.turns.ways_out|one }} ways to go on average.</figcaption></figure>
-    <div class="words">
-      <h2>Right at every corner, lost at the end</h2>
-      <p>Another model decides turn by turn. At a single junction it is right {{ q.turns["turn model"]|size }} of the time. Let it ride alone from start to end and it shares only {{ L["turn by turn model"].overlap|size }} of the path. One wrong corner and every later one is asked from the wrong street. Small errors do not add up on a ride, they multiply.</p>
-      <p>What helps most is memory: what others did next on the same piece of street carries {{ q.turns.importance[0][1]|size }} of the decision.</p>
+  </section>
+  <section id="numbers" data-part="All numbers">
+    <div class="panel sheet">
+      <h2>All numbers</h2>
+      <div class="cols">
+        <div><h3>When</h3><dl>
+          <div><dt>Rides in July 2019</dt><dd>{{rides}}</dd></div>
+          <div><dt>Average day</dt><dd>{{avgday}}</dd></div>
+          <div><dt>Busiest day, {{maxday}}</dt><dd>{{maxdayn}}</dd></div>
+          <div><dt>Quietest day, {{minday}}</dt><dd>{{mindayn}}</dd></div>
+          <div><dt>Busiest weekday</dt><dd>Thursday</dd></div>
+          <div><dt>Quietest weekday</dt><dd>Saturday</dd></div>
+          <div><dt>Busiest hour</dt><dd>17:00</dd></div>
+          <div><dt>Quietest hour</dt><dd>5:00</dd></div>
+          <div><dt>Most rides in one hour</dt><dd>{{recordn}}</dd></div>
+          <div><dt>Most bikes out at once</dt><dd>{{once}}</dd></div>
+        </dl></div>
+        <div><h3>The rides</h3><dl>
+          <div><dt>Average ride</dt><dd>{{avgmin}} min</dd></div>
+          <div><dt>Typical ride, half are shorter</dt><dd>{{midmin}} min</dd></div>
+          <div><dt>Average distance</dt><dd>{{avgkm}} km</dd></div>
+          <div><dt>Farthest ride</dt><dd>{{farkm}} km</dd></div>
+          <div><dt>Longest ride</dt><dd>{{longtime}}</dd></div>
+          <div><dt>All rides together</dt><dd>{{totalkm}} km</dd></div>
+          <div><dt>Time on the bike</dt><dd>{{totalhours}} h</dd></div>
+          <div><dt>Rides in no hurry</dt><dd>{{hurry}}%</dd></div>
+          <div><dt>Back to the same stand</dt><dd>{{round}}%</dd></div>
+          <div><dt>Electric</dt><dd>{{electric}}%</dd></div>
+        </dl></div>
+        <div><h3>The city</h3><dl>
+          <div><dt>Stands</dt><dd>{{stands}}</dd></div>
+          <div><dt>Busiest stand</dt><dd>{{top1}}</dd></div>
+          <div><dt>Quietest stand</dt><dd>{{quiet}}</dd></div>
+          <div><dt>Rides on the favourite trip</dt><dd>{{pair1n}}</dd></div>
+          <div><dt>Bikes</dt><dd>{{bikes}}</dd></div>
+          <div><dt>Rides a day per bike</dt><dd>{{perbike}}</dd></div>
+          <div><dt>Busiest bike, rides in July</dt><dd>{{biken}}</dd></div>
+          <div><dt>Longer than the shortest way</dt><dd>{{detour}}%</dd></div>
+          <div><dt>On cycle paths</dt><dd>{{cycle}}%</dd></div>
+          <div><dt>On main roads</dt><dd>{{main}}%</dd></div>
+        </dl></div>
+        <div><h3>The machine</h3><dl>
+          <div><dt>Part of the way it finds</dt><dd>{{machine}}%</dd></div>
+          <div><dt>Another rider, same trip</dt><dd>{{agree}}%</dd></div>
+          <div><dt>The shortest way</dt><dd>{{shortest}}%</dd></div>
+          <div><dt>Right at a single corner</dt><dd>{{turn}}%</dd></div>
+          <div><dt>Names the stand at the start</dt><dd>{{end0}}%</dd></div>
+          <div><dt>Halfway</dt><dd>{{end50}}%</dd></div>
+          <div><dt>With a fifth of the way to go</dt><dd>{{end80}}%</dd></div>
+          <div><dt>Tomorrow explained</dt><dd>{{borrowed}}%</dd></div>
+          <div><dt>The usual day explains</dt><dd>{{usual}}%</dd></div>
+          <div><dt>The most that is possible</dt><dd>{{ceiling}}%</dd></div>
+        </dl></div>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="part" id="heading">
-  <div class="lead">
-    <h2>Halfway there, the bike gives itself away</h2>
-    <p>Now hide the end. All the model sees is where the bike has been so far. Drag the ride forward and watch the list of likely ends shrink.</p>
-  </div>
-  <div class="split flip">
-    <figure>
-      <div class="map" id="headmap"></div>
-      <div class="slide" style="margin-top:8px"><output id="headname"></output><input class="plain" type="range" min="0" max="9" step="1" value="4" id="head" aria-label="Share of the ride seen"></div>
-      <div class="pickrow" id="headpick" style="margin-top:6px"></div>
-    </figure>
-    <div class="words">
-      <div id="headlist"></div>
-    </div>
-  </div>
-  <div class="split">
-    <div class="words">
-      <h2>From one kilometre and a half to five hundred metres</h2>
-      <p>At the moment of unlocking, the first guess is right for {{ head(0).top1|size }} of the rides and off by {{ head(0).error_m|n0 }} metres in the middle case. Halfway through the ride it is right for {{ head(50).top1|size }} and off by {{ head(50).error_m|n0 }} metres. At 80% of the way it is right for {{ head(80).top1|size }}.</p>
-      <p>An operator could use this. A stand that is about to fill up is known minutes before the bikes arrive.</p>
-    </div>
-    <figure><h3>Right destination by share of the ride seen</h3><div class="plot" id="headcurve"></div></figure>
-  </div>
-</section>
-
-{% if fc %}
-<section class="part" id="forecast">
-  <div class="split">
-    <div class="words">
-      <h2>One month is not enough to learn a city</h2>
-      <p>My thesis asks whether knowing the streets helps to forecast how many bikes will leave each stand of Tartu. With three weeks to learn from, no trained model beats a plain rule: what this stand usually does at this hour, refreshed every night. My reading: the models learn the weather of particular days and mistake it for a law.</p>
-      {% if transfer %}<p>{{ borrow.one }}</p>
-      <p>{{ borrow.two }}</p>{% endif %}
-      <p>How the two graphs work, and what they found with years of data, is on the <a href="{{ SITES.hub }}#graphs">page about all five cities</a>.</p>
-    </div>
-    <div>
-      <figure><h3>Explained change between hours and stations, last week of July</h3><div id="ladder"></div><figcaption>The dashed line is the ceiling: {{ (fc.ceiling * 100)|size }}. The rest is the luck of single riders.</figcaption></figure>
-      {% if transfer %}<figure style="margin-top:56px"><h3>The same forecast with little history</h3><div class="plot" id="transfer"></div>{% if borrow.note %}<figcaption>{{ borrow.note }}</figcaption>{% endif %}</figure>{% endif %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<section class="part" id="method">
-  <div class="lead"><h2>How it was made</h2></div>
-  <div class="split">
-    <div class="words">
-      <p>The city published every ride of July 2019 and the GPS points of 18, 19, 25 and 26 July. Weather is hourly from Open Meteo, streets and places are from OpenStreetMap, heights from open terrain tiles.</p>
-      <p>A path was kept when the matched streets stayed close to the points and the ride went somewhere: {{ q.matched|n0 }} of {{ more.gps_rides|n0 }} rides with GPS. Round trips and rides that circle were left out, because a shortest path says nothing about them.</p>
-      <p>This is one month, the first one, in the middle of the holidays. It shows how a new system starts. It does not show an ordinary year.</p>
-    </div>
-    <figure>
-      <h3>From the published file to the rides on this page</h3>
-      <table><tbody>
-      {% for k, v in t.cleaning.items() if v is number and v > 1 %}<tr><td>{{ k[0]|upper }}{{ k[1:] }}</td><td class="n">{{ v|n0 }}</td></tr>{% endfor %}
-      </tbody></table>
-    </figure>
-  </div>
-</section>
-{% endblock %}
-{% block credits %}
-<p>Rides and GPS: Tartu City Government, CC BY 3.0. Weather: Open Meteo, CC BY 4.0. Map data: OpenStreetMap contributors, ODbL.</p>
-<p>For the reasons: <a href="https://tartu.ee/en/news/tartu-bike-share-system-to-launch-on-8-june">launch on 8 June 2019 with 750 bikes</a>, <a href="https://mobilitylab.ut.ee/?p=1175">the night lock</a>, <a href="https://interregeurope.eu/sites/default/files/2024-11/Tartu%20smart%20bike%20share%20by%20Sven%20Tobreluts%20from%20the%20Association%20of%20Municipalities%20of%20Tartu%20County%2C%20Estonia.pdf">the temporary stand for the concert</a>.</p>
-{% endblock %}
+  </section>

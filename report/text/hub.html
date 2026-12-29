@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block title %}Nordic bikes{% endblock %}
+{% block description %}{{ total|million(0) }} city bike rides in Oslo, Bergen, Trondheim, Helsinki and Tartu: what moves a city's bikes, and whether a model that knows the streets forecasts them better.{% endblock %}
+{% macro why(title) %}<details class="more"><summary>{{ title }}</summary><div>{{ caller() }}</div></details>{% endmacro %}
+{% block main %}
+
+<section class="part" id="same">
+  <div class="lead">
+    <h2>Four cities, one thermometer</h2>
+    <p>Oslo, Bergen, Trondheim and Helsinki lie on different seas, up to twenty degrees of longitude apart, and still their temperature curves are nearly the same curve. From 15 degrees down to 5 each of them loses between {{ tmin(5)|size }} and {{ tmax(5)|size }} of its rides.</p>
+  </div>
+  <div class="pair">
+    <figure><h3>Rides at each temperature, compared with 15 degrees</h3><div class="plot" id="temp"></div></figure>
+    <figure><h3>Rides lost in an hour of steady rain</h3><div id="rain"></div>
+      <figcaption>On a weekend everyone stays home alike. The workday morning tells the cities apart: where rain is normal, so is riding in it.</figcaption></figure>
+  </div>
+</section>
+
+<section class="part" id="lanes">
+  <div class="split">
+    <div class="words">
+      <h2>In every city the lane wins</h2>
+      <p>Take two destinations of the same size at the same distance. If cycling infrastructure runs all the way to one of them, that one gets more rides: {{ C.trondheim.lane[0]|size }} more in Trondheim, {{ C.helsinki.lane[0]|size }} more in Helsinki. In none of the five cities does the likely range touch zero.</p>
+      <p>Main roads are a messier story. They repel in Bergen and Tartu. In Oslo they come with more rides, perhaps because the direct way is a main road there.</p>
+      {% call why("What this can and cannot say") %}<p>A gravity model with its own size for every origin and every destination. Distance, climb, cycling infrastructure and main roads along the most likely route compete for the rest. Cities build lanes where people already ride, so the numbers describe a pattern. They do not promise what a new lane will do.</p>{% endcall %}
+    </div>
+    <div>
+      <figure><h3>Rides with cycling infrastructure all the way, against none</h3><div id="lane"></div></figure>
+      <figure style="margin-top:52px"><h3>Rides with a main road all the way, against none</h3><div id="mainroad"></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="differ">
+  <div class="lead">
+    <h2>The same bike, five habits</h2>
+    <p>Bergen commutes: a weekend day there has {{ C.bergen.weekend|size }} of the rides of a workday. Oslo and Helsinki ride late. In Tartu's first summer the day climbs until the evening, and {{ C.tartu.wander|size }} of the rides took far longer than the way needed, twice as many as anywhere else.</p>
+  </div>
+  <figure>
+    <h3>Rides by hour and weekday</h3>
+    <p class="sub">Every city against its own busiest hour.</p>
+    <div class="three keep" id="weeks"></div>
+  </figure>
+  <div class="pair">
+    <figure><h3>Pull of a destination by street distance</h3><p class="sub">Rides between two stands of the same size, best distance is 100.</p><div class="plot" id="pull"></div></figure>
+    <figure><h3>What ten metres of height cost a stand</h3><p class="sub">Points of balance between arriving and leaving bikes.</p><div id="hill"></div>
+      <figcaption>Everywhere bikes roll down and stay down, except in Tartu, where two thirds of them have a motor.</figcaption></figure>
+  </div>
+  <figure>
+    <h3>At a glance</h3>
+    <div class="scroll" style="max-height:none"><table><thead><tr><th></th>{% for k in FIVE %}<th class="n">{{ NAMES[k] }}</th>{% endfor %}</tr></thead><tbody>
+      <tr><td>Rides</td>{% for k in FIVE %}<td class="n">{{ C[k].trips|n0 }}</td>{% endfor %}</tr>
+      <tr><td>First and last year</td>{% for k in FIVE %}<td class="n">{{ C[k].first[:4] }}{% if C[k].last[:4] != C[k].first[:4] %} to {{ C[k].last[:4] }}{% endif %}</td>{% endfor %}</tr>
+      <tr><td>Stands in use lately</td>{% for k in FIVE %}<td class="n">{{ C[k].stands }}</td>{% endfor %}</tr>
+      <tr><td>Rides per stand and day, last year</td>{% for k in FIVE %}<td class="n">{{ C[k].per_stand|one }}</td>{% endfor %}</tr>
+      <tr><td>Median ride, minutes</td>{% for k in FIVE %}<td class="n">{{ C[k].median|one }}</td>{% endfor %}</tr>
+      <tr><td>Workday rides in rush hour</td>{% for k in FIVE %}<td class="n">{{ C[k].rush|size }}</td>{% endfor %}</tr>
+      <tr><td>Rides that wander</td>{% for k in FIVE %}<td class="n">{{ C[k].wander|size }}</td>{% endfor %}</tr>
+      <tr><td>Bikes moved by truck per 100 rides</td>{% for k in FIVE %}<td class="n">{{ C[k].trucks[0]|n0 }} to {{ C[k].trucks[1]|n0 }}</td>{% endfor %}</tr>
+    </tbody></table></div>
+  </figure>
+</section>
+
+<section class="part act" id="ml">
+  <div class="lead">
+    <h2>The interesting part</h2>
+    <p>If lanes decide where people ride, a model that knows the lanes should forecast better. That is the question of my master's thesis at the University of Tartu. The idea goes back to <a href="https://doi.org/10.1038/s44333-026-00110-7">a paper from 2026</a>, which adds a second graph, one of routes, to the usual graph of stations. I built a small version of it and tried it on five cities.</p>
+  </div>
+</section>
+
+<section class="part" id="graphs" style="padding-top:clamp(70px,8vw,120px)">
+  <div class="split">
+    <div class="words">
+      <h2>Two graphs of the same city</h2>
+      <p>In the first graph every stand is a point. Lines connect stands that trade many bikes, lie close together or keep the same hours.</p>
+      <p>In the second graph every busy route is a point of its own. It knows its length, its climb, its bike lanes and its traffic, and it is connected to the routes that share its streets.</p>
+      <div id="graphinfo"></div>
+    </div>
+    <figure>
+      <div class="pickrow" id="graphcity"></div>
+      <div class="pickrow" id="graphmode"></div>
+      <div class="map" id="graph"></div>
+      <figcaption id="graphnote"></figcaption>
+    </figure>
+  </div>
+  <figure>
+    <h3>How a forecast is made</h3>
+    <ol class="steps">
+      <li><strong>Every stand looks back</strong><p>At its last six hours, the same hour yesterday and a week ago, the weather, the calendar and what is around it.</p></li>
+      <li><strong>Stands talk</strong><p>Each one hears from the stands it trades bikes with, from its neighbours and from those with the same rhythm.</p></li>
+      <li><strong>Routes talk</strong><p>A route mixes the news of its two ends with its climb, lanes and traffic, listens to routes on the same streets, and reports back to both ends.</p></li>
+      <li><strong>The habit is corrected</strong><p>The answer is a correction to what this stand usually does at this hour. That habit is itself refreshed every night.</p></li>
+    </ol>
+  </figure>
+</section>
+
+{% if F %}
+<section class="part" id="result">
+  <div class="split">
+    <div class="words">
+      <h2>{{ result_title }}</h2>
+      <p>{{ result_one }}</p>
+      <p>{{ result_two }}</p>
+      {% call why("How the test was set up") %}<p>Departures per hour and stand, forecast 1, 3, 6 and 24 hours ahead. The last five weeks of each city are the test, the four weeks before them pick the best training step, everything earlier is for learning. In Tartu, with one month of data, the test is the last week.</p>
+      <p>Every network was trained three times and the three forecasts averaged. The boosted trees see the same inputs. Ranges come from drawing whole test days again and again. The ceiling assumes that riders decide independently of each other: whatever is left after that is luck.</p>{% endcall %}
+    </div>
+    <figure>
+      <h3>Share of the change between hours and stands that each forecast explains</h3>
+      <div id="ladder"></div>
+      <figcaption>Average over 1, 3, 6 and 24 hours ahead.{% if below %} In {{ below }} last week's number does worse than a plain average, so its dot sits at zero.{% endif %}</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <h3>What each piece adds: reduction of the squared error</h3>
+    <div class="three" id="gains"></div>
+    <figcaption>The thin line is the likely range. If it crosses zero, the gain could be chance.</figcaption>
+  </figure>
+</section>
+
+<section class="part" id="streets">
+  <div class="split flip">
+    <div>
+      <figure><h3>Forecasting a stand with a past: what street details add</h3><p class="sub">Squared error with the real street details against a network that sees none.</p><div id="hidden"></div></figure>
+      <figure style="margin-top:52px"><h3>Guessing a stand without a past: what street details add</h3><p class="sub">Points of explained difference between stands the model has never seen.</p><div id="unseen"></div></figure>
+      <figure style="margin-top:52px"><h3>Riders kept in steady rain with more lanes around</h3><p class="sub">For one typical step up in cycling infrastructure, offices, homes and height held still.</p><div id="rainlane"></div></figure>
+    </div>
+    <div class="words">
+      <h2>The past already knows the street</h2>
+      <p>I ran the same network with the street details hidden, and once more with the details of one route handed to another at random. {{ placebo }}</p>
+      <p>That does not make streets useless. A stand that has been there for a year carries its lanes and hills inside its own numbers, so there is nothing left to tell. The streets speak where there is no history: when someone chooses between two destinations, when a stand is new, and a little when it rains.</p>
+      <p>{{ unseen }}</p>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if doubts %}
+<section class="part" id="doubts">
+  <div class="lead">
+    <h2>I tried to prove myself wrong</h2>
+    <p>A test that finds nothing may simply be blind. So before believing it I tried to break it in three ways.</p>
+  </div>
+  <div class="three">
+    {% if doubts.planted %}
+    <figure>
+      <h3>Plant an effect that only streets explain</h3>
+      <p>I went through the rides of Bergen and erased {{ doubts.planted.erased|n0 }}% of them: in rain, a ride vanished with a chance equal to the share of its way without a bike lane. A network that has never seen a street found {{ doubts.planted.blind|n0 }}% of that rule on its own, from the last hours and the surroundings of each stand. With the street details it found {{ doubts.planted.seeing|n0 }}%{{ doubts.planted.sure }}.</p>
+      <div id="planted"></div>
+    </figure>
+    {% endif %}
+    {% if doubts.reach %}
+    <figure>
+      <h3>Give the second graph more routes</h3>
+      <p>It holds the 600 busiest routes of a city. In Trondheim they carry {{ doubts.reach.before|n0 }}% of the rides, in Oslo only {{ doubts.reach.oslo|n0 }}%. So I gave Trondheim {{ doubts.reach.routes|n0 }} routes, enough for {{ doubts.reach.coverage|n0 }}% of its rides. {{ doubts.reach.say }}</p>
+      <div id="reach"></div>
+    </figure>
+    {% endif %}
+    {% if doubts.worth %}
+    <figure>
+      <h3>Ask what the real effect is worth</h3>
+      <p>The clearest street effect in all rides is small: in Helsinki's steady rain, stands with more lanes around keep {{ doubts.worth.effect|one }}% more riders per step. A forecast that knew this exactly would lower its squared error by {{ doubts.worth.share }}%, at the upper end of the likely range by {{ doubts.worth.top }}%.</p>
+    </figure>
+    {% endif %}
+  </div>
+  <figure>
+    <h3>What is left to win</h3>
+    <p class="sub">Change between hours and stands, split by who can explain it.</p>
+    <div id="rest" style="max-width:1000px"></div>
+    <figcaption>{{ doubts.luck }}</figcaption>
+  </figure>
+</section>
+{% endif %}
+
+{% if T %}
+<section class="part" id="borrow">
+  <div class="split">
+    <div class="words">
+      <h2>{{ borrow.title }}</h2>
+      <p>Tartu has published one month. {{ borrow.one }}</p>
+      <p>{{ borrow.two }}</p>
+    </div>
+    <figure><h3>Forecast for the last week of July in Tartu, by days of local history</h3><div class="plot" id="transfer"></div>{% if borrow.note %}<figcaption>{{ borrow.note }}</figcaption>{% endif %}</figure>
+  </div>
+</section>
+{% endif %}
+
+<section class="part" id="take">
+  <div class="split">
+    <div class="words"><h2>What I take into the thesis</h2></div>
+    <ul class="notes">
+      <li><strong>Beat a habit that learns.</strong> A stand's usual level, refreshed every night, is a strong opponent. A model that only wins against last week's numbers has not shown much yet.</li>
+      <li><strong>Hide the streets, shuffle them, plant them.</strong> If the forecast does not get worse without them, the model was not using them. If a planted effect goes unnoticed, the test was blind.</li>
+      <li><strong>Ask where history cannot answer.</strong> New stands, new lanes and bad weather are the places where street information has a chance to matter.</li>
+      <li><strong>Borrow before training.</strong> One month of Tartu is too short to train on. A network that learned in four other cities did better there than the ones trained at home.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="part" id="method">
+  <div class="lead"><h2>How it was made</h2></div>
+  <div class="split">
+    <div class="words">
+      <p>All five cities publish their rides: start, end and time, without anything about the rider. One Python package cleans them the same way and runs the same analysis on each. Weather is hourly from Open Meteo, streets and places are from OpenStreetMap, heights from open terrain tiles.</p>
+      <p>Only Tartu has published GPS tracks. In the other cities a path on the map is the route a careful cyclist would pick.</p>
+      <p>The code, the data notes and every number on these pages are <a href="https://github.com/meliharik/nordic-bikes">on GitHub</a>.</p>
+    </div>
+    <div class="words">
+      <p>What to keep in mind: the forecasts are tested on autumn weeks in Norway and Finland and on one July week in Tartu. The networks are small and were trained on a laptop sized machine. Larger ones may squeeze out more. The street features are built from map tags, and a missing tag looks like a missing lane.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block credits %}
+<p>Rides: Oslo, Bergen and Trondheim Bysykkel (NLOD 2.0), Helsinki Region Transport and City Bike Finland (CC BY 4.0), Tartu City Government (CC BY 3.0). Weather: Open Meteo, CC BY 4.0. Map data: OpenStreetMap contributors, ODbL.</p>
+<p>The two graph idea: Behroozi and Shabanpour, <a href="https://doi.org/10.1038/s44333-026-00110-7">Multilevel graph neural networks for bikeshare demand modeling using station and route features</a>, npj Sustainable Mobility and Transport 3, 41 (2026). The network in this project is my own small version, not a copy of theirs.</p>
+{% endblock %}

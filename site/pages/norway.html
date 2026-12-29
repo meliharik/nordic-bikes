@@ -1,359 +1,91 @@
-{% extends "base.html" %}
-{% block title %}Norway by city bike{% endblock %}
-{% block description %}{{ total|million }} rides in Oslo, Bergen and Trondheim: when people ride, what stops them, and how much of it a model can see coming.{% endblock %}
-{% block dot %}2d69de{% endblock %}
-{% macro why(title) %}<details class="more"><summary>{{ title }}</summary><div>{{ caller() }}</div></details>{% endmacro %}
-{% block main %}
-{% set hero_label = "A day of rides in Oslo, Bergen and Trondheim" %}
-{% set hero_title = "Norway by city bike" %}
-{% set hero_text = total|million + " rides in Oslo, Bergen and Trondheim since 2018. Every line is one ride on one real day, drawn along the streets it most likely took." %}
-{% set hero_pick = true %}
-{% include "hero.html" %}
-
-<section class="part" id="match">
-  <div class="lead">
-    <h2>The final whistle, written in bikes</h2>
-    {% set e = M[5] %}
-    <p>At 23:00 on 11 July 2026 Norway kicked off against England in Miami, and Oslo stopped riding. When extra time was over, {{ e.rush|n0 }} bikes left their stands within one hour. The same hour of a normal weekend has about {{ e.rush_usual|n0 }}.</p>
-    <p>All six matches of the World Cup left the same mark: a quiet city during the game, a wave at the end. Even half time shows. 45 minutes after every kick off the rides pick up for a moment.</p>
-  </div>
-  <figure>
-    <h3>Rides every quarter of an hour around each Norway match, Oslo</h3>
-    <p class="sub">The grey field is the match. The dotted line is the usual level for that weekday and clock time.</p>
-    <div class="three keep" id="matches"></div>
-    <details class="more"><summary>Why the bike, at two in the morning</summary><div>
-      <p>City bikes used to lock at one in the morning. From 11 June, the first day of the tournament, the data has rides at every hour. Oslo also let bars pour through the night until the final, and rental scooters are switched off from 23:00 to 05:00. For a few weeks the city bike was the only small vehicle left at closing time.</p>
-      <p>The usual level is the median of the same weekday in the weeks around it, without match days. For the match against Senegal, which ended at four in the morning, that level is {{ M[1].rush_usual|n0 }} rides an hour. There were {{ M[1].rush|n0 }}.</p>
-    </div></details>
-  </figure>
-</section>
-
-<section class="part" id="years">
-  <div class="split">
-    <div class="words">
-      <h2>Half the riders left after 2019</h2>
-      <p>Oslo made {{ year(o, 2019).trips|million }} rides in its first season and {{ year(o, 2023).trips|million }} four years later. Trondheim lost {{ ((1 - year(t, 2020).trips / year(t, 2019).trips) * 100)|size }} in a single year. Bergen kept growing until 2020, then fell to {{ year(b, 2026).trips|n0 }} rides in 2026, its last season.</p>
-      <p>Oslo has since found its floor: about 1.1 million rides every year from 2023 on.</p>
+<!--{
+ "id": "norway",
+ "title": "Norway by city bike",
+ "description": "What {{rides3m}} million rides say about the city bikes of Oslo, Bergen and Trondheim.",
+ "maplabel": "Charts about the city bikes of Norway. What they show is also written in the text beside them.",
+ "first": "open",
+ "repo": "meliharik/norway-bike-analysis",
+ "lastpart": "All numbers",
+ "starphoto": "star_lamp",
+ "photos": [
+  "oslo_open",
+  "bergen_open",
+  "trondheim_open",
+  "star_lamp"
+ ],
+ "doors": [
+  {
+   "name": "Oslo",
+   "line": "{{oslo_millions}} million rides",
+   "href": "oslo/",
+   "photo": "oslo_open",
+   "x": 30,
+   "y": 55
+  },
+  {
+   "name": "Bergen",
+   "line": "{{bergen_millions}} million rides",
+   "href": "bergen/",
+   "photo": "bergen_open",
+   "x": 38,
+   "y": 60
+  },
+  {
+   "name": "Trondheim",
+   "line": "{{trondheim_millions}} million rides",
+   "href": "trondheim/",
+   "photo": "trondheim_open",
+   "x": 38,
+   "y": 80
+  }
+ ],
+ "more": [
+  [
+   "https://meliharik.github.io/nordic-bikes/",
+   "Other cities"
+  ]
+ ],
+ "credits": "Rides: open data of Oslo, Bergen and Trondheim Bysykkel. Weather: Open Meteo.",
+ "extra": {}
+}-->
+  <section id="open" data-part="Cities" data-doors>
+    <div class="panel">
+      <h1>Norway by city bike</h1>
+      <p>Three cities and {{rides3m}} million rides. Pick a city, or scroll to see them side by side.</p>
     </div>
-    <figure>
-      <h3>Rides on every day since the start</h3>
-      <div class="pickrow" id="calpick"></div>
-      <div id="calendar"></div>
-      <figcaption>Brighter means more rides. Dark columns are days without service: Trondheim closes in winter, Oslo did until 2020.</figcaption>
-    </figure>
-  </div>
-  <div class="split flip">
-    <figure>
-      <h3>Rides in 2023 compared with 2019, by distance</h3>
-      <p class="sub">Only stations that were open in both years, only months that both years share.</p>
-      <div class="plot" id="left"></div>
-    </figure>
-    <div class="words">
-      <h2>It was the short hops that left</h2>
-      <p>Rides under 750 metres fell by {{ short[2]|size }} to {{ short[0]|size }}. Rides over three and a half kilometres fell by {{ far[2]|size }} to {{ far[0]|size }}. Evenings lost more than mornings.</p>
-      <p>That is the footprint of the rental scooter, which came to these streets in the same years and is made for short, unplanned trips. The city of Bergen names the same cause.</p>
-      {% call why("What the data cannot settle") %}<p>The pandemic, new prices and scooters all fall into the same four years. A pandemic alone would hit commutes as well as evenings, and a price rise would hit long and short rides alike, so the shape of the loss points to scooters. It does not prove it.</p>{% endcall %}
+  </section>
+  <section id="fall" data-part="Side by side">
+    <div class="panel">
+      <h2>One fall, three endings</h2>
+      <p>Within four years all three cities lost half of their rides or more. Then Oslo found its floor. Trondheim came back when the bus pass began to unlock city bikes. Bergen stopped in November 2026.</p>
+      <div class="bars" style="--max:{{trondheim_26raw}}">
+        <h3>Rides in 2026, when 2019 is 100</h3>
+        <dl><div style="--v:{{trondheim_26raw}}"><dt>Trondheim</dt><dd>{{trondheim_26}}</dd></div><div style="--v:{{oslo_26raw}}"><dt>Oslo</dt><dd>{{oslo_26}}</dd></div><div style="--v:{{bergen_26raw}}"><dt>Bergen</dt><dd>{{bergen_26}}</dd></div></dl>
+      </div>
     </div>
-  </div>
-  <dl class="facts" style="margin-top:clamp(56px,6vw,90px)">
-    <div><dd>1 November 2026</dd><dt>Bergen takes its green bikes off the street after 4.88 million rides by the city's own count. The scheme cost the city 10 to 12 million kroner a year. Electric bikes are to follow in 2027.</dt></div>
-    <div><dd>+{{ ((year(t, 2024).trips / year(t, 2023).trips - 1) * 100)|size }}</dd><dt>Trondheim in 2024, the year a bus pass began to unlock city bikes. The bus company counts 87,288 rides with the pass, almost half of the total.</dt></div>
-    <div><dd>{{ (year(b, 2020).rush_share * 100)|size }} to {{ (year(b, 2026).rush_share * 100)|size }}</dd><dt>Share of Bergen's workday rides that fall in rush hour, 2020 and 2026. As casual riders went, the commute is what stayed.</dt></div>
-  </dl>
-</section>
-
-<section class="part" id="week">
-  <div class="split">
-    <div class="words">
-      <h2>A commuting machine that sleeps in on Saturday</h2>
-      <p>In all three cities the week has the same skeleton: a sharp peak at eight, a wider one at four. Bergen is the strictest. A weekend day there carries {{ (year(b, 2026).weekend_ratio * 100)|size }} of a workday, in Trondheim {{ (year(t, 2026).weekend_ratio * 100)|size }}.</p>
-      <p>Trondheim runs on students. In the last weeks of August its workdays carry {{ (t.term.jump - 100)|size }} more rides than at the start of the month. In Oslo the same step is {{ (o.term.jump - 100)|size }}.</p>
+  </section>
+  <section id="numbers" data-part="All numbers">
+    <div class="panel sheet">
+      <h2>Side by side</h2>
+      <div class="wide" tabindex="0" role="region" aria-label="All numbers of all cities"><table>
+        <thead><tr><td></td><th scope="col"><a href="oslo/">Oslo</a><small>2019 to 2026</small></th><th scope="col"><a href="bergen/">Bergen</a><small>2018 to 2026</small></th><th scope="col"><a href="trondheim/">Trondheim</a><small>2018 to 2026</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Rides</th><td>{{oslo_rides}}</td><td>{{bergen_rides}}</td><td>{{trondheim_rides}}</td></tr>
+          <tr><th scope="row">Stands, last season</th><td>{{oslo_laststands}}</td><td>{{bergen_laststands}}</td><td>{{trondheim_laststands}}</td></tr>
+          <tr><th scope="row">Average day</th><td>{{oslo_perday}}</td><td>{{bergen_perday}}</td><td>{{trondheim_perday}}</td></tr>
+          <tr><th scope="row">Busiest day</th><td>{{oslo_maxdayn}}<small>{{oslo_maxdate}}</small></td><td>{{bergen_maxdayn}}<small>{{bergen_maxdate}}</small></td><td>{{trondheim_maxdayn}}<small>{{trondheim_maxdate}}</small></td></tr>
+          <tr><th scope="row">Quietest day</th><td>{{oslo_mindayn}}<small>{{oslo_mindate}}</small></td><td>{{bergen_mindayn}}<small>{{bergen_mindate}}</small></td><td>{{trondheim_mindayn}}<small>{{trondheim_mindate}}</small></td></tr>
+          <tr><th scope="row">Busiest hour</th><td>{{oslo_peak}}</td><td>{{bergen_peak}}</td><td>{{trondheim_peak}}</td></tr>
+          <tr><th scope="row">Most rides in one hour</th><td>{{oslo_recordn}}</td><td>{{bergen_recordn}}</td><td>{{trondheim_recordn}}</td></tr>
+          <tr><th scope="row">Most bikes out at once</th><td>{{oslo_once}}</td><td>{{bergen_once}}</td><td>{{trondheim_once}}</td></tr>
+          <tr><th scope="row">Average ride</th><td>{{oslo_avgmin}} min</td><td>{{bergen_avgmin}} min</td><td>{{trondheim_avgmin}} min</td></tr>
+          <tr><th scope="row">Average distance</th><td>{{oslo_avgkm}} km</td><td>{{bergen_avgkm}} km</td><td>{{trondheim_avgkm}} km</td></tr>
+          <tr><th scope="row">Farthest ride</th><td>{{oslo_farkm}} km</td><td>{{bergen_farkm}} km</td><td>{{trondheim_farkm}} km</td></tr>
+          <tr><th scope="row">Favourite trip</th><td>{{oslo_pair1min}} min</td><td>{{bergen_pair1min}} min</td><td>{{trondheim_pair1min}} min</td></tr>
+          <tr><th scope="row">Rides at freezing point</th><td>−{{oslo_t0}}%</td><td>−{{bergen_t0}}%</td><td>−{{trondheim_t0}}%</td></tr>
+          <tr><th scope="row">Steady rain, workday morning</th><td>−{{oslo_rain_morning}}%</td><td>−{{bergen_rain_morning}}%</td><td>−{{trondheim_rain_morning}}%</td></tr>
+          <tr><th scope="row">Tomorrow explained</th><td>{{oslo_machine}}%</td><td>{{bergen_machine}}%</td><td>{{trondheim_machine}}%</td></tr>
+        </tbody>
+      </table></div>
     </div>
-    <figure>
-      <h3>Rides by hour and weekday</h3>
-      <div class="pickrow" id="weekpick"></div>
-      <div id="weekgrid"></div>
-    </figure>
-  </div>
-  <div class="pair">
-    <figure><h3>Share of a day's rides in each hour, workdays</h3><div class="plot" id="workday"></div></figure>
-    <figure><h3>Workday rides through late summer</h3><p class="sub">First week of August is 100. Median of the years 2021 to 2026.</p><div class="plot" id="term"></div></figure>
-  </div>
-</section>
-
-<section class="part" id="weather">
-  <div class="lead">
-    <h2>Cold is a slope, not a cliff</h2>
-    <p>There is no temperature at which Norwegians put the bike away. From 15 degrees down to freezing, rides fall by {{ temp(o, 0)|size }} in Oslo, {{ temp(b, 0)|size }} in Bergen and {{ temp(t, 0)|size }} in Trondheim, step by step. Above 20 degrees the gain flattens out.</p>
-  </div>
-  <div class="pair">
-    <figure><h3>Rides at each temperature, compared with 15 degrees</h3><div class="plot" id="temp"></div>
-      {% call why("How this was measured") %}<p>A Poisson model of daily rides with smooth curves for temperature, rain and wind, plus weekday, holidays, fresh snow, clouds and daylight. Every half month of every year gets its own level, so a warm day is only compared with colder days at most two weeks away. Bands are 95 percent intervals that allow for runs of similar days.</p>
-      <p>Snow enters as snowfall over three days. Snow depth from the weather grid was tried first and dropped, because the grid cells of Oslo and Trondheim include forest that stays white for weeks after the streets are clear.</p>{% endcall %}
-    </figure>
-    <figure><h3>Rides by rainfall over the day, compared with a dry day</h3><div class="plot" id="rain"></div></figure>
-  </div>
-  <div class="split">
-    <div class="words">
-      <h2>Commuters get wet, Saturday stays home</h2>
-      <p>The same rain costs {{ o.rain.slots["workday 7 to 9"].steady|size }} of the rides on a workday morning in Oslo and {{ o.rain.slots["weekend 11 to 18"].steady|size }} on a weekend afternoon. In Bergen, where it rains most, the morning loss is only {{ b.rain.slots["workday 7 to 9"].steady|size }}.</p>
-      <p>Riders also see it coming. The dip starts two hours before the first drop.</p>
-    </div>
-    <div>
-      <figure>
-        <h3>Rides lost in steady rain, by moment of the week</h3>
-        <p class="sub">Each rainy hour against dry hours at the same time of the week, up to four weeks away. Steady means 0.5 to 1.5 mm an hour.</p>
-        <div id="moments"></div>
-      </figure>
-      <figure style="margin-top:56px"><h3>Rides around the hour when rain begins</h3><div class="plot" id="spell"></div></figure>
-    </div>
-  </div>
-  <figure>
-    <h3>How much of the change from day to day can be explained</h3>
-    <div id="explained" style="max-width:900px"></div>
-    <figcaption>Weekdays and holidays first, then weather on top. The rest is everything the model does not know: events, news, strikes, chance.</figcaption>
-  </figure>
-</section>
-
-<section class="part" id="odd">
-  <div class="split">
-    <div class="words">
-      <h2>On 17 May the bikes are locked</h2>
-      <p>On the national day rides seem to collapse, as if everybody walked in the parade. The hours tell a different story: until two, three or five in the afternoon, depending on the city, next to nothing moves. The stands are closed. In 2019, 2025 and 2026 Oslo kept them shut all day.</p>
-      <p>In 2020 and 2021 the pandemic cancelled the parades and the stands stayed open. Only those years show what riders do when they have the choice.</p>
-    </div>
-    <figure>
-      <h3>Rides per hour on 17 May</h3>
-      <div class="pickrow" id="maypick"></div>
-      <div id="may"></div>
-    </figure>
-  </div>
-  <div class="split flip">
-    <div>
-      <h3 style="margin-bottom:14px">Days the model did not see coming</h3>
-      <ul class="days">
-        {% set d = on(b, "2019-04-06") %}
-        <li><time datetime="2019-04-06">6 April 2019</time><span class="x">{{ (d.n / d.expected * 100 - 100)|chg }}</span><p>Bergen, {{ d.n|n0 }} rides on the first warm weekend. The median ride took 16 minutes instead of 8 and three times as many ended where they began. People were out for the ride itself.</p></li>
-        <li><time datetime="2019-04-18">18 April 2019</time><span class="x">0 rides</span><p>Bergen and Trondheim both go silent at 06:00 and come back at 13:00. Oslo limps until nine. The three cities ran on one supplier's platform.</p></li>
-        {% set d = on(o, "2019-11-11") %}
-        <li><time datetime="2019-11-11">11 November 2019</time><span class="x">{{ (d.n / d.expected * 100 - 100)|chg }}</span><p>Oslo, nine centimetres of fresh snow in three days.</p></li>
-        <li><time datetime="2019-12-06">6 December 2019</time><span class="x">0 rides</span><p>Bergen, normal until nine in the morning, then nothing until midnight. A fault, not a mood.</p></li>
-        {% set d = on(b, "2020-03-21") %}
-        <li><time datetime="2020-03-21">21 March 2020</time><span class="x">{{ (d.n / d.expected * 100 - 100)|chg }}</span><p>Bergen, second weekend of lockdown. With everything closed, the bike was somewhere to go.</p></li>
-        {% set d = on(o, "2021-11-30") %}
-        <li><time datetime="2021-11-30">30 November 2021</time><span class="x">{{ (d.n / d.expected * 100 - 100)|chg }}</span><p>Oslo, a dusting of snow on frozen ground at minus four degrees.</p></li>
-        {% set d = on(o, "2022-03-31") %}
-        <li><time datetime="2022-03-31">31 March 2022</time><span class="x">{{ (d.n / d.expected * 100 - 100)|chg }}</span><p>Oslo, the last of three cold weekdays with far too many rides at every hour. I found no reason. It stays on the list for honesty.</p></li>
-        {% set d = on(t, "2023-08-15") %}
-        <li><time datetime="2023-08-15">15 August 2023</time><span class="x">{{ (d.n / d.expected * 100 - 100)|chg }}</span><p>Trondheim, the week the university starts.</p></li>
-      </ul>
-    </div>
-    <figure>
-      <h3>What a holiday does to rides</h3>
-      <p class="sub">Against a normal day of the same weekday, season and weather.</p>
-      <div id="holidays"></div>
-      <figcaption>Outage days are left out. Labour Day is the one holiday that people in Trondheim celebrate on a bike.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="part" id="hills">
-  <div class="split">
-    <div class="words">
-      <h2>Bikes roll downhill and stay there</h2>
-      <p>The higher a station sits, the more bikes it loses. In Bergen every ten metres of height cost a station {{ (-b.hill.per_10m)|one }} points of its balance, in Trondheim {{ (-t.hill.per_10m)|one }}, in Oslo {{ (-o.hill.per_10m)|one }}. People ride down and find another way back up.</p>
-      <p>So the bikes have to be carried. For every hundred rides, trucks in Oslo move at least {{ o.trucks.lower|n0 }} bikes and at most {{ o.trucks.upper|n0 }}.</p>
-      {% call why("How the truck work was bounded") %}<p>The lower number only undoes drift that never cancels out over the season. The upper number puts every station back to its morning level each night. What the operator really does lies between the two.</p>{% endcall %}
-    </div>
-    <figure>
-      <h3>Height of a station and its balance of arrivals and departures</h3>
-      <div class="pickrow" id="hillpick"></div>
-      <div class="plot" id="hill"></div>
-      <figcaption>One dot per station, sized by rides. Plus ten means arrivals outnumber departures by ten percent of all traffic there.</figcaption>
-    </figure>
-  </div>
-  <figure>
-    <h3>Extra time uphill, on the same pair of stations in both directions</h3>
-    <div class="plot" id="slope" style="max-width:1000px"></div>
-    <figcaption>The two directions share everything but the slope, so the gap is the price of the hill.</figcaption>
-  </figure>
-</section>
-
-<section class="part" id="stations">
-  <div class="split">
-    <div class="words">
-      <h2>Tell me your hours and I tell you what you are</h2>
-      <p>Nobody told the computer what is near a station. It only saw when bikes leave and when they arrive, and sorted the stations into five groups. In Oslo it found the offices, the homes, and four stands that belong to the beach and the museums of Bygdøy.</p>
-      <p>Filled dots gain bikes in the morning, hollow dots lose them.</p>
-      {% call why("How the groups were made") %}<p>K means on the square root of each station's hourly shares: departures and arrivals on workdays, departures on weekends. Five groups were set by hand. The silhouette score prefers two, homes and offices, which is correct and dull. The names are mine, given after looking at the map.</p>{% endcall %}
-    </div>
-    <figure>
-      <div class="pickrow" id="typepick"></div>
-      <div class="map" id="typemap"></div>
-    </figure>
-  </div>
-  <figure>
-    <h3>Workday rhythm of each group</h3>
-    <p class="sub">Share of the day's departures and arrivals per hour.</p>
-    <div class="three keep" id="types"></div>
-  </figure>
-  <div class="split flip">
-    <figure>
-      <h3>What the busiest stations have around them</h3>
-      <p class="sub">Change in rides for one typical step up in each feature, all others held still.</p>
-      <div class="pickrow" id="demandpick"></div>
-      <div id="demand"></div>
-    </figure>
-    <div class="words">
-      <h2>Shops help. Hills do not. Most of it stays a mystery</h2>
-      <p>Counting what lies within 300 metres of a stand explains {{ (o.demand.r2 * 100)|size }} of the difference between busy and quiet stations in Oslo, {{ (b.demand.r2 * 100)|size }} in Bergen and {{ (t.demand.r2 * 100)|size }} in Trondheim.</p>
-      <p>The numbers come from predictions for stations the model had not seen. Trondheim's small, even network gives it almost nothing to hold on to.</p>
-    </div>
-  </div>
-</section>
-
-<section class="part" id="distance">
-  <div class="split">
-    <div class="words">
-      <h2>The sweet spot is one kilometre</h2>
-      <p>Closer than that, unlocking and docking a bike is hardly worth it. Further away the pull fades, and at two and a half kilometres half of it is gone. What is on the way counts too: a route with cycling infrastructure all along draws {{ exp(o.gravity.coef.bike_share)|size }} more rides in Oslo than the same distance without any, {{ exp(b.gravity.coef.bike_share)|size }} more in Bergen, {{ exp(t.gravity.coef.bike_share)|size }} more in Trondheim.</p>
-      {% call why("What this model holds still") %}<p>A gravity model with its own size for every origin and every destination, so busy stations cannot pose as good streets. Distance, climb, cycling infrastructure and main roads along the most likely route compete for the rest. Cities also build bike lanes where people already ride, so this is a link, not a promise that a new lane brings that many riders.</p>{% endcall %}
-    </div>
-    <figure><h3>Pull of a destination by street distance</h3><p class="sub">Rides between two stations of the same size, best distance is 100.</p><div class="plot" id="gravity"></div></figure>
-  </div>
-  <figure>
-    <h3>What the way does to the number of rides</h3>
-    <div id="way"></div>
-  </figure>
-</section>
-
-<section class="part" id="openings">
-  <div class="split">
-    <div class="words">
-      <h2>A new stand feeds on its neighbours</h2>
-      <p>When a station opens within 400 metres, the old ones nearby lose rides: {{ (-t.openings.effect)|size }} in Trondheim and {{ (-o.openings.effect)|size }} in Oslo. In Bergen the loss is {{ (-b.openings.effect)|size }} and could be nothing.</p>
-      <p>It is still a gain for the city. In Oslo a new stand brings {{ o.openings.new_station_per_day|n0 }} rides a day and its neighbours lose {{ o.openings.neighbours_lose_per_day|n0 }}.</p>
-    </div>
-    <figure><h3>Change at the neighbours after an opening</h3><div id="open"></div><figcaption>Four weeks before against four weeks after, compared with stations one to two and a half kilometres away over the same weeks. The thin line is the likely range.</figcaption></figure>
-  </div>
-</section>
-
-<section class="part" id="clock">
-  <div class="split">
-    <div class="words">
-      <h2>The price list hides in the ride times</h2>
-      <p>Every pass includes a set number of minutes, and riders hurry to make it. Count the rides that end just before a limit and just after, and the rule shows without reading a price list.</p>
-      <p>Trondheim changed its rule twice. The cliff stood at 45 minutes until 2019, moved to 60 in 2020, and since 2025 half an hour is the busiest edge: that is the time a bus pass includes.</p>
-    </div>
-    <figure>
-      <h3>Rides in the last five minutes before a limit, for each ride in the five minutes after</h3>
-      <div class="three" id="limits"></div>
-      <figcaption>Without any limit the ratio is about 1.2, because longer rides are always rarer.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="part act" id="ml">
-  <div class="lead">
-    <h2>The interesting part</h2>
-    <p>So far this page looked back. From here on it looks ahead: how much of a city's cycling can a model know before it happens? Everything below was learned on older rides and scored on newer ones the models had never seen.</p>
-  </div>
-</section>
-
-<section class="part" id="where" style="padding-top:clamp(70px,8vw,120px)">
-  <div class="split">
-    <div class="words">
-      <h2>Where is this bike going?</h2>
-      <p>A bike leaves its stand. Which of the {{ o.dest.stations|n0 }} others will it reach? Pick a station and a time of the week. The lines show where the model sends the bike, the numbers beside the list show where riders really went in September and October 2026.</p>
-      <div id="demolist"></div>
-    </div>
-    <figure>
-      <div class="pickrow" id="demopick"></div>
-      <div class="map" id="demo"></div>
-      <div class="slide" style="margin-top:10px"><output id="slotname"></output><input class="plain" type="range" min="0" max="9" step="1" value="1" id="slot" aria-label="Time of the week"></div>
-    </figure>
-  </div>
-  <div class="split flip">
-    <figure>
-      <h3>The right station is among the first five guesses</h3>
-      <div id="destladder"></div>
-      <figcaption>Tested on {{ o.dest.tested_on|n0 }} rides in Oslo, {{ b.dest.tested_on|n0 }} in Bergen and {{ t.dest.tested_on|n0 }} in Trondheim.</figcaption>
-    </figure>
-    <div class="words">
-      {% set on_ = o.dest.models %}
-      <h2>Habit does most of the work</h2>
-      <p>Blind luck would find the right station among five guesses in {{ (on_["random guess"].top5 * 100)|one }}% of Oslo's rides. Knowing what usually leaves the stand at that hour, refreshed every night, lifts it to {{ (on_["habit, updated nightly"].top5 * 100)|size }}. In Bergen it is {{ (b.dest.models["habit, updated nightly"].top5 * 100)|size }}.</p>
-      <p>A neural network that also sees weather, season and distance adds {{ net_words }}. Most of what can be known sits in plain habit. The rest is in the rider's head.</p>
-      {% call why("How the network works") %}<p>Every station gets a short list of numbers for how it behaves as a start and another for how it behaves as an end. The network combines them with time, weather and the way between, and starts from the nightly habit table instead of from zero. How much weight it gets against the table was chosen on weeks before the test.</p>{% endcall %}
-    </div>
-  </div>
-</section>
-
-{% if o.forecast and b.forecast and t.forecast %}
-<section class="part" id="when">
-  <div class="lead">
-    <h2>How many bikes will leave this stand?</h2>
-    <p>This is the question an operator pays for, and the subject of my thesis. The forecast below was made one day ahead, hour by hour, for the last ten days of October 2026.</p>
-  </div>
-  <figure>
-    <h3 id="fctitle">Rides per hour, forecast and reality</h3>
-    <div class="pickrow" id="fcpick"></div>
-    <div class="plot" id="fc"></div>
-  </figure>
-  <div class="split">
-    <div class="words">
-      <h2>Two graphs, hardly a difference</h2>
-      {% set part = namespace(low=[], high=[]) %}{% for c in (o, b, t) %}{% set part.low = part.low + [c.forecast.models["usual level"].r2 * 100] %}{% set part.high = part.high + [c.forecast.models["boosted trees"].r2 * 100] %}{% endfor %}
-      <p>What a stand usually does at this hour explains {{ part.low|min|n0 }} to {{ part.low|max|n0 }}% of the change. A model that also sees the weather and the last hours explains {{ part.high|min|n0 }} to {{ part.high|max|n0 }}%.</p>
-      <p>{{ fc_text }}</p>
-      <p>The dashed line marks the ceiling. A stand in Trondheim sees {{ t.forecast.mean|one }} rides an hour, so {{ ((1 - t.forecast.ceiling) * 100)|n0 }}% of the change is single people deciding to ride or not. No model can know that.</p>
-      <p>What the two graphs are, how they learn, and what they say about bike lanes is on the <a href="{{ SITES.hub }}#graphs">page about all five cities</a>.</p>
-    </div>
-    <figure>
-      <h3>Share of the change between hours and stations that each forecast explains</h3>
-      <div class="three" id="ladder"></div>
-      <figcaption>Average over 1, 3, 6 and 24 hours ahead, five weeks of testing, three training runs for each network.</figcaption>
-    </figure>
-  </div>
-</section>
-
-{% endif %}
-<section class="part" id="newcomer">
-  <div class="split flip">
-    <figure>
-      <h3>How well an unseen station's demand can be guessed</h3>
-      <p class="sub">Explained difference between stations as one kind of knowledge after another is added.</p>
-      <div id="newcomers"></div>
-    </figure>
-    <div class="words">
-      <h2>Do the streets know something the station does not?</h2>
-      <p>A station with a history carries its streets inside its own numbers. A station that does not exist yet has only its surroundings. If bike lanes matter for forecasting, this is where it should show.</p>
-      <p>In Oslo it does, a little: bike lanes and traffic around the stand add {{ (o.newcomer.streets_add[0] * 100)|one }} points, likely between {{ (o.newcomer.streets_add[1] * 100)|one }} and {{ (o.newcomer.streets_add[2] * 100)|one }}. The same numbers handed out at random add nothing. In Bergen the gain cannot be told from zero, and in Trondheim {{ t.newcomer.stations }} stations are too few to learn from.</p>
-    </div>
-  </div>
-</section>
-
-<section class="part" id="method">
-  <div class="lead"><h2>How it was made</h2></div>
-  <div class="split">
-    <div class="words">
-      <p>The rides are the open data of Oslo, Bergen and Trondheim Bysykkel: start, end and time of every trip, without any information about the rider. Weather is hourly from Open Meteo, streets and places are from OpenStreetMap, heights from open terrain tiles.</p>
-      <p>There is no GPS in this data. Wherever a page shows a path, it is the route a careful cyclist would pick between the two stands.</p>
-      <p>Rides of less than a minute, and rides of less than three minutes back to the same stand, are false starts and were removed. So were rides over three hours and trips to test stations.</p>
-    </div>
-    <figure>
-      <h3>From the published files to the rides on this page</h3>
-      <div class="scroll" style="max-height:none"><table><thead><tr><th></th>{% for k in P %}<th class="n">{{ NAMES[k] }}</th>{% endfor %}</tr></thead><tbody>
-        {% for key, label in [("rows published", "Rows published"), ("exact duplicates", "Published twice"), ("unknown, test or out of town station", "Test or unknown station"), ("false starts", "False starts"), ("longer than three hours", "Longer than three hours"), ("trips kept", "Rides kept")] %}
-        <tr><td>{{ label }}</td>{% for k in P %}<td class="n">{{ P[k].cleaning.get(key, 0)|n0 }}</td>{% endfor %}</tr>
-        {% endfor %}
-        <tr><td>Silent hours in otherwise busy weeks</td>{% for k in P %}<td class="n">{{ P[k].silent.hours|n0 }}</td>{% endfor %}</tr>
-      </tbody></table></div>
-    </figure>
-  </div>
-</section>
-{% endblock %}
-{% block credits %}
-<p>Rides: Oslo Bysykkel, Bergen Bysykkel and Trondheim Bysykkel, Norwegian Licence for Open Government Data 2.0. Weather: Open Meteo, CC BY 4.0. Map data: OpenStreetMap contributors, ODbL.</p>
-<p>For the reasons: <a href="https://www.oslo.kommune.no/get-file/1509192/4eeb1542c87076d3abf9db35ace4019a2f2713bf54595eaa195c24fc9b022b98">Oslo's opening hours during the World Cup</a>, <a href="https://scootradar.com/nb/guider/elsparkesykkel-apningstider">scooter hours in Oslo</a>, <a href="https://www.uefa.com/european-qualifiers/news/02a6-20d1592b3f90-2ef16e2c5255-1000--norway-at-the-world-cup-2026-squad-fixtures-group-and-hi/">Norway's group matches</a>, <a href="https://www.11v11.com/matches/norway-v-england-11-july-2026-393818/">Norway against England</a>, <a href="https://www.bergen.kommune.no/hvaskjer/bymiljo/farvel-bysykkel-god-dag-elsykkel">Bergen's farewell to its bikes</a>, <a href="https://www.tu.no/nyhetsstudio/81165">what the scheme cost Bergen</a>, <a href="https://atb.no/getfile.php/13116038-1734075978/Pressemeldinger/Pressemelding_Fem%20ganger%20rundt%20ekvator%20p%C3%A5%20sykkelsetet%20med%20AtB-billett.pdf">rides with the bus pass in Trondheim</a>, <a href="https://www.atb.no/en/news-archive/free-use-of-city-bikes-with-period-ticket-in-the-atb-app">the 30 minutes it includes</a>, <a href="https://www.ntnu.edu/studies/880mvs/start-of-studies">start of term 2023</a>.</p>
-{% endblock %}
+  </section>

@@ -14,7 +14,8 @@ dependencies = ["numpy>=2", "pandas>=2.2", "pyarrow>=15", "scipy>=1.13", "scikit
 
 [project.optional-dependencies]
 learn = ["torch>=2.2", "lightgbm>=4.3"]  # needed for destination, forecast, eta and extras
-site = ["jinja2", "beautifulsoup4", "playwright"]
+report = ["jinja2", "beautifulsoup4"]
+site = ["playwright"]  # only to check the finished pages, node builds them
 test = ["pytest", "ruff"]
 
 [project.urls]

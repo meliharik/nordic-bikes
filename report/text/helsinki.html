@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+{% block title %}Helsinki by city bike{% endblock %}
+{% block description %}{{ h.overview.trips|million }} rides in Helsinki and Espoo: a city's diary, the day the metro stopped, and how much of tomorrow a model can see.{% endblock %}
+{% macro why(title) %}<details class="more"><summary>{{ title }}</summary><div>{{ caller() }}</div></details>{% endmacro %}
+{% block main %}
+
+<section class="part" id="diary">
+  <div class="lead">
+    <h2>The bikes keep a diary</h2>
+    <p>I asked the data one question: when was a quiet stand suddenly full? Then I looked up what had happened there. The bikes had noticed a gold medal, an eclipse and a street party that moves every summer.</p>
+  </div>
+  <figure>
+    <h3>Rides per hour at a few stands, on six evenings and days the city remembers</h3>
+    <p class="sub">The dotted line is the usual level at the same stands, weekday and hour in the ten weeks around.</p>
+    <div class="three keep" id="diaryplots"></div>
+    {% call why("How the days were found") %}<p>Every stand, every hour, all ten years: rides in a window of three hours against the median of the same window in the five weeks before and after. The list of surprises came out of that comparison alone. The reasons are mine, checked against news and event pages, which are linked at the end.</p>
+    <p>The strongest surprise that I cannot explain for certain is the sixth one. Helsinki spent the first pandemic summer at open air parties, and {{ peak("rave").n|n0 }} bikes leaving an island bridge between two and three in the morning look very much like the end of one.</p>{% endcall %}
+  </figure>
+  <div class="split flip">
+    <figure>
+      <h3>Where the Kallio Block Party was, according to the bikes</h3>
+      <div class="pickrow" id="partypick"></div>
+      <div class="map" id="party"></div>
+      <figcaption id="partynote"></figcaption>
+    </figure>
+    <div class="words">
+      <h2>The party that moves house</h2>
+      <p>Every August the Kallio Block Party takes over a different corner of the district. The arrivals give the address away. For three of the seven years I found the closed streets in announcements of the city and the transport authority, and the bikes were right each time.</p>
+      <h3 style="margin:34px 0 12px">Two summers without</h3>
+      <div class="plot" id="yearly"></div>
+      <p class="small">Arrivals on 1 May around Kaivopuisto and on the Flow Festival weekend, as a multiple of a normal day there. In 2018 it rained on the picnic, in 2020 and 2021 the pandemic called off both.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="years">
+  <div class="split">
+    <div class="words">
+      <h2>The morning never came back</h2>
+      {% set a = year(2019) %}{% set b = year(2025) %}
+      <p>Helsinki rode most in 2019: {{ a.trips|million }} rides from {{ a.stations }} stands. Then the offices went home. The city kept adding stands, {{ b.stations }} by now, and still the rides settled at {{ b.trips|million }} a year, a third fewer.</p>
+      <p>What is missing is above all the morning. At stands open in both years, workday rides between six and nine fell by {{ at(h.left.workday, 6, 9)|size }} from 2019 to 2023, evening rides by {{ at(h.left.workday, 18, 23)|size }}. In Oslo it was the evening that lost most.</p>
+      {% call why("Why the difference between the two cities") %}<p>Statistics Finland counts 16 percent of employees who mainly worked from home in 2023, four times as many as in 2018, and the travel survey of the Helsinki region names remote work as the reason why people make fewer trips. In Oslo the loss follows short evening hops instead, the kind that rental scooters took over. Both forces were at work in both cities. The hours show which one weighed more.</p>{% endcall %}
+    </div>
+    <figure>
+      <h3>Rides on every day since the start</h3>
+      <div id="calendar"></div>
+      <figcaption>Brighter means more rides. The bikes sleep from November to March.</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <h3>Workday rides in 2023 compared with 2019, by hour</h3>
+    <div class="plot" id="left"></div>
+  </figure>
+</section>
+
+<section class="part" id="strike">
+  <div class="split flip">
+    <figure>
+      <h3>Rides per hour on the two strike days and on normal workdays that September</h3>
+      <div class="plot" id="strikehours"></div>
+      <h3 style="margin-top:44px">Change by length of the ride</h3>
+      <div id="strikekm"></div>
+    </figure>
+    <div class="words">
+      <h2>The day the metro stopped</h2>
+      {% set t = week["2021-09-16"] %}{% set f = week["2021-09-17"] %}
+      <p>On 16 and 17 September 2021 the drivers of metro and trams were on strike, and the transport authority advised people to cycle or share a car. They cycled. Thursday saw {{ (t.n / t.expected * 100 - 100)|size }} more rides than season, weekday and weather would give, Friday {{ (f.n / f.expected * 100 - 100)|size }} more. On Wednesday and Saturday everything was normal.</p>
+      <p>These were not the usual hops. Rides under a kilometre became fewer, rides of more than two kilometres grew by about half. For two days the bike did not feed the metro. It was the metro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="metro">
+  <div class="split">
+    <div class="words">
+      <h2>The last kilometre belongs to the bike</h2>
+      <p>Only {{ h.rail.rail_stands }} of {{ h.rail.stands }} stands are within {{ h.rail.metres }} metres of a metro or train station. More than half of all rides, {{ h.rail.either|size }}, touch one of them.</p>
+      <p>The day has a tide. At five in the morning {{ h.rail.to[5]|size }} of the rides end at a station, at eleven at night {{ h.rail.to[23]|size }}. In the evening the bikes leave the stations and carry people home.</p>
+      <p>The ten busiest pairs of stands in the city have one thing in common: exactly one end is at a station.</p>
+    </div>
+    <div>
+      <figure>
+        <h3>Workday rides that start or end at a station</h3>
+        <div class="plot" id="rail"></div>
+      </figure>
+      <figure style="margin-top:56px">
+        <h3>The busiest pairs, April 2024 to October 2025</h3>
+        <div class="scroll" style="max-height:none"><table><thead><tr><th>At the station</th><th>At the other end</th><th class="n">Kilometres</th><th class="n">Rides</th></tr></thead><tbody>
+          {% for q in pairs[:7] %}<tr><td>{{ (q.a if q.rail[0] else q.b)|trim }}</td><td>{{ (q.b if q.rail[0] else q.a)|trim }}</td><td class="n">{{ q.km|one }}</td><td class="n">{{ q.trips|n0 }}</td></tr>{% endfor %}
+        </tbody></table></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="limit">
+  <div class="split flip">
+    <figure>
+      <h3>How long rides last, minute by minute</h3>
+      <p class="sub">Share of all rides from May to September.</p>
+      <div class="plot" id="minutes"></div>
+    </figure>
+    <div class="words">
+      <h2>Thirty extra minutes, and nobody new</h2>
+      {% set x = h.limit["2023"] %}{% set y = h.limit["2024"] %}
+      <p>Until 2023 a pass included half an hour per ride, and the data falls off a cliff at minute thirty. In 2024 the limit moved to sixty.</p>
+      <p>Rides over half an hour went from {{ x.over_old|one }}% to {{ y.over_old|one }}% of the total. The typical ride barely changed, from {{ x.median|one }} to {{ y.median|one }} minutes, and the number of rides grew by {{ ((year(2024).trips / year(2023).trips - 1) * 100)|size }}. The longer limit made people keep the bike longer. It did not bring more people to it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="weather">
+  <div class="lead">
+    <h2>An hour of rain takes almost half the riders</h2>
+    <p>Steady rain costs between {{ h.rain.slots["workday 7 to 9"].steady|size }} and {{ h.rain.slots["workday 19 to 23"].steady|size }} of the rides, whatever the time of the week. In Bergen, which has far more practice, the same rain takes only {{ bergen.rain.slots["workday 7 to 9"].steady|size }} from the morning commute.</p>
+  </div>
+  <div class="pair">
+    <figure><h3>Rides at each temperature, compared with 15 degrees</h3><div class="plot" id="temp"></div>
+      {% call why("How this was measured") %}<p>A Poisson model of daily rides with smooth curves for temperature, rain and wind, plus weekday, holidays, fresh snow, clouds and daylight. Every half month of every year gets its own level, so a warm day is only compared with colder days at most two weeks away. Bands are 95 percent intervals that allow for runs of similar days.</p>{% endcall %}
+    </figure>
+    <figure><h3>Rides lost in rain, by moment of the week</h3><p class="sub">Each rainy hour against dry hours at the same time of the week, up to four weeks away.</p><div id="moments"></div></figure>
+  </div>
+  <figure>
+    <h3>How much of the change from day to day can be explained</h3>
+    <div id="explained" style="max-width:900px"></div>
+    <figcaption>In Oslo and Bergen the calendar alone explains about half. In Helsinki it is {{ (h.weather.explained.calendar * 100)|size }}: Saturday is not much quieter than Tuesday, and the sky decides.</figcaption>
+  </figure>
+</section>
+
+<section class="part" id="odd">
+  <div class="split">
+    <div class="words">
+      <h2>Midsummer empties the city</h2>
+      <p>On the eve of Juhannus Helsinki moves to the lake. {{ by(h.holidays, name="Midsummer Eve").effect|size }} of the rides disappear, more than on any other holiday, and the day after stays almost as quiet. May Day hardly dents the total, because the picnic needs a way to get there.</p>
+      <h3 style="margin:38px 0 14px">What a holiday does to rides</h3>
+      <div id="holidays"></div>
+      <p class="small" style="margin-top:12px">Against a normal day of the same weekday, season and weather, {{ h.holidays|map(attribute="years")|min }} to {{ h.holidays|map(attribute="years")|max }} years each.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px">Days the model did not see coming</h3>
+      <ul class="days">
+        {% set d = on(h, "2018-04-03") %}
+        <li><time datetime="2018-04-03">3 April 2018</time><span class="x">{{ (d.ratio * 100 - 100)|chg }}</span><p>The first day of the season, under nine centimetres of fresh snow. There were {{ d.n|n0 }} rides anyway.</p></li>
+        <li><time datetime="2019-06-06">6 June 2019</time><span class="x">{{ h.overview.busiest_n|n0 }} rides</span><p>The busiest day of all ten years. A clear Thursday at the start of the holidays, twenty degrees on average and little wind.</p></li>
+        {% set d = on(h, "2020-03-29") %}
+        <li><time datetime="2020-03-29">29 March 2020</time><span class="x">{{ (d.ratio * 100 - 100)|chg }}</span><p>First spring of the pandemic. For weeks every weekend beats the forecast by half or more. With everything closed, the bike was somewhere to go.</p></li>
+        {% set d = on(h, "2021-05-26") %}
+        <li><time datetime="2021-05-26">26 May 2021</time><span class="x">{{ (d.ratio * 100 - 100)|chg }}</span><p>25 millimetres of rain and a hard wind all day.</p></li>
+        {% set d = on(h, "2022-07-23") %}
+        <li><time datetime="2022-07-23">23 July 2022</time><span class="x">{{ (d.ratio * 100 - 100)|chg }}</span><p>Probably not real. The weather grid has 14 millimetres of rain for that Saturday, and the riders behave as if they never saw it. A cloudburst can miss a city by a few kilometres.</p></li>
+        {% set d = on(h, "2024-04-23") %}
+        <li><time datetime="2024-04-23">23 April 2024</time><span class="x">{{ (d.ratio * 100 - 100)|chg }}</span><p>Late April, ten centimetres of wet snow. The trams stopped, buses got stuck, and city bikes were no way out either.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="stations">
+  <div class="split">
+    <div class="words">
+      <h2>Tell me your hours and I tell you what you are</h2>
+      <p>Nobody told the computer what is near a stand. It only saw when bikes leave and when they arrive, and sorted {{ h.types.groups|sum(attribute="stations") }} stands into five groups. One of them is made of late nights: in Kallio and its neighbours {{ (h.types.groups|selectattr("label", "equalto", "Late nights in Kallio and around")|first).late_share|size }} of the rides start between nine in the evening and five in the morning.</p>
+      {% call why("How the groups were made") %}<p>K means on the square root of each station's hourly shares: departures and arrivals on workdays, departures on weekends. Five groups were set by hand. The names are mine, given after looking at the map.</p>{% endcall %}
+    </div>
+    <figure>
+      <div class="map" id="typemap"></div>
+    </figure>
+  </div>
+  <figure>
+    <h3>Workday rhythm of each group</h3>
+    <p class="sub">Share of the day's departures and arrivals per hour.</p>
+    <div class="three keep" id="types"></div>
+  </figure>
+  <div class="split flip">
+    <figure>
+      <h3>What the busiest stations have around them</h3>
+      <p class="sub">Change in rides for one typical step up in each feature, all others held still.</p>
+      <div id="demand"></div>
+    </figure>
+    <div class="words">
+      <h2>Here the map explains the bikes</h2>
+      <p>What lies within 300 metres of a stand, and how far it is from the centre, explains {{ (h.demand.r2 * 100)|size }} of the difference between busy and quiet stands. In Oslo the same recipe reaches {{ (oslo.demand.r2 * 100)|size }}.</p>
+      <p>The network is the reason. It runs from the cathedral to the suburbs of Espoo, so there is a lot of difference to explain, and {{ h.rail.stands }} stands to learn it from. All numbers come from predictions for stands the model had not seen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="distance">
+  <div class="split">
+    <div class="words">
+      <h2>A good lane is worth a kilometre</h2>
+      <p>The pull of a destination peaks at one kilometre and has halved before two. What is on the way counts just as much: a route with cycling infrastructure from door to door draws {{ exp(h.gravity.coef.bike_share)|size }} more rides than the same distance without any. Beyond the first kilometre and a half that is as good as bringing the destination {{ (h.gravity.coef.bike_share / -h.gravity.coef.km_3)|one }} kilometres closer.</p>
+      <p>Main roads seem to repel, but the data leaves room for doubt there.</p>
+      {% call why("What this model holds still") %}<p>A gravity model with its own size for every origin and every destination, so busy stands cannot pose as good streets. Distance, climb, cycling infrastructure and main roads along the most likely route compete for the rest. Cities also build bike lanes where people already ride, so this is a link, not a promise that a new lane doubles the rides.</p>{% endcall %}
+    </div>
+    <figure><h3>Pull of a destination by street distance</h3><p class="sub">Rides between two stations of the same size, best distance is 100.</p><div class="plot" id="gravity"></div>
+      <h3 style="margin-top:44px">What the way does to the number of rides</h3>
+      <div id="way"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="part" id="speed">
+  <div class="split flip">
+    <figure>
+      <h3>Median speed by hour, from the bike's own odometer</h3>
+      <div class="plot" id="speedplot"></div>
+    </figure>
+    <div class="words">
+      <h2>The fastest city is the one at five</h2>
+      <p>Helsinki's bikes count their own metres, so speed is measured here, not guessed. Early on workdays people push {{ h.ridden.speed_workday[5]|one }} km/h. On a weekend afternoon they roll at {{ h.ridden.speed_weekend[15]|one }}.</p>
+      <p>The odometer is also a test for the routes in this project. {{ h.ridden.direct_share|size }} of the rides are at most 15 percent longer than the route I drew for them.</p>
+      <p>Hills are small but not free. On slopes of three to four percent the way up takes {{ band(3)|size }} longer than the way down, and every ten metres of height cost a stand {{ (-h.hill.per_10m)|one }} points of its balance. Trucks carry between {{ h.trucks.lower|n0 }} and {{ h.trucks.upper|n0 }} bikes back for every hundred rides.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part act" id="ml">
+  <div class="lead">
+    <h2>The interesting part</h2>
+    <p>So far this report looked back. From here on it looks ahead: how much of a city's cycling can a model know before it happens? Everything below was learned on older rides and scored on newer ones the models had never seen.</p>
+  </div>
+</section>
+
+{% if h.dest %}
+<section class="part" id="where" style="padding-top:clamp(70px,8vw,120px)">
+  <div class="split">
+    <div class="words">
+      <h2>Where is this bike going?</h2>
+      <p>A bike leaves its stand. Which of the {{ h.dest.stations|n0 }} others will it reach? Pick a stand and a time of the week. The lines show where the model sends the bike, the numbers beside the list show where riders really went in September and October 2025.</p>
+      <div id="demolist"></div>
+    </div>
+    <figure>
+      <div class="map" id="demo"></div>
+      <div class="slide" style="margin-top:10px"><output id="slotname"></output><input class="plain" type="range" min="0" max="9" step="1" value="1" id="slot" aria-label="Time of the week"></div>
+    </figure>
+  </div>
+  <div class="split flip">
+    <figure>
+      <h3>The right station is among the first five guesses</h3>
+      <div id="destladder"></div>
+      <figcaption>Tested on {{ h.dest.tested_on|n0 }} rides.</figcaption>
+    </figure>
+    <div class="words">
+      {% set m = h.dest.models %}
+      <h2>Four hundred doors, five guesses</h2>
+      <p>Blind luck would find the right stand among five guesses in {{ (m["random guess"].top5 * 100)|one }}% of the rides. Knowing what usually leaves the stand at that hour, refreshed every night, lifts it to {{ (m["habit, updated nightly"].top5 * 100)|size }}. A neural network that also sees weather, season and distance adds {% if net_gain < 0.15 %}nothing{% else %}{{ net_gain|one }} points{% endif %}.</p>
+      <p>Most of what can be known about a rider sits in plain habit. The rest is in the rider's head.</p>
+      {% call why("How the network works") %}<p>Every station gets a short list of numbers for how it behaves as a start and another for how it behaves as an end. The network combines them with time, weather and the way between, and starts from the nightly habit table instead of from zero. How much weight it gets against the table was chosen on weeks before the test.</p>{% endcall %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="part" id="eta">
+  <div class="split">
+    <div class="words">
+      <h2>How long will it take?</h2>
+      <p>If start and end are known, the ride time is almost settled. One speed for everybody misses the typical ride by {{ h.eta.models["one speed for everybody"].off_by|one }} minutes, the usual time of the pair by {{ h.eta.models["usual time of the pair"].off_by|one }}. Trees that also see the hour, the slope and the temperature get it down to {{ h.eta.models["boosted trees"].off_by|one }}.</p>
+      <p>What stays unpredictable is the wanderer. About {{ h.wandering.share|size }} of the rides take twice as long as the way needs: a stop at the kiosk, a detour along the shore.</p>
+    </div>
+    <figure>
+      <h3>Rides whose time is guessed to within two minutes</h3>
+      <div id="etabars"></div>
+      <figcaption>The median ride takes {{ h.eta.median_min|one }} minutes.</figcaption>
+    </figure>
+  </div>
+</section>
+
+{% if h.forecast %}
+<section class="part" id="when">
+  <div class="lead">
+    <h2>How many bikes will leave this stand?</h2>
+    <p>This is the question an operator pays for, and the subject of my thesis. The forecasts are made 1, 3, 6 and 24 hours ahead, hour by hour, and scored on the last five weeks.</p>
+  </div>
+  <figure>
+    <h3>Rides per hour in the whole city, forecast and reality</h3>
+    <div class="plot" id="fc"></div>
+  </figure>
+  <div class="split">
+    <div class="words">
+      <h2>Two graphs, hardly a difference</h2>
+      {% set fm = h.forecast.models %}
+      <p>September and October are moody months. The plain habit of a stand explains {{ (fm["usual level"].r2 * 100)|size }} of the change, a model that also sees the weather and the last hours {{ (fm["boosted trees"].r2 * 100)|size }}.</p>
+      <p>{{ fc_text }}</p>
+      <p>The dashed line marks the ceiling. A stand in Helsinki sees {{ h.forecast.mean|one }} rides an hour, so {{ ((1 - h.forecast.ceiling) * 100)|n0 }}% of the change is single people deciding to ride or not. No model can know that.</p>
+      <p>What the two graphs are, how they learn, and what they say about bike lanes is in the <a href="https://github.com/meliharik/nordic-bikes/blob/main/FINDINGS.md#two-graphs-of-the-same-city">findings about all five cities</a>.</p>
+    </div>
+    <figure>
+      <h3>Share of the change between hours and stands that each forecast explains</h3>
+      <div id="ladder"></div>
+      <figcaption>Average over 1, 3, 6 and 24 hours ahead, five weeks of testing, three training runs for each network.</figcaption>
+    </figure>
+  </div>
+</section>
+{% endif %}
+
+<section class="part" id="lanes">
+  <div class="split flip">
+    <figure>
+      <h3>What helps a stand to keep its riders in steady rain</h3>
+      <p class="sub">Change in the rides kept, for one typical step up in each feature, all others held still.</p>
+      <div id="keep"></div>
+      <figcaption>Kept means rides in rain as a share of rides in dry hours at the same time of the week. {{ h.rain_streets.stations }} stands, {{ h.rain_streets.rain_hours }} rainy hours.</figcaption>
+    </figure>
+    <div class="words">
+      <h2>Where the lane shows its worth</h2>
+      {% set w = by(h.rain_streets.effects, key="way_bike") %}
+      <p>A stand with a long history carries its streets inside its own numbers, and telling a model about bike lanes adds nothing. Rain is the exception. When it pours, stands with more cycling infrastructure around them keep more of their riders: {{ w.effect|one }}% more for one typical step, likely between {{ w.lo|one }} and {{ w.hi|one }}, with offices, homes and height held still.</p>
+      <p>Bad weather asks how good the way really is.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="method">
+  <div class="lead"><h2>How it was made</h2></div>
+  <div class="split">
+    <div class="words">
+      <p>The rides are open data of Helsinki Region Transport (HSL) and City Bike Finland: start, end, duration and distance of every trip, without any information about the rider. Weather is hourly from Open Meteo, streets and places are from OpenStreetMap, heights from open terrain tiles.</p>
+      <p>There is no GPS in this data. Wherever this project speaks of a path, it is the route a careful cyclist would pick between the two stands.</p>
+      <p>Rides of less than a minute, and rides of less than three minutes back to the same stand, are false starts and were removed. So were rides over three hours and trips to workshop stands.</p>
+    </div>
+    <figure>
+      <h3>From the published files to the rides in this report</h3>
+      <div class="scroll" style="max-height:none"><table><tbody>
+        {% for key, label in [("rows published", "Rows published"), ("exact duplicates", "Published twice"), ("unknown, test or out of town station", "Test or unknown station"), ("false starts", "False starts"), ("longer than three hours", "Longer than three hours"), ("trips kept", "Rides kept")] %}
+        <tr><td>{{ label }}</td><td class="n">{{ h.cleaning.get(key, 0)|n0 }}</td></tr>
+        {% endfor %}
+      </tbody></table></div>
+      {% call why("Three faults in the official files") %}<p>April to July 2021 are in the files twice, 1.9 million rows in all. Anyone who adds up that year without looking counts two thirds too many rides.</p>
+      <p>The files of 2017 lack the last day of every month.</p>
+      <p>October 2021 has an empty duration column. Start, end and distance are there, so I estimated the duration of these {{ 199166|n0 }} rides from the distance and the usual pace on the same pair of stands. The loader in the repository takes it from the two time stamps instead.</p>{% endcall %}
+    </figure>
+  </div>
+</section>
+{% endblock %}
+{% block credits %}
+<p>Rides: Helsinki Region Transport (HSL) and City Bike Finland, CC BY 4.0. Weather: Open Meteo, CC BY 4.0. Map data: OpenStreetMap contributors, ODbL.</p>
+<p>For the reasons: <a href="https://www.helsinkitimes.fi/finland/finland-news/domestic/16448-finland-complete-cinderella-story-at-2019-ice-hockey-world-championship.html">the night of the hockey gold</a>, <a href="https://www.ursa.fi/blogi/zeniitti/2018/07/02/kuunpimennys-27-28-7-2018/">times of the lunar eclipse in Helsinki</a>, <a href="https://www.myhelsinki.fi/en/see-and-do/events/vappu-may-day-celebration-2024">Vappu in Kaivopuisto</a>, <a href="https://www.flowfestival.com/en/2019/">Flow Festival 2019</a> and <a href="https://www.flowfestival.com/current/uploads/2021/04/Flow-Festival-press-release-27.4.pdf">its two cancelled years</a>, <a href="https://news.pollstar.com/2024/08/01/coldplay-set-finnish-ticket-sales-record/">Coldplay at the Olympic Stadium</a>, <a href="https://taju.uniarts.fi/bitstreams/eb9430ff-ce99-4365-ac98-8d5e21eabd10/download">outdoor parties in the summer of 2020</a>, the Kallio Block Party in <a href="https://www.hsl.fi/en/traffic-bulletins/2019/bus-routes-23-and-502-diverted-saturday-3-august-kallio-block-party-17814">2019</a>, <a href="https://hsl.fi/en/hsl/news/service-updates/2023/08/bus-and-tram-routes-running-via-hameentie-and-helsinginkatu-to-be-diverted-during-kallio-block-party-on-saturday-5-august">2023</a> and <a href="https://www.hel.fi/en/news/kallio-block-party-to-affect-traffic-on-saturday-2-august">2025</a>, <a href="https://hel.fi/en/news/the-metro-and-trams-will-not-run-on-thursday-and-friday">the strike of September 2021</a>, <a href="https://stat.fi/en/publication/clmysqwjvaohp0cutzds9c72e">work from home in Finland</a>, <a href="https://www.espoo.fi/en/news/2024/04/espoo-residents-walk-and-use-public-transport-more">the travel survey of 2023</a>, <a href="https://hel.fi/en/news/the-city-bike-season-begins-on-1-april">the longer ride time</a>, <a href="https://www.hsl.fi/en/hsl/news/service-updates/2024/04/major-disruptions-to-public-transport-due-to-weather-conditions">the snow of 23 April 2024</a>.</p>
+{% endblock %}

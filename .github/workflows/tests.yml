@@ -16,9 +16,26 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - run: pip install -e ".[test]"
-      - run: ruff check bikelab site tests
-      - run: ruff format --check bikelab site tests
+      - run: ruff check bikelab report site tests
+      - run: ruff format --check bikelab report site tests
       - run: pytest -q
+
+  pages:
+    name: the pages can be built
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npx prettier --check build.mjs src/*.js src/scenes/*.js src/style.css
+      - run: for page in hub norway helsinki tartu; do node build.mjs $page /tmp/$page; done
 
   official-files:
     name: the official files can still be read

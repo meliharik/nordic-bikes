@@ -5,3 +5,4 @@ __pycache__/
 /data/
 build/
 .DS_Store
+node_modules/

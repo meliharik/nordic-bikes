@@ -1,6 +1,6 @@
 # Nordic bikes
 
-[![Five real days of rides in Trondheim, Bergen, Oslo, Helsinki and Tartu](docs/cover.jpg)](https://meliharik.github.io/nordic-bikes/)
+[![City bikes of Tartu, Helsinki, Oslo, Bergen and Trondheim side by side](docs/cover.jpg)](https://meliharik.github.io/nordic-bikes/)
 
 41 million city bike rides in Oslo, Bergen, Trondheim, Helsinki and Tartu, cleaned the same way and asked the same questions. And one experiment for my master's thesis: does a model that knows the streets forecast bike demand better?
 
@@ -8,11 +8,20 @@
 
 | Project | Page | Rides |
 | --- | --- | ---: |
-| [norway-bike-analysis](https://github.com/meliharik/norway-bike-analysis) | [Norway by city bike](https://meliharik.github.io/norway-bike-analysis/) | 17.2 million |
-| [helsinki-bike-analysis](https://github.com/meliharik/helsinki-bike-analysis) | [Helsinki by city bike](https://meliharik.github.io/helsinki-bike-analysis/) | 23.9 million |
-| [tartu-bike-analysis](https://github.com/meliharik/tartu-bike-analysis) | [Tartu, first summer](https://meliharik.github.io/tartu-bike-analysis/) | 137 thousand |
+| [norway-bike-analysis](https://github.com/meliharik/norway-bike-analysis) | [Norway](https://meliharik.github.io/norway-bike-analysis/), with [Oslo](https://meliharik.github.io/norway-bike-analysis/oslo/), [Bergen](https://meliharik.github.io/norway-bike-analysis/bergen/) and [Trondheim](https://meliharik.github.io/norway-bike-analysis/trondheim/) | 17.2 million |
+| [helsinki-bike-analysis](https://github.com/meliharik/helsinki-bike-analysis) | [Helsinki](https://meliharik.github.io/helsinki-bike-analysis/) | 23.9 million |
+| [tartu-bike-analysis](https://github.com/meliharik/tartu-bike-analysis) | [Tartu](https://meliharik.github.io/tartu-bike-analysis/) | 137 thousand |
 
-This repository holds what they share: the Python package `bikelab`, the weather and street files, the builder of the pages, and the comparison of all five cities.
+This repository holds what they share, and the comparison of all five cities.
+
+| Folder | Content |
+| --- | --- |
+| `bikelab/` | The Python package that runs the same analysis on every city |
+| `context/` | Weather, streets, heights and places of the five cities |
+| `results/` | Every number of the comparison as JSON |
+| `report/` | Writes `FINDINGS.md` from the results, for all four projects |
+| `site/` | [Makes the pages](site), for all four projects |
+| `docs/` | The page, served by GitHub Pages |
 
 ## What came out
 
@@ -59,19 +68,21 @@ Everything is scored on the last five weeks of each city (the last week in Tartu
 | `destination` | Where is this bike going? |
 | `twograph`, `forecast` | How many bikes will leave each stand? One graph, two graphs, placebos, borrowing a city |
 | `doubts` | Three attempts to break the result: a planted effect, a larger second graph, the worth of the real effect |
-| `exposure` | One real day of rides as lines for the drawing at the top of the pages |
+| `exposure` | One real day of rides as lines for the moving map |
 | `run` | All of it, step by step |
 
 ```bash
 git clone https://github.com/meliharik/nordic-bikes && cd nordic-bikes
-pip install -e ".[learn,site]"
+pip install -e ".[learn,report]"
 
 python -m bikelab.sources norway data
 python -m bikelab.run trondheim --data data --context context --out results
-python site/build.py --only hub --results results --out docs
+python report/findings.py hub --results results --out FINDINGS.md
+
+cd site && npm ci && node build.mjs hub ../docs
 ```
 
-The page needs the results of all five cities (they are in `results/`) and four experiments that are not part of a city's own set:
+The findings need the results of all five cities (they are in `results/`) and four experiments that are not part of a city's own set:
 
 ```bash
 python -m bikelab.forecast transfer --data data --context context --out results
@@ -114,4 +125,6 @@ Trondheim is the city to start with: 1.5 million rides, a few minutes for everyt
 
 Rides: Oslo, Bergen and Trondheim Bysykkel (NLOD 2.0), Helsinki Region Transport and City Bike Finland (CC BY 4.0), Tartu City Government (CC BY 3.0). Weather: [Open Meteo](https://open-meteo.com), CC BY 4.0. Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL; the files in `context/` stay under that licence. Typefaces: Finlandica and Schibsted Grotesk, SIL Open Font License.
 
-The code is under the MIT licence.
+Photos: twelve photographers on Unsplash and nine on Wikimedia Commons, [every one with name and licence](site/photos/README.md).
+
+The code is under the MIT licence. It does not cover the photos.

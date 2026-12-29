@@ -1,0 +1,527 @@
+{
+ "tartu_open": {
+  "w": 2200,
+  "h": 1633,
+  "box": [
+   0.06,
+   0.3,
+   0.8,
+   0.9
+  ],
+  "phone": [
+   0.1,
+   0.3,
+   0.62,
+   0.9
+  ],
+  "focus": [
+   0.485,
+   0.61
+  ],
+  "by": "Ivo Kruusamägi",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Tartu_rattaringluse_parkla.jpg",
+  "alt": "City bike 2240 at its stand in Tartu after rain, a yellow house shines in the wet street"
+ },
+ "tartu_bridge": {
+  "w": 2150,
+  "h": 1500,
+  "box": [
+   0.1,
+   0.05,
+   0.95,
+   0.8
+  ],
+  "phone": [
+   0.12,
+   0.05,
+   0.85,
+   0.8
+  ],
+  "focus": [
+   0.43,
+   0.3
+  ],
+  "by": "Alexander Van Steenberge",
+  "lic": "Unsplash licence",
+  "licurl": "https://unsplash.com/license",
+  "url": "https://unsplash.com/photos/OerebyPpEt0",
+  "alt": "The arch bridge of Tartu at night, its pillars lit in orange and blue, the town hall behind it"
+ },
+ "tartu_parked": {
+  "w": 1942,
+  "h": 1232,
+  "box": [
+   0.03,
+   0.25,
+   0.9,
+   0.95
+  ],
+  "phone": [
+   0.03,
+   0.3,
+   0.7,
+   0.92
+  ],
+  "focus": [
+   0.33,
+   0.66
+  ],
+  "by": "Ehitaja",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Jalgrattad_Tartu_Kaubamaja_%C3%A4%C3%A4res_Vabaduse_puiesteel,_16.06.2015.jpg",
+  "alt": "Bicycles parked in front of a department store in Tartu, black and white"
+ },
+ "tartu_mirror": {
+  "w": 2200,
+  "h": 1687,
+  "box": [
+   0.05,
+   0.05,
+   0.9,
+   0.98
+  ],
+  "phone": [
+   0.12,
+   0.08,
+   0.85,
+   0.98
+  ],
+  "focus": [
+   0.45,
+   0.45
+  ],
+  "by": "Ninara",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Tartu,_Estonia_(54208730134).jpg",
+  "alt": "A bridge in Tartu lit in green, its arch and the reflection in the river form a wheel"
+ },
+ "oslo_open": {
+  "w": 1700,
+  "h": 1590,
+  "box": [
+   0.0,
+   0.05,
+   0.9,
+   0.95
+  ],
+  "phone": [
+   0.0,
+   0.05,
+   0.8,
+   0.95
+  ],
+  "focus": [
+   0.42,
+   0.55
+  ],
+  "by": "Roar Skotte",
+  "lic": "Unsplash licence",
+  "licurl": "https://unsplash.com/license",
+  "url": "https://unsplash.com/photos/fGImEaUWFkk",
+  "alt": "A row of blue city bikes in Oslo among yellow leaves"
+ },
+ "oslo_truck": {
+  "w": 2200,
+  "h": 1320,
+  "box": [
+   0.05,
+   0.2,
+   0.95,
+   0.98
+  ],
+  "phone": [
+   0.08,
+   0.2,
+   0.92,
+   0.98
+  ],
+  "focus": [
+   0.45,
+   0.55
+  ],
+  "by": "Oslo City Bike",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:0409bysykkel-heydays-121.jpg",
+  "alt": "A blue van of Oslo City Bike loaded with bikes, a worker beside it"
+ },
+ "oslo_cross": {
+  "w": 1700,
+  "h": 1540,
+  "box": [
+   0.1,
+   0.1,
+   0.95,
+   0.85
+  ],
+  "phone": [
+   0.2,
+   0.1,
+   0.9,
+   0.8
+  ],
+  "focus": [
+   0.58,
+   0.49
+  ],
+  "by": "Eirik Skarstein",
+  "lic": "Unsplash licence",
+  "licurl": "https://unsplash.com/license",
+  "url": "https://unsplash.com/photos/wZwG0_q7Ors",
+  "alt": "Someone on a bike crosses a street in Oslo in the evening sun, seen from a bridge"
+ },
+ "bergen_open": {
+  "w": 2200,
+  "h": 1395,
+  "box": [
+   0.12,
+   0.05,
+   0.95,
+   0.98
+  ],
+  "phone": [
+   0.15,
+   0.05,
+   0.82,
+   0.98
+  ],
+  "focus": [
+   0.42,
+   0.62
+  ],
+  "by": "Wiki.cullin",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Bergen_Bysykkel_-_Bicycle_02.jpg",
+  "alt": "A long row of blue city bikes in Bergen, wet from rain"
+ },
+ "bergen_rain": {
+  "w": 1700,
+  "h": 1600,
+  "box": [
+   0.05,
+   0.02,
+   1,
+   0.9
+  ],
+  "phone": [
+   0.1,
+   0.02,
+   1,
+   0.85
+  ],
+  "focus": [
+   0.72,
+   0.42
+  ],
+  "by": "Lachlan Gowen",
+  "lic": "Unsplash licence",
+  "licurl": "https://unsplash.com/license",
+  "url": "https://unsplash.com/photos/jrMsv-0o0bw",
+  "alt": "The wooden houses of Bryggen in Bergen shine in the wet cobblestones"
+ },
+ "bergen_tunnel": {
+  "w": 2200,
+  "h": 1466,
+  "box": [
+   0.1,
+   0.1,
+   0.9,
+   0.95
+  ],
+  "phone": [
+   0.2,
+   0.1,
+   0.8,
+   0.95
+  ],
+  "focus": [
+   0.486,
+   0.53
+  ],
+  "by": "Julia Taubitz",
+  "lic": "Unsplash licence",
+  "licurl": "https://unsplash.com/license",
+  "url": "https://unsplash.com/photos/shYH0oSbf_k",
+  "alt": "Cyclists far inside the blue lit bike tunnel of Bergen"
+ },
+ "trondheim_open": {
+  "w": 1920,
+  "h": 1400,
+  "box": [
+   0.15,
+   0.2,
+   0.95,
+   0.95
+  ],
+  "phone": [
+   0.2,
+   0.2,
+   0.85,
+   0.95
+  ],
+  "focus": [
+   0.47,
+   0.62
+  ],
+  "by": "snap wander",
+  "lic": "Unsplash licence",
+  "licurl": "https://unsplash.com/license",
+  "url": "https://unsplash.com/photos/1kWE-slzbxw",
+  "alt": "City bikes with red wheels at a stand in Trondheim, a green bus behind them"
+ },
+ "trondheim_lift": {
+  "w": 2200,
+  "h": 1544,
+  "box": [
+   0.15,
+   0.03,
+   0.95,
+   0.85
+  ],
+  "phone": [
+   0.16,
+   0.03,
+   0.85,
+   0.85
+  ],
+  "focus": [
+   0.36,
+   0.4
+  ],
+  "by": "Ypsilon from Finland",
+  "lic": "CC0",
+  "licurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Bike_lift_in_Trondheim.JPG",
+  "alt": "The red post of the bike lift in Trondheim, parked bicycles behind it"
+ },
+ "trondheim_gate": {
+  "w": 2200,
+  "h": 1550,
+  "box": [
+   0.1,
+   0.02,
+   0.95,
+   0.9
+  ],
+  "phone": [
+   0.2,
+   0.02,
+   0.85,
+   0.9
+  ],
+  "focus": [
+   0.522,
+   0.44
+  ],
+  "by": "Daniela Sada",
+  "lic": "Unsplash licence",
+  "licurl": "https://unsplash.com/license",
+  "url": "https://unsplash.com/photos/qcdBIt8q7ZM",
+  "alt": "The red gate of the old bridge in Trondheim, wooden houses on both sides"
+ },
+ "helsinki_open": {
+  "w": 2200,
+  "h": 1468,
+  "box": [
+   0.12,
+   0.15,
+   0.8,
+   0.99
+  ],
+  "phone": [
+   0.14,
+   0.18,
+   0.68,
+   0.98
+  ],
+  "focus": [
+   0.439,
+   0.72
+  ],
+  "by": "Henry Söderlund",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Yellow_city_bike_in_Helsinki,_Finland,_2021_May.jpg",
+  "alt": "A yellow city bike in front of stairs in Helsinki"
+ },
+ "helsinki_riders": {
+  "w": 2200,
+  "h": 1520,
+  "box": [
+   0.08,
+   0.1,
+   0.85,
+   0.97
+  ],
+  "phone": [
+   0.08,
+   0.14,
+   0.7,
+   0.96
+  ],
+  "focus": [
+   0.33,
+   0.45
+  ],
+  "by": "Eric Fischer",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Bikeshare_bikes_cross_bikeway_crosswalk_(41332182894).jpg",
+  "alt": "Two people on yellow city bikes ride away over a crossing in Helsinki"
+ },
+ "helsinki_row": {
+  "w": 2200,
+  "h": 1347,
+  "box": [
+   0.1,
+   0.2,
+   0.99,
+   0.95
+  ],
+  "phone": [
+   0.1,
+   0.25,
+   0.75,
+   0.95
+  ],
+  "focus": [
+   0.4,
+   0.7
+  ],
+  "by": "Heikki Kastemaa",
+  "lic": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:City_bikes_on_Kanavaranta_1_-_Ajapaik-rephoto-2019-08-31_18-41-46.jpg",
+  "alt": "A long row of yellow city bikes by the harbour of Helsinki"
+ },
+ "helsinki_tulips": {
+  "w": 1700,
+  "h": 1507,
+  "box": [
+   0.1,
+   0.02,
+   0.95,
+   0.95
+  ],
+  "phone": [
+   0.15,
+   0.02,
+   0.95,
+   0.9
+  ],
+  "focus": [
+   0.68,
+   0.33
+  ],
+  "by": "kwan fung",
+  "lic": "Unsplash licence",
+  "licurl": "https://unsplash.com/license",
+  "url": "https://unsplash.com/photos/zvor9AUIR_I",
+  "alt": "Someone on a yellow city bike in Helsinki, pink tulips in front"
+ },
+ "star_silhouette": {
+  "w": 2200,
+  "h": 1523,
+  "box": [
+   0.2,
+   0.05,
+   0.95,
+   0.98
+  ],
+  "phone": [
+   0.3,
+   0.2,
+   0.95,
+   0.98
+  ],
+  "focus": [
+   0.62,
+   0.7
+  ],
+  "by": "Brad Switzer",
+  "lic": "Unsplash licence",
+  "licurl": "https://unsplash.com/license",
+  "url": "https://unsplash.com/photos/YBKGqkVTcMk",
+  "alt": "The black shape of an old bicycle in front of the Milky Way"
+ },
+ "star_lamp": {
+  "w": 2200,
+  "h": 1464,
+  "box": [
+   0.1,
+   0.1,
+   0.95,
+   0.98
+  ],
+  "phone": [
+   0.25,
+   0.1,
+   0.95,
+   0.98
+  ],
+  "focus": [
+   0.56,
+   0.35
+  ],
+  "by": "Jan Kopřiva",
+  "lic": "Unsplash licence",
+  "licurl": "https://unsplash.com/license",
+  "url": "https://unsplash.com/photos/6yZrZNBKJns",
+  "alt": "A cyclist with a lamp on the helmet looks at the stars"
+ },
+ "star_path": {
+  "w": 1700,
+  "h": 1600,
+  "box": [
+   0.05,
+   0.05,
+   0.95,
+   0.98
+  ],
+  "phone": [
+   0.1,
+   0.2,
+   0.95,
+   0.98
+  ],
+  "focus": [
+   0.45,
+   0.75
+  ],
+  "by": "Rickie-Tom Schünemann",
+  "lic": "Unsplash licence",
+  "licurl": "https://unsplash.com/license",
+  "url": "https://unsplash.com/photos/eO3lpz-FwvA",
+  "alt": "A bicycle on a path under the Milky Way"
+ },
+ "star_tree": {
+  "w": 1700,
+  "h": 1550,
+  "box": [
+   0.05,
+   0.05,
+   0.98,
+   0.98
+  ],
+  "phone": [
+   0.15,
+   0.2,
+   0.98,
+   0.98
+  ],
+  "focus": [
+   0.78,
+   0.82
+  ],
+  "by": "Mohamed Fsili",
+  "lic": "Unsplash licence",
+  "licurl": "https://unsplash.com/license",
+  "url": "https://unsplash.com/photos/3ko8LwchTHA",
+  "alt": "A bicycle and an old tree under the Milky Way"
+ }
+}

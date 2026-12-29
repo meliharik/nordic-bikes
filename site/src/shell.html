@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cpath transform='translate(0 5.500)' fill='none' stroke='%23fff' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round' d='M12.6 13.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0M30.6 13.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0M7 13.4h7.600C16.600 10.400 19 8.300 22.500 6.600M14.600 13.400L11.700 4.600M7 13.400L12.800 7.900M9.400 4.400h4.500M25 13.400L21.700 3.300L19.300 2.600'/%3E%3C/svg%3E">
+<!--meta-->
+<!--style-->
+</head>
+<body>
+<svg width="0" height="0" hidden><symbol id="i-bike" viewBox="0 0 32 20"><path d="M12.600 13.400a5.600 5.600 0 1 1-11.200 0a5.600 5.600 0 1 1 11.200 0M30.600 13.400a5.600 5.600 0 1 1-11.200 0a5.600 5.600 0 1 1 11.200 0M7 13.400h7.600C16.600 10.400 19 8.300 22.500 6.600M14.600 13.400L11.700 4.600M7 13.400L12.800 7.900M9.400 4.400h4.500M25 13.400L21.700 3.300L19.300 2.600M23.200 4.600h4.900v3.500h-3.700"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.600l2.900 6.050 6.600.86-4.850 4.600 1.230 6.580L12 17.480l-5.880 3.210 1.230-6.580-4.850-4.600 6.600-.86z"/></symbol></svg>
+<div id="photos"><!--photos--><div class="shade"></div></div>
+<!--doors-->
+<div id="stage" aria-hidden="true"><canvas id="map"></canvas><canvas id="light"></canvas><div id="shade" class="shade"></div></div>
+<canvas id="over" role="img" aria-label="{{maplabel}}"></canvas>
+<canvas id="cut" width="1" height="1" aria-hidden="true"></canvas>
+<header>
+  <a class="home" href="#{{first}}" aria-label="{{title}}, back to the start"><svg aria-hidden="true"><use href="#i-bike"/></svg><span>{{title}}</span></a>
+  <nav aria-label="Chapters"><ol id="nav"></ol></nav>
+  <a class="give" href="https://github.com/{{repo}}" target="_blank" rel="noopener" aria-label="Give the code a star on GitHub" title="Give it a star on GitHub"><svg aria-hidden="true"><use href="#i-star"/></svg></a>
+</header>
+<main>
+<!--main-->
+<section id="star" data-part="{{lastpart}}" data-photo="{{starphoto}}">
+  <div class="panel">
+    <h2>Don't forget the five stars</h2>
+    <a class="stars" href="https://github.com/{{repo}}" target="_blank" rel="noopener" aria-label="Give the code a star on GitHub"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></a>
+    <p>If you liked the ride, leave them on GitHub. It takes only one star per person, so yours counts for all five.</p>
+    <div class="row"><a class="go" href="https://github.com/{{repo}}" target="_blank" rel="noopener">Give a star</a><span class="key">or press <kbd>S</kbd></span></div>
+    <div class="term"><span>Shortcut for the terminal</span><code>gh api -X PUT <b>user/starred/{{repo}}</b></code><button type="button" id="copy">Copy</button></div>
+    <p class="links"><a href="https://github.com/{{repo}}/blob/main/FINDINGS.md">All findings</a><a href="https://github.com/{{repo}}">Code and data</a>{{more}}<a href="https://meliharik.dev/">Melih Arık</a></p>
+    <p class="fine">{{credits}}</p>
+  </div>
+</section>
+</main>
+<!--script-->
+</body>
+</html>
