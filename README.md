@@ -125,8 +125,8 @@ How the numbers become pages is written in [site](site). Helsinki needs 8 GB of 
 
 ## Data and licences
 
-Rides: Oslo, Bergen and Trondheim Bysykkel (NLOD 2.0), Helsinki Region Transport and City Bike Finland (CC BY 4.0), Tartu City Government (CC BY 3.0). Weather: [Open Meteo](https://open-meteo.com), CC BY 4.0. Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL; the files in `context/` stay under that licence. Typefaces: Finlandica and Schibsted Grotesk, SIL Open Font License.
+Rides: Oslo, Bergen and Trondheim Bysykkel (NLOD 2.0), Helsinki Region Transport and City Bike Finland (CC BY 4.0), Tartu City Government (CC BY-SA 3.0). Weather: [Open Meteo](https://open-meteo.com), CC BY 4.0. Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL; the files in `context/` stay under that licence. Typefaces: Finlandica and Schibsted Grotesk, SIL Open Font License.
 
 Photos: twelve photographers on Unsplash and ten on Wikimedia Commons, [every one with name and licence](site/photos/README.md).
 
-The code is under the MIT licence. It does not cover the photos.
+The code is under the MIT licence. It does not cover the photos, and what is made from the rides of Tartu keeps the licence of that data.

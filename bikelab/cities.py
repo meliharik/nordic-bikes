@@ -55,7 +55,7 @@ CITIES = {
         "Europe/Tallinn",
         (58.378, 26.729),
         (58.335, 26.655, 58.415, 26.805),
-        "Tartu City Government, CC BY 3.0",
+        "Tartu City Government, CC BY-SA 3.0",
         has_distance=True,
         has_gps=True,
     ),

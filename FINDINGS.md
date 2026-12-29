@@ -105,7 +105,7 @@ What to keep in mind: the forecasts are tested on autumn weeks in Norway and Fin
 
 ## Sources
 
-* Rides: Oslo, Bergen and Trondheim Bysykkel (NLOD 2.0), Helsinki Region Transport and City Bike Finland (CC BY 4.0), Tartu City Government (CC BY 3.0). Weather: Open Meteo, CC BY 4.0. Map data: OpenStreetMap contributors, ODbL.
+* Rides: Oslo, Bergen and Trondheim Bysykkel (NLOD 2.0), Helsinki Region Transport and City Bike Finland (CC BY 4.0), Tartu City Government (CC BY-SA 3.0). Weather: Open Meteo, CC BY 4.0. Map data: OpenStreetMap contributors, ODbL.
 * The two graph idea: Behroozi and Shabanpour, [Multilevel graph neural networks for bikeshare demand modeling using station and route features](https://doi.org/10.1038/s44333-026-00110-7), npj Sustainable Mobility and Transport 3, 41 (2026). The network in this project is my own small version, not a copy of theirs.
 
 ## All the numbers
