@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright
 ONLY = """header, .nums, .row, .credit { display: none !important }
 #open .panel { width: 560px !important; gap: 22px !important }
 #open h1 { font-size: 92px !important; max-width: 5.6em }
+#open h1.long { font-size: 78px !important; max-width: 7.4em }
 #open .panel > p { font-size: 27px !important; line-height: 1.35 !important; max-width: 17em !important }
 [data-doors] { padding-top: 44px !important } #open[data-doors] .panel { width: 1000px !important; gap: 10px !important }
 #open[data-doors] h1 { max-width: none; font-size: 76px !important } #open[data-doors] .panel > p { max-width: 40em !important; font-size: 25px !important }

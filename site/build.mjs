@@ -11,7 +11,7 @@ const HERE = import.meta.dirname,
   WEB = 'https://meliharik.github.io/';
 const SITES = {
   // which pages belong to a site, and the folder of each
-  hub: { hub: '' },
+  hub: { hub: '', thesis: 'thesis/' },
   norway: { norway: '', oslo: 'oslo/', bergen: 'bergen/', trondheim: 'trondheim/' },
   helsinki: { helsinki: '' },
   tartu: { tartu: '' },
@@ -21,13 +21,15 @@ const FONTS = [
   ['Schibsted Grotesk', 'schibsted-grotesk-latin-wght-normal.woff2', '400 900'],
 ];
 const TYPE = { '.webp': 'image/webp', '.woff2': 'font/woff2', '.csv': 'text/csv;charset=utf-8' };
-const UPDATED = '2026-12-29';
+const UPDATED = '2026-12-30';
+const COUNTER = ''; // the code of a GoatCounter account counts visits, without cookies. Without a code nothing is counted
 
 const file = f => path.join(HERE, f),
   text = f => fs.readFileSync(file(f), 'utf8'),
   json = f => JSON.parse(text(f));
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
-const PHOTOS = json('photos/photos.json');
+const PHOTOS = json('photos/photos.json'),
+  NEXT = json('pages/next.json'); // the last screen of every page: where to go from here
 
 /** What stands behind a drawing, by screen. A note for one page goes before the one for all. */
 const NOTES = new Map(
@@ -36,6 +38,9 @@ const NOTES = new Map(
   ),
 );
 const note = (scene, page) => NOTES.get(`${scene} ${page}`) || NOTES.get(`${scene} `);
+
+/** Two explanations of the same screen need a switch. */
+const VOICES = `<div class="voice" role="group" aria-label="Explanation"><button type="button" data-voice="plain" aria-pressed="true">In plain words</button><button type="button" data-voice="tech" aria-pressed="false">Technical</button></div>`;
 
 /** Every scene there is. A screen without a photo needs one with its name. */
 const SCENES = new Set(
@@ -123,7 +128,9 @@ function render(name, { url, style, code, canonical, where }) {
 
   // who took the photos. two photos of one person share a name
   const people = new Map();
-  for (const p of meta.photos.map(k => PHOTOS[k])) {
+  const others = NEXT.cities.filter(c => c.page !== name),
+    shown = new Set([...meta.photos, ...others.map(c => c.photo)]);
+  for (const p of [...shown].map(k => PHOTOS[k])) {
     const k = p.by + p.lic,
       q = people.get(k) || { ...p, urls: [] };
     if (!q.urls.includes(p.url)) q.urls.push(p.url);
@@ -132,16 +139,16 @@ function render(name, { url, style, code, canonical, where }) {
   const credit = [...people.values()]
     .map(
       p =>
-        `${p.urls.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">${i ? i + 1 : p.by}</a>`).join(' ')}, <a href="${p.licurl}" target="_blank" rel="noopener">${p.lic}</a>`,
+        `${p.urls.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">${i ? i + 1 : p.by}</a>`).join(' ')}, <a href="${p.licurl}" target="_blank" rel="noopener">${p.lic.replace(' licence', '')}</a>`,
     )
     .join('; ');
   const [year] = UPDATED.split('-');
   const fixed = {
     ...meta,
     updated: `${new Date(UPDATED).toLocaleString('en', { month: 'long' })} ${year}`,
+    which: others.length < NEXT.cities.length ? 'other cities' : 'cities',
     tables: `https://github.com/${meta.repo}/tree/main/docs/${where ?? ''}data`,
-    credits: `${meta.credits} Photos, cropped and darkened: ${credit}.`,
-    more: meta.more.map(([u, t]) => `<a href="${u}">${t}</a>`).join(''),
+    credits: `${meta.credits} Photos, cropped and darkened: ${credit}.${COUNTER && ' Visits are counted with GoatCounter, without cookies and without names.'}`,
   };
 
   /** Names in double braces become numbers. A name that does not exist stops everything. */
@@ -152,6 +159,11 @@ function render(name, { url, style, code, canonical, where }) {
         (_, k) =>
           `Photo by <a href="${PHOTOS[k].url}" target="_blank" rel="noopener">${PHOTOS[k].by}</a>, ${PHOTOS[k].lic}`,
       )
+      .replace(/\{\{(\w+)\.(\w+)\}\}/g, (_, page, k) => {
+        const v = json(`data/${page}.facts.json`)[k]; // a number of another page
+        if (v === undefined) throw new Error(`${name}: ${page} has no number called ${k}`);
+        return v;
+      })
       .replace(/\{\{(\w+)\}\}/g, (_, k) => {
         if (typeof fixed[k] === 'string') return fill(fixed[k]);
         if (!(k in facts)) throw new Error(`${name}: no number called ${k}`);
@@ -166,7 +178,7 @@ function render(name, { url, style, code, canonical, where }) {
       : `src="${big}" srcset="${url(`photos/${k}-s.webp`)} 1100w, ${big} ${PHOTOS[k].w}w" sizes="${sizes}"`;
   };
   const photos = meta.photos
-    .filter(k => !meta.doors || k === meta.starphoto)
+    .filter(k => !meta.doors?.some(d => d.photo === k))
     .map(
       (k, i) =>
         `<img data-id="${k}" alt="${esc(PHOTOS[k].alt)}" width="${PHOTOS[k].w}" height="${PHOTOS[k].h}" ${both(k, '(max-width: 860px) 190vw, 130vw')} fetchpriority="${i || meta.doors ? 'low' : 'high'}" decoding="async">`,
@@ -194,6 +206,7 @@ ${FONTS.map(([, f]) => `<link rel="preload" href="${url('fonts/' + f)}" as="font
   const has = f => fs.existsSync(file(`data/${name}/${f}.csv`)),
     noted = [];
   const main = words.replace(/<section id="(\w+)"[^]*?<\/section>/g, (section, id) => {
+    if (section.includes('<p class="tech">')) section = section.replace('<p class="plain">', `${VOICES}$&`);
     if (/^<section[^>]*(data-(photo|doors)|tall)/.test(section)) return section;
     if (!note(id, name) || !has(id)) throw new Error(`${name}: ${id} has no ${has(id) ? 'note' : 'table'}`);
     noted.push(id);
@@ -210,14 +223,29 @@ ${FONTS.map(([, f]) => `<link rel="preload" href="${url('fonts/' + f)}" as="font
     })
     .join('\n');
 
+  // the other cities, each with a photo and one thing worth a look
+  const cards = others.map(
+      c =>
+        `<a class="card" href="${c.href}"><img src="${url(`photos/${c.photo}-c.webp`)}" alt="${esc(PHOTOS[c.photo].alt)}" width="720" height="${Math.round((720 * PHOTOS[c.photo].h) / PHOTOS[c.photo].w)}" loading="lazy" decoding="async" style="object-position:${c.at}"><strong>${c.name}</strong><span>${c.line}</span></a>`,
+    ),
+    also = NEXT.also
+      .filter(c => c.page !== name && (!c.only || c.only.includes(name)))
+      .map(c => `<a href="${c.href}"><strong>${c.name}</strong><span>${c.line}</span></a>`);
+
+  const counter =
+    COUNTER && !one
+      ? `\n<script data-goatcounter="https://${COUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`
+      : '';
   const parts = {
+    cards: fill(cards.join('')),
+    also: fill(also.join('')),
     main: fill(main),
     notes: fill(notes),
     meta: fill(head),
     photos,
     doors: doors ? fill(doors) : '',
     style,
-    script: `<script type="application/json" id="data">${JSON.stringify(data).replaceAll('</', '<\\/')}</script>\n${code}`,
+    script: `<script type="application/json" id="data">${JSON.stringify(data).replaceAll('</', '<\\/')}</script>\n${code}${counter}`,
   };
   const html = fill(text('src/shell.html')).replace(/<!--(\w+)-->/g, (_, k) => parts[k]);
   console.log(`${name}: ${Math.round(html.length / 1000)} kB, ${Object.keys(facts).length - unused.size} numbers`);

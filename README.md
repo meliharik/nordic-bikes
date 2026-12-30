@@ -4,7 +4,7 @@
 
 41 million city bike rides in Oslo, Bergen, Trondheim, Helsinki and Tartu, cleaned the same way and asked the same questions. And one experiment for my master's thesis: does a model that knows the streets forecast bike demand better?
 
-**[Open the page](https://meliharik.github.io/nordic-bikes/)** or read [all findings with the numbers behind them](FINDINGS.md).
+**[Open the page](https://meliharik.github.io/nordic-bikes/)**, go straight to [the page about the thesis](https://meliharik.github.io/nordic-bikes/thesis/) in plain or technical words, or read [all findings with the numbers behind them](FINDINGS.md).
 
 | Project | Page | Rides |
 | --- | --- | ---: |
@@ -28,8 +28,10 @@ This repository holds what they share, and the comparison of all five cities.
 * **Four cities, one thermometer.** From 15 degrees down to 5, Oslo, Bergen, Trondheim and Helsinki each lose between 25 and 29 percent of their rides.
 * **A good year can be a dry one.** With the weather that is usual for its weeks, no year in Norway moves by more than 5 percent, but some stories change: Oslo's best year since 2022 loses its lead, and Trondheim's jump of 2024 shrinks from 33 to 24 percent.
 * **In every city the lane wins.** At the same distance, a route with cycling infrastructure all the way draws between 26 percent (Trondheim) and 102 percent (Helsinki) more rides than one without. In none of the five cities does the range touch zero.
-* **The past already knows the street.** For stands with a history, neither graph matters: they change the squared error by less than 0.4 percent in Oslo, Bergen, Trondheim and Helsinki, and hiding the street details by less than 0.1 percent. Streets decide where people ride, not how tomorrow differs from today.
+* **The past already knows the street.** For stands with a history the two graphs hardly matter. In Oslo, Bergen, Trondheim and Helsinki, in autumn and again in early summer, the graph of stands changes the squared error by −0.2 to +0.8 percent and the graph of routes by −0.2 to +0.2, where plus is better. Hiding the street details changes it by 0.01 percent at most. Streets decide where people ride, not how tomorrow differs from today.
 * **I tried to break that result.** I erased 20 percent of Bergen's rides by a rule that only streets explain. A network that has never seen a street found 85 percent of the rule on its own, with the street details it was 88. The clearest street effect in real rides, lanes in Helsinki's rain, would lower a forecast's error by 0.03 percent if it were known exactly.
+* **What the machine lives on.** One day ahead, how the last days went adds 0.4 (Bergen) to 21.3 points (Helsinki, where the season ends during the test) to the habit of a stand, and the weather 1.9 to 2.9. Offices, shops and schools nearby add next to nothing, because they have shaped the habit long ago.
+* **Where streets do help.** Cover up a stand and guess from its surroundings how busy it is. In Oslo its streets explain 3.7 points more of the differences, in Helsinki 0.6. In the other three cities it could be chance or worse.
 * **The best model for Tartu has never been there.** One month is too short to train on: no network trained in Tartu beats the plain habit of a stand. A network trained on the four other cities does. With 24 days of local rides to look at it explains 59 percent of the change, the habit 56, the network trained in Tartu 55.
 
 ## The two graph experiment
@@ -57,7 +59,7 @@ What is in the comparison:
 * **Two placebos**: the street details hidden, and the details of one route handed to another at random.
 * **A ceiling**: the best possible score if riders decide independently of each other.
 
-Everything is scored on the last five weeks of each city (the last week in Tartu), 1, 3, 6 and 24 hours ahead, and this table is the average of the four. The pages show the forecast made one day before, which is a little harder. Ranges come from drawing whole test days again and again.
+Everything is scored on the last five weeks of each city (the last week in Tartu), 1, 3, 6 and 24 hours ahead, and this table is the average of the four. The same contest on five weeks in early summer gives the same answer, [its table is in the findings](FINDINGS.md#the-same-contest-in-early-summer-explained-change). The pages show the forecast made one day before, which is a little harder. Ranges come from drawing whole test days again and again.
 
 ## The package
 
@@ -68,7 +70,7 @@ Everything is scored on the last five weeks of each city (the last week in Tartu
 | `describe`, `weather_model`, `flows`, `pipeline` | When, where and why: the standard set for every city |
 | `stories`, `crowds`, `eta`, `newcomers`, `extras` | Football nights, strikes, price rules, sudden crowds, ride times, stands without a past |
 | `destination` | Where is this bike going? |
-| `twograph`, `forecast` | How many bikes will leave each stand? One graph, two graphs, placebos, borrowing a city |
+| `twograph`, `forecast` | How many bikes will leave each stand? One graph, two graphs, placebos, two seasons, the worth of each input, borrowing a city |
 | `doubts` | Three attempts to break the result: a planted effect, a larger second graph, the worth of the real effect |
 | `exposure` | One real day of rides as lines for the moving map |
 | `run` | All of it, step by step |
@@ -86,10 +88,11 @@ python site/make/city.py trondheim --data data --context context --results resul
 cd site && npm ci && node build.mjs trondheim --one trondheim.html
 ```
 
-The comparison needs the results of all five cities (they are in `results/`) and four experiments that are not part of a city's own set:
+The comparison needs the results of all five cities (they are in `results/`) and five experiments that are not part of a city's own set:
 
 ```bash
 python -m bikelab.forecast transfer --data data --context context --out results
+python -m bikelab.forecast spring oslo bergen trondheim helsinki --data data --context context --out results
 python -m bikelab.doubts planted bergen --data data --context context --out results
 python -m bikelab.doubts reach trondheim --data data --context context --out results
 python -m bikelab.doubts worth helsinki --data data --context context --out results

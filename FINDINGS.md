@@ -37,7 +37,7 @@ Bergen commutes: a weekend day there has 47% of the rides of a workday. Oslo and
 
 ## The interesting part
 
-If lanes decide where people ride, a model that knows the lanes should forecast better. That is the question of my master's thesis at the University of Tartu. The idea goes back to [a paper from 2026](https://doi.org/10.1038/s44333-026-00110-7), which adds a second graph, one of routes, to the usual graph of stations. I built a small version of it and tried it on five cities.
+If lanes decide where people ride, a model that knows the lanes should forecast better. That is the question of my master's thesis at the University of Tartu. The idea goes back to [a paper from 2026](https://doi.org/10.1038/s44333-026-00110-7), which adds a second graph, one of routes, to the usual graph of stations. I built a small version of it and tried it on five cities. All of it is also [a page with charts](https://meliharik.github.io/nordic-bikes/thesis/), in plain words and in technical ones.
 
 ## Two graphs of the same city
 
@@ -68,7 +68,7 @@ I ran the same network with the street details hidden, and once more with the de
 
 That does not make streets useless. A stand that has been there for a year carries its lanes and hills inside its own numbers, so there is nothing left to tell. The streets speak where there is no history: when someone chooses between two destinations, when a stand is new, and a little when it rains.
 
-Even there the effect is small. For new stands it is clear only in Oslo, where lanes and traffic add 2.6 points. In steady rain it is clear only in Helsinki.
+Even there the effect is small. For new stands lanes and traffic explain more of the differences, in points: 3.7 in Oslo and 0.6 in Helsinki. In the small network of Trondheim they mislead, elsewhere it could be chance. In steady rain it is clear only in Helsinki.
 
 ## I tried to prove myself wrong
 
@@ -79,6 +79,16 @@ I went through the rides of Bergen and erased 20% of them: in rain, a ride vanis
 It holds the 600 busiest routes of a city. In Trondheim they carry 43% of the rides, in Oslo only 11%. So I gave Trondheim 2,400 routes, enough for 85% of its rides. The gain moved from 0.1% to 0.2%, and chance alone could still make it.
 
 The clearest street effect in all rides is small: in Helsinki's steady rain, stands with more lanes around keep 2.7% more riders per step. A forecast that knew this exactly would lower its squared error by 0.03%, at the upper end of the likely range by 0.07%.
+
+## The same answer in early summer
+
+One season can be luck, so I held the same contest again in early summer, on five weeks until the middle of June. The networks were trained from the beginning on the months before. Learning adds 5 to 9 points to the habit there. The graphs move the squared error by −0.2 to +0.8%, where plus is better, and the street details by less than 0.1%. The answer is the same.
+
+## What the machine lives on
+
+If it is not the streets, what is it? I trained the network without a graph again and again, and let it look at one thing more each time. One day ahead the last hours and days add 0.4 to 21.3 points to what the habit explains in the four big cities, the calendar 0.0 to 0.6, the weather 1.9 to 2.9 and the surroundings of a stand −0.2 to 0.3. Offices, shops and schools have shaped the habit of a stand long ago, so there is nothing left for them to tell.
+
+In Tartu every new piece makes the forecast worse, from 56% down to 48%. In the weeks for learning it was never warmer than 22 degrees, and the test had days of 28 and 30. Three weeks are too short to learn what weather or a calendar does.
 
 ## The best model for Tartu has never been there
 
@@ -101,7 +111,7 @@ Only Tartu has published GPS tracks. In the other cities a path on the map is th
 
 The code, the data notes and every number on these pages are [on GitHub](https://github.com/meliharik/nordic-bikes).
 
-What to keep in mind: the forecasts are tested on autumn weeks in Norway and Finland and on one July week in Tartu. The networks are small and were trained on a laptop sized machine. Larger ones may squeeze out more. The street features are built from map tags, and a missing tag looks like a missing lane.
+What to keep in mind: the forecasts are tested on five weeks in autumn and five in early summer in Norway and Finland, and on one July week in Tartu. The networks are small and were trained on a laptop sized machine. Larger ones may squeeze out more. The street features are built from map tags, and a missing tag looks like a missing lane.
 
 ## Sources
 
@@ -389,18 +399,56 @@ Reduction of the squared error, with the 95 percent range from drawing whole tes
 | station and route graph, against boosted trees | −0.87% (−1.64% to −0.14%) | +0.26% (−0.20% to +0.72%) | +0.44% (−0.11% to +0.99%) | +0.16% (−0.47% to +0.82%) | +5.20% (−5.61% to +16.41%) |
 | boosted trees, against usual level | +13.34% (+7.81% to +19.75%) | +6.16% (+3.30% to +9.53%) | +5.67% (+3.74% to +7.84%) | +39.63% (+32.10% to +47.03%) | −7.87% (−17.16% to +0.32%) |
 
+### The same contest in early summer: explained change
+
+Five weeks until the middle of June, Oslo until 2026-06-14, Bergen until 2026-06-14, Trondheim until 2026-06-14, Helsinki until 2025-06-15.
+
+|  | Oslo | Bergen | Trondheim | Helsinki |
+| --- | ---: | ---: | ---: | ---: |
+| same hour last week | −17.0% | −31.8% | −62.9% | 38.1% |
+| usual level | 33.0% | 29.9% | 14.3% | 57.2% |
+| usual level, scaled by the last day | 34.9% | 28.7% | 14.8% | 60.6% |
+| boosted trees | 41.3% | 35.3% | 20.6% | 66.2% |
+| network, no graph | 41.7% | 35.1% | 20.9% | 66.3% |
+| station graph | 41.7% | 35.4% | 21.3% | 66.6% |
+| station and route graph | 41.8% | 35.3% | 21.2% | 66.6% |
+| two graphs, streets hidden | 41.8% | 35.3% | 21.2% | 66.6% |
+| ceiling | 59.2% | 47.7% | 45.0% | 80.2% |
+
+Reduction of the squared error in early summer, with the 95 percent range from drawing whole test days again:
+
+|  | Oslo | Bergen | Trondheim | Helsinki |
+| --- | ---: | ---: | ---: | ---: |
+| station graph, against network, no graph | 0.00% (−0.47% to +0.44%) | +0.49% (+0.20% to +0.78%) | +0.52% (+0.20% to +0.84%) | +0.85% (−0.16% to +1.77%) |
+| station and route graph, against station graph | +0.18% (+0.06% to +0.30%) | −0.11% (−0.31% to +0.07%) | −0.15% (−0.37% to +0.04%) | +0.03% (−0.24% to +0.29%) |
+| station and route graph, against network, no graph | +0.18% (−0.27% to +0.59%) | +0.38% (+0.06% to +0.66%) | +0.36% (+0.01% to +0.71%) | +0.88% (+0.05% to +1.62%) |
+| station and route graph, against two graphs, streets hidden | 0.00% (0.00% to 0.00%) | +0.01% (0.00% to +0.01%) | 0.00% (−0.01% to +0.02%) | −0.01% (−0.03% to 0.00%) |
+| station and route graph, against boosted trees | +0.85% (−0.26% to +1.85%) | +0.12% (−0.46% to +0.68%) | +0.82% (+0.14% to +1.58%) | +1.14% (−1.29% to +2.96%) |
+| boosted trees, against usual level | +12.32% (+8.89% to +15.70%) | +7.66% (+3.90% to +12.56%) | +7.35% (+5.17% to +9.69%) | +20.96% (+17.04% to +24.82%) |
+
+### What each piece of knowledge adds, one day ahead
+
+Points of explained change on top of the line before. In brackets the 95 percent range of the squared error that it removes.
+
+|  | Oslo | Bergen | Trondheim | Helsinki | Tartu |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| the habit alone explains | 37.5% | 32.0% | 27.3% | 38.2% | 56.3% |
+| the last hours and days | +3.7 (+3.1% to +9.1%) | +0.4 (−2.5% to +3.7%) | +0.6 (−1.1% to +2.6%) | +21.3 (+28.6% to +39.6%) | −1.6 (−13.0% to +3.3%) |
+| the calendar | +0.6 (+0.4% to +1.6%) | 0.0 (−0.6% to +0.5%) | +0.2 (−0.7% to +1.3%) | +0.5 (+0.6% to +1.9%) | −0.8 (−6.0% to +2.2%) |
+| the weather | +2.9 (+1.7% to +9.8%) | +2.9 (+2.3% to +6.6%) | +1.9 (+1.2% to +4.3%) | +1.9 (+1.2% to +9.6%) | −4.5 (−23.2% to +1.9%) |
+| what is around | 0.0 (−0.4% to +0.5%) | −0.2 (−0.5% to 0.0%) | +0.3 (0.0% to +0.8%) | 0.0 (−0.2% to +0.1%) | −0.9 (−7.2% to +3.8%) |
+
 ### How well can a stand without a past be guessed?
 
 Explained difference between stands the model has never seen, as one kind of knowledge after another is added.
 
 |  | Oslo | Bergen | Trondheim | Helsinki | Tartu |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| place in the city | 22.3% | 28.3% | 15.3% | 61.4% | 17.8% |
-| what is around | 33.3% | 42.2% | 20.4% | 75.4% | 32.6% |
-| how busy the neighbours are | 34.9% | 19.6% | 13.2% | 75.2% | 29.8% |
-| the streets | 37.5% | 21.3% | 10.4% | 75.6% | 30.5% |
-| the streets, shuffled | 34.5% | 20.2% | 13.0% | 75.0% | 29.7% |
-| added by the streets, points | +2.6 (+0.4 to +4.9) | +1.3 (−0.4 to +3.0) | −2.6 (−4.3 to −1.1) | +0.3 (−0.1 to +0.8) | +0.6 (−1.0 to +2.2) |
+| place in the city | 22.5% | 28.6% | 16.0% | 61.5% | 18.5% |
+| what is around | 34.0% | 43.1% | 22.3% | 75.6% | 33.9% |
+| the streets | 37.6% | 43.6% | 19.3% | 76.2% | 34.9% |
+| the streets, shuffled | 33.3% | 42.8% | 21.4% | 75.4% | 34.4% |
+| added by the streets, points | +3.7 (+1.0 to +6.4) | +0.5 (−2.4 to +3.4) | −3.0 (−5.9 to −0.4) | +0.6 (0.0 to +1.1) | +1.1 (−1.2 to +3.3) |
 
 ### Tartu with a borrowed network
 

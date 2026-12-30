@@ -12,6 +12,7 @@ from pathlib import Path
 
 import citymap
 import closer
+import machine
 import numpy as np
 import pandas as pd
 from pack import DATA, DAYS, MONTHS, day_long, day_short, drawn, hour_text, likely, read, rounded, tidy, whole, write
@@ -316,6 +317,15 @@ def destinations(c, D, F):
     D["dest"] = pick
 
 
+def learned(c, D, F):
+    """Kinds of stands, what each piece of knowledge adds, and the two graphs of the thesis."""
+    r = c.result(f"forecast_{c.key}")
+    machine.kinds(c.study, D, F)
+    machine.looks(c.result(f"knowledge_{c.key}"), r["ceiling"], D, F)
+    machine.two_graphs(c.result(f"graphs_{c.key}"), CITIES[c.key].center, D)
+    machine.streets_or_not(r, F)
+
+
 def forecast(c, D, F):
     r = c.result(f"forecast_{c.key}")
     F.update(ceiling=whole(r["ceiling"] * 100), ceilingraw=round(r["ceiling"] * 100, 1))
@@ -479,6 +489,9 @@ def tables(c, D):
             [[v["name"], *(round(v[k], 1) for k in ("effect", "lo", "hi"))] for v in c.study["demand"]["features"]],
         ),
         "holidays": (["day", "years", "change_percent"], tidy(D["holidays"])),
+        "kinds": machine.kinds_table(D, s),
+        "looks": machine.looks_table(c.result(f"knowledge_{c.key}")),
+        "graphs": machine.graphs_table(c.result(f"graphs_{c.key}")),
     }
     hourly = lambda q: [[h, *(q[k][h] for k in q)] for h in range(24)]
     if "rail" in D:
@@ -603,7 +616,7 @@ def helsinki(c, D, F):
 
 
 PARTS = [days, months, years, hours, rides, stands, pairs, hills, weather, change, destinations, forecast, one_day]
-PARTS += [normal, week, lookup, drivers, holidays]
+PARTS += [normal, week, lookup, drivers, holidays, learned]
 
 
 def page(key, data, context, results):

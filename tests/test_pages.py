@@ -5,10 +5,13 @@ from pathlib import Path
 
 import citymap
 import closer
+import machine
 import numpy as np
 import pandas as pd
 from pack import drawn, likely, pack, pack_line, tidy
 from shapely.geometry import LineString, box
+
+from bikelab import twograph as G
 
 
 SITE = Path(__file__).parent.parent / "site"
@@ -98,3 +101,35 @@ def test_a_label_rounds_like_the_text_beside_it():
     # 5.4698 is 5 in the text. With one decimal it would be 5.5, and the label under the bar would say 6
     assert drawn(5.4698) == 5.47 and drawn([5.4698, 1]) == [5.47, 1.0]
     assert tidy([["Oslo", 2018, 5.4698]]) == [["Oslo", 2018, 5.5]]
+
+
+def test_a_number_without_change_has_no_sign():
+    assert [machine.sign(v) for v in (0.04, -0.04, 0.26, -1)] == ["0.0", "0.0", "+0.3", "−1.0"]
+    assert machine.signed(-0.113, 0.043, 2) == "−0.11 to +0.04"
+
+
+def test_streets_for_the_wrong_routes_are_scored_against_none():
+    # hidden streets make an error of 100, the real ones 90, those of other routes 95
+    gain = [
+        {"better": machine.TWO_GRAPHS, "worse": machine.HIDDEN, "squared": [10, 0, 0]},
+        {"better": machine.TWO_GRAPHS, "worse": machine.SHUFFLED, "squared": [100 * (1 - 90 / 95), 0, 0]},
+    ]
+    assert round(machine.shuffled({"gain": gain}), 6) == 5
+
+
+def test_the_network_sees_what_its_table_lists():
+    n = {(who, kind): len(some) for who, kind, some in machine.INPUTS}
+    assert n["stand", "past"] == G.N_INPUT and n["stand", "hour"] == 15 + len(G.HORIZONS)
+    assert n["stand", "surroundings"] == len(G.STATIC) and n["route", "way"] + n["route", "street"] == 8
+
+
+def test_every_technical_text_has_one_in_plain_words():
+    for page in (SITE / "pages").glob("*.html"):
+        for section in page.read_text().split("<section ")[1:]:
+            assert section.count('<p class="plain">') == section.count('<p class="tech">') <= 1, section[:40]
+
+
+def test_the_last_screen_knows_every_page():
+    cards = json.loads((SITE / "pages/next.json").read_text())
+    known = {c["page"] for c in cards["cities"] + cards["also"]}
+    assert known == {p.stem for p in (SITE / "pages").glob("*.html")} - {"notes"}

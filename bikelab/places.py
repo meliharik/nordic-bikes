@@ -201,6 +201,7 @@ def station_profiles(trips, n_stations, min_trips=400):
 
 
 def station_types(trips, n_stations, k=5, seed=0, min_trips=400):
+    """Stations sorted by their hours alone, into k groups."""
     from sklearn.cluster import KMeans
     from sklearn.metrics import silhouette_score
 
@@ -232,3 +233,21 @@ def station_types(trips, n_stations, k=5, seed=0, min_trips=400):
             }
         )
     return lab, groups, scores
+
+
+def halves_agree(trips, n_stations, min_trips=400, seeds=3):
+    """Do two halves of the weeks sort the stations the same way, into 2 to 6 groups?
+
+    The adjusted Rand index: 1 means exactly the same groups, 0 no better than chance.
+    """
+    from sklearn.cluster import KMeans
+    from sklearn.metrics import adjusted_rand_score
+
+    ok = station_profiles(trips, n_stations, min_trips)[1]
+    odd = (trips["t"].to_numpy("int64") // (7 * 86400)) % 2 == 1
+    half = [np.sqrt(station_profiles(trips[q], n_stations, 1)[0][ok]) for q in (odd, ~odd)]
+    sort = lambda X, k: [KMeans(k, n_init=20, random_state=s).fit_predict(X) for s in range(seeds)]
+    return {
+        k: float(np.mean([adjusted_rand_score(a, b) for a in sort(half[0], k) for b in sort(half[1], k)]))
+        for k in range(2, 7)
+    }

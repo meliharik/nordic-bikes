@@ -11,7 +11,7 @@ import argparse
 import subprocess
 import sys
 
-STEPS = ["prepare", "pipeline", "extras", "exposure", "crowds", "destination", "graphs", "forecast"]
+STEPS = ["prepare", "pipeline", "extras", "exposure", "crowds", "destination", "graphs", "forecast", "knowledge"]
 
 
 def command(step, city, a):
@@ -19,10 +19,8 @@ def command(step, city, a):
     where = ["--data", a.data, "--context", a.context]
     if step == "prepare":
         return base + ["bikelab.prepare", city] + where
-    if step == "forecast":
-        return base + ["bikelab.forecast", "ladder", city] + where + ["--out", a.out]
-    if step == "graphs":  # only to draw them
-        return base + ["bikelab.forecast", "graphs", city] + where + ["--out", a.out] if city == "tartu" else None
+    if step in ("forecast", "graphs", "knowledge"):  # the contest, the two graphs to draw, what each input is worth
+        return base + ["bikelab.forecast", step.replace("forecast", "ladder"), city] + where + ["--out", a.out]
     if (step == "crowds" and city != "helsinki") or (step == "exposure" and city == "tartu"):
         return None
     return base + [f"bikelab.{step}", city] + where + ["--out", a.out]

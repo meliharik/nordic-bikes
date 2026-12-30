@@ -75,6 +75,22 @@ def strike(trips, km, ctx, key, silent):
     return {**out, "week": W.on_dates(f, W.fit(f), q["week"])}
 
 
+def without_a_past(key, r, st, routes, ctx):
+    """How well can a stand be guessed that the model has never seen, and do its streets help?"""
+    n = len(st)
+    dep, arr = np.bincount(r["o"], minlength=n), np.bincount(r["d"], minlength=n)
+    days = r.groupby("o")["day"].nunique().reindex(range(n)).fillna(0).to_numpy()
+    st["per_day"] = (dep + arr) / 2 / np.maximum(1, days)
+    st["active"] = days >= min(60, 0.3 * r["day"].nunique())
+    center = np.average(np.column_stack([st["lat"], st["lon"]]), axis=0, weights=dep + 1e-9)
+    feats = P.station_features(st, ctx, key)
+    feats["center"], feats["elev"] = haversine(st["lat"], st["lon"], *center), st["elev"]
+    sm = S.load_streets(ctx, key)
+    node = cKDTree(sm.xy).query(np.column_stack(to_xy(st["lat"], st["lon"], *CITIES[key].center)))[1]
+    ok, f, y = N.table(st, feats, routes, sm, node)
+    return ok, f, N.value_of_streets(f, y)
+
+
 def run(key, data, ctx, log=print):
     t0 = time.time()
     say = lambda s: log(f"  {key}: {s} ({time.time() - t0:.0f} s)")
@@ -106,17 +122,7 @@ def run(key, data, ctx, log=print):
         out["kinds"] = bike_kinds(r, routes, st)
     say("ride times")
 
-    dep, arr = np.bincount(r["o"], minlength=n), np.bincount(r["d"], minlength=n)
-    days = r.groupby("o")["day"].nunique().reindex(range(n)).fillna(0).to_numpy()
-    st["per_day"] = (dep + arr) / 2 / np.maximum(1, days)
-    st["active"] = days >= min(60, 0.3 * r["day"].nunique())
-    center = np.average(np.column_stack([st["lat"], st["lon"]]), axis=0, weights=dep + 1e-9)
-    feats = P.station_features(st, ctx, key)
-    feats["center"], feats["elev"] = haversine(st["lat"], st["lon"], *center), st["elev"]
-    sm = S.load_streets(ctx, key)
-    node = cKDTree(sm.xy).query(np.column_stack(to_xy(st["lat"], st["lon"], *CITIES[key].center)))[1]
-    ok, f, M, y = N.table(st, feats, routes, sm, node)
-    out["newcomer"] = N.value_of_streets(ok, f, M, y)
+    ok, f, out["newcomer"] = without_a_past(key, r, st, routes, ctx)
     say("stands without a past")
     if key != "tartu":
         out["rain_streets"] = N.rain_and_streets(G.Batches(F.panel(key, data, ctx)), f, ok)

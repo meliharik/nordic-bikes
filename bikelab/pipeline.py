@@ -101,12 +101,17 @@ def run(key, data, ctx, log=print):
     s = st[ok].assign(ratio=surprise)
     out["demand"]["over"] = s.nlargest(8, "ratio")[["name", "sid", "per_day", "ratio"]].to_dict("records")
     out["demand"]["under"] = s.nsmallest(8, "ratio")[["name", "sid", "per_day", "ratio"]].to_dict("records")
-    lab, groups, sil = P.station_types(r, n, min_trips=min(400, 0.002 * len(r)))
-    for g in groups:
-        mm = lab == g["id"]
-        g["around"] = {c: float(feats.loc[mm, c].mean()) for c in feats.columns}
-        g["examples"] = st[mm].nlargest(5, "per_day")["name"].tolist()
+    few = min(400, 0.002 * len(r))
+    # five groups show the details of a city. three are the most that two halves of the weeks agree on in every city
+    lab, groups, sil = P.station_types(r, n, min_trips=few)
+    st["kind"], three, _ = P.station_types(r, n, k=3, min_trips=few)
+    for some, of in ((groups, lab), (three, st["kind"])):
+        for g in some:
+            mm = of == g["id"]
+            g["around"] = {c: float(feats.loc[mm, c].mean()) for c in feats.columns}
+            g["examples"] = st[mm].nlargest(5, "per_day")["name"].tolist()
     out["types"] = {"groups": groups, "silhouette": sil}
+    out["kinds"] = {"groups": three, "silhouette": sil, "halves_agree": P.halves_agree(r, n, few)}
     step("stations")
 
     Tm = F.od_matrix(r, n)
@@ -192,6 +197,7 @@ def run(key, data, ctx, log=print):
             "active": bool(q["active"]),
             "per_day": round(float(q["per_day"]), 2),
             "type": int(q["type"]),
+            "kind": int(q["kind"]),
             "community": int(q["community"]),
             "net": round(float(q["net"]), 2),
             "round": round(float(rt[i]), 1),

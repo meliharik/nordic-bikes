@@ -13,16 +13,6 @@
   "oslo_cross",
   "oslo_row"
  ],
- "more": [
-  [
-   "https://meliharik.github.io/norway-bike-analysis/",
-   "Norway"
-  ],
-  [
-   "https://meliharik.github.io/nordic-bikes/",
-   "Other cities"
-  ]
- ],
  "credits": "Rides: open data of Oslo Bysykkel. Map: OpenStreetMap contributors. Weather: Open Meteo.",
  "dataset": "Oslo city bike statistics, 2019 to 2026",
  "licence": [
@@ -266,14 +256,23 @@
   <section id="guess" data-part="The machine" data-photo="oslo_cross" data-way="streets">
     <div class="panel">
       <h2>Can a machine guess where a bike goes?</h2>
-      <p>I asked it two things: at which stand a ride will end, and how many bikes will leave tomorrow. It learned from older rides and was tested on September and October 2026.</p>
+      <p>This chapter belongs to my master's thesis. I asked the machine at which stand a ride will end, how many bikes will leave tomorrow, and if it helps to know the streets. It learned from older rides and was tested on September and October 2026.</p>
     </div>
     <p class="credit">Grønland in Oslo, in the evening sun. {{by:oslo_cross}}</p>
+  </section>
+  <section id="kinds" data-part="The machine">
+    <div class="panel">
+      <h2>The clock tells homes from offices</h2>
+      <p class="plain">Nobody told the machine what is near a stand. It saw only at what hours bikes leave and arrive, and sorted {{kindstands}} stands into {{kinds}} kinds. I gave them their names afterwards. A check: around the stands called homes there are {{homesmore}} times as many homes as around the offices.</p>
+      <p class="tech">K means on the square roots of 72 shares for each stand: departures and arrivals by hour on workdays, departures by hour on weekends. Three is the largest number of groups on which two halves of the weeks agree in all five cities, here with an adjusted Rand index of {{kindsagree}}. The borders are soft, the silhouette is {{kindsborder}}.</p>
+      <dl id="kindlist"></dl>
+    </div>
   </section>
   <section id="dest" data-part="The machine">
     <div class="panel">
       <h2>It names the right stand in {{dest1}} of 100 rides</h2>
-      <p>That sounds poor, but there are {{choices}} stands to choose from. It knows the habits of every stand, the hour and the weather. Violet is its guess, a white ring is what riders really did.</p>
+      <p class="plain">That sounds poor, but there are {{choices}} stands to choose from. It knows the habits of every stand, the hour and the weather. Violet is its guess, a white ring is what riders really did.</p>
+      <p class="tech">Two models mixed. One is a table of habits by stand and part of the week, in which recent days count more. The other is a small neural network with a learned vector for every start, every end and every hour, and the weather. Trained on {{desttrain}} rides, tested on {{desttest}} later ones. The score is top 1 and top 5 accuracy.</p>
       <div class="bars" style="--max:{{dest5raw}}">
         <h3>Right stand named on the first try, of 100 rides</h3>
         <dl><div class="it" style="--v:{{dest1raw}}"><dt>The machine</dt><dd>{{dest1}}</dd></div><div class="ref" style="--v:{{luck1raw}}"><dt>Blind luck</dt><dd>{{luck1}}</dd></div></dl>
@@ -285,11 +284,34 @@
   <section id="tomorrow" data-part="The machine">
     <div class="panel">
       <h2>Tomorrow is {{machine}}% predictable</h2>
-      <p>How many bikes will leave each stand in each hour? Mostly one or none, and that is chance. No forecast can pass {{ceiling}}%. Forecasts like this are the topic of my thesis.</p>
+      <p class="plain">How many bikes will leave each stand in each hour? Mostly one or none, and that is chance. No forecast can pass {{ceiling}}%.</p>
+      <p class="tech">Departures per stand and hour, forecast 24 hours ahead for {{fcstands}} stands. The network learned from {{fcfrom}} on, and the last 35 days until {{fcto}} are the exam. The score is R² over all stands and open hours. The best possible is one minus mean over variance: what is left when riders decide on their own, like throws of dice.</p>
       <div class="bars" style="--max:{{ceilingraw}}">
         <h3>Ups and downs explained</h3>
         <dl><div class="ref" style="--v:{{ceilingraw}}"><dt>The best possible</dt><dd>{{ceiling}}%</dd></div><div class="it" style="--v:{{machineraw}}"><dt>The machine</dt><dd>{{machine}}%</dd></div><div class="ref" style="--v:{{adjustedraw}}"><dt>The usual day, adjusted to yesterday</dt><dd>{{adjusted}}%</dd></div><div class="ref" style="--v:{{usualraw}}"><dt>The usual day</dt><dd>{{usual}}%</dd></div></dl>
       </div>
+    </div>
+  </section>
+  <section id="looks" data-part="The machine">
+    <div class="panel">
+      <h2>It lives on yesterday and the weather</h2>
+      <p class="plain">The habit of each stand explains {{look_habit}}%. Then I let the machine look at one thing more at a time. How the last days went brings {{look_hours}} points, the weather {{look_weather}}. What lies around a stand brings nothing new, because shops, schools and offices have shaped its habit long ago.</p>
+      <p class="tech">The network without a graph, trained four times from the beginning with more inputs each time, three random starts each. R² one day ahead rises from {{look_habit}}% to {{look_end}}%. The steps are nested, so a later one shows only what the earlier ones do not carry.</p>
+      <dl class="nums">
+        <div><dt>of the way from the habit to the best possible</dt><dd>{{look_closed}}%</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="graphs" data-part="The machine">
+    <div class="panel">
+      <h2>Does it help to know the streets?</h2>
+      <p class="plain">This is the question of my thesis. One graph joins stands that trade bikes, the other joins routes that share streets, and every route knows its climb, its lanes and its traffic. With the streets or without them, the forecast is the same. The past of a stand has its streets inside already.</p>
+      <p class="tech">A graph of stands with four relations, and a graph of the {{routes}} busiest routes, which carry {{coverage}}% of the rides between two stands. The second graph changes the squared error by {{secondgain}}%, likely {{secondgainrange}}, the street details alone by {{streetgain}}%, likely {{streetgainrange}}. Plus is better.</p>
+      <div class="bars" style="--max:{{machineraw}}">
+        <h3>Ups and downs explained</h3>
+        <dl><div class="it" style="--v:{{machineraw}}"><dt>With the streets</dt><dd>{{machine}}%</dd></div><div class="it" style="--v:{{blindfoldraw}}"><dt>With the streets hidden</dt><dd>{{blindfold}}%</dd></div><div class="ref" style="--v:{{nographraw}}"><dt>Without any graph</dt><dd>{{nograph}}%</dd></div></dl>
+      </div>
+      <p class="links"><a href="https://meliharik.github.io/nordic-bikes/thesis/">The whole experiment, in five cities</a></p>
     </div>
   </section>
   <section id="numbers" class="tall" data-part="All numbers">
@@ -349,6 +371,7 @@
           <div><dt>Blind luck, first try</dt><dd>{{luck1}}%</dd></div>
           <div><dt>Better than luck</dt><dd>{{times}} times</dd></div>
           <div><dt>Tomorrow explained</dt><dd>{{machine}}%</dd></div>
+          <div><dt>The same without the streets</dt><dd>{{blindfold}}%</dd></div>
           <div><dt>The usual day explains</dt><dd>{{usual}}%</dd></div>
           <div><dt>Adjusted to yesterday</dt><dd>{{adjusted}}%</dd></div>
           <div><dt>The most that is possible</dt><dd>{{ceiling}}%</dd></div>

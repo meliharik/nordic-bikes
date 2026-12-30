@@ -172,7 +172,8 @@
     <div class="words">
       <h2>Tell me your hours and I tell you what you are</h2>
       <p>Nobody told the computer what is near a stand. It only saw when bikes leave and when they arrive, and sorted {{ h.types.groups|sum(attribute="stations") }} stands into five groups. One of them is made of late nights: in Kallio and its neighbours {{ (h.types.groups|selectattr("label", "equalto", "Late nights in Kallio and around")|first).late_share|size }} of the rides start between nine in the evening and five in the morning.</p>
-      {% call why("How the groups were made") %}<p>K means on the square root of each station's hourly shares: departures and arrivals on workdays, departures on weekends. Five groups were set by hand. The names are mine, given after looking at the map.</p>{% endcall %}
+      {% call why("How the groups were made") %}<p>K means on the square root of each station's hourly shares: departures and arrivals on workdays, departures on weekends. Five groups were set by hand. The names are mine, given after looking at the map.</p>
+      <p>The page shows three kinds instead of five. Three is the largest number on which two halves of the weeks agree in all five cities, five shows more of the details.</p>{% endcall %}
     </div>
     <figure>
       <div class="map" id="typemap"></div>

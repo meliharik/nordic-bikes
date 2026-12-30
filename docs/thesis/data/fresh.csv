@@ -1,0 +1,6 @@
+city,stands,place_percent,surroundings_percent,streets_percent,streets_shuffled_percent,streets_add_points,likely_from,likely_to
+Tartu,68,18.5,33.9,34.9,34.4,1.1,-1.2,3.3
+Helsinki,454,61.5,75.6,76.2,75.4,0.6,0.0,1.1
+Oslo,271,22.5,34.0,37.6,33.3,3.7,1.0,6.4
+Bergen,120,28.6,43.1,43.6,42.8,0.5,-2.4,3.4
+Trondheim,75,16.0,22.3,19.3,21.4,-3.0,-5.9,-0.4

@@ -399,17 +399,124 @@
 
 <!-- graphs | bikelab/twograph.py -->
 <h3>What it shows</h3>
-<p>The two graphs on which the network computes. First the stands, each joined with those it trades the most bikes with. Then the routes between stands, joined when they share streets.</p>
+<p>The two graphs on which the network computes. First the stands, each joined with those it trades the most bikes with. Then the busiest routes between stands, joined when they share streets.</p>
 <h3>How it was measured</h3>
-<p>The first graph is counted from the rides of the training weeks. The second comes from the likely ways through the streets, and each route knows its length, climb, cycle lanes and traffic.</p>
-
-<!-- gain | bikelab/twograph.py -->
-<h3>What it shows</h3>
-<p>By how much the squared error of the forecast falls when the network also sees the graph of the routes.</p>
-<h3>How it was measured</h3>
-<p>The same network with one graph and with two, three times each from another random start, on the same test weeks.</p>
+<p>The first graph is counted from the rides of the weeks for learning. The second comes from the likely ways through the streets, and each route knows its length, climb, cycle lanes and traffic. The network uses the {{routes}} busiest routes, which carry {{coverage}}% of the rides between two stands. The map draws 260 of them.</p>
+<p>To see what the streets are worth, the same network was trained once with their details and once with these details hidden, three times each. The difference in squared error is {{streetgain}}%, likely {{streetgainrange}}, where plus means that the streets help.</p>
 <h3>Good to know</h3>
-<p>A result of almost zero is a result too. To make sure that the test could find an effect at all, I erased rides by a rule that only streets explain. The network with the streets found {{found}}% of the rule, the one without them {{foundblind}}%.</p>
+<p>A result of almost zero is a result too. The <a href="https://meliharik.github.io/nordic-bikes/thesis/">page about the thesis</a> tests whether the exam could have found an effect at all. The table has the routes on the map with what each one knows.</p>
+
+<!-- graphs thesis | bikelab/twograph.py -->
+<h3>What it shows</h3>
+<p>The two graphs on which the network computes, drawn on the map of Tartu. First the stands, each joined with those it trades the most bikes with. Then the busiest routes between stands, joined when they share streets.</p>
+<h3>How it was measured</h3>
+<p>The first graph is counted from the rides of the weeks for learning. The second comes from the likely ways through the streets, and each route knows its length, climb, cycle lanes and traffic.</p>
+<h3>Good to know</h3>
+<p>The network uses 600 routes in every city, the map draws 260 of them. The table has these with what each one knows.</p>
+
+<!-- kinds | bikelab/places.py -->
+<h3>What it shows</h3>
+<p>Every stand in the colour of its kind. The small charts are the hours at which bikes leave the stands of this kind on a workday, from five in the morning until four at night.</p>
+<h3>How it was measured</h3>
+<p>For each stand I counted which share of its rides begins and ends in each hour. A method called K means puts stands with similar hours together. It knows nothing else about them. The names are mine, given after a look at the map and at what lies around.</p>
+<p>Why three? I sorted the stands twice, once with every second week and once with the other weeks. Three is the largest number of kinds on which the two halves agree in all five cities.</p>
+<h3>Good to know</h3>
+<p>The borders are soft, and a stand in between could belong to either side. Stands with few rides are left out.</p>
+
+<!-- kinds tartu | bikelab/places.py -->
+<h3>What it shows</h3>
+<p>Every stand in the colour of its kind. The small charts are the hours at which bikes leave the stands of this kind on a workday, from five in the morning until four at night.</p>
+<h3>How it was measured</h3>
+<p>For each stand I counted which share of its rides begins and ends in each hour. A method called K means puts stands with similar hours together. It knows nothing else about them. The names are mine, given after a look at the map.</p>
+<p>Why three? I sorted the stands twice, once with every second week and once with the other weeks. Three is the largest number of kinds on which the two halves agree in all five cities.</p>
+<h3>Good to know</h3>
+<p>One month is little for this, and the borders are soft. The stand of the concert is a kind of its own and is left out.</p>
+
+<!-- looks | bikelab/forecast.py -->
+<h3>What it shows</h3>
+<p>The white line is what the habit of each stand explains alone. Every column is one more piece of knowledge, and it begins where the one before it ended. The dashed line is the most that any forecast could explain.</p>
+<h3>How it was measured</h3>
+<p>The same network, without a graph, was trained from the beginning for every step, three times each, on the same weeks and with the same exam. It forecasts the bikes that leave each stand in each hour, one day before.</p>
+<h3>Good to know</h3>
+<p>The order matters: a later piece can only add what the earlier ones do not tell already. The weather is the real one of that hour, so with a weather forecast its column would be a little shorter. The table also has the average of forecasts made 1, 3, 6 and 24 hours before, and the likely range of each step.</p>
+
+<!-- looks tartu | bikelab/forecast.py -->
+<h3>What it shows</h3>
+<p>The white line is what the habit of each stand explains alone. Every column is one more piece of knowledge, and it begins where the one before it ended. Blue columns go down: with more to look at, the forecast got worse. The dashed line is the most that any forecast could explain.</p>
+<h3>How it was measured</h3>
+<p>The same network, without a graph, was trained from the beginning for every step, three times each. It had 20 days to learn from and 4 to choose its best version, and was tested on the last seven days of July 2019.</p>
+<h3>Good to know</h3>
+<p>In the weeks for learning it was never warmer than 22 degrees. The exam had days of 28 and 30, so the machine had to guess what such heat does. With only seven days of exam no single step is clear of chance. The cure is more data, or a machine that has learned elsewhere.</p>
+
+<!-- one | bikelab/twograph.py -->
+<h3>What it shows</h3>
+<p>Bikes that left the busiest stand of the exam in Oslo in each hour of the last week of {{one_month}}, and the forecast that was made one day before.</p>
+<h3>How it was measured</h3>
+<p>The forecast comes from the network with two graphs. It had learned from rides until the end of August and had never seen this week.</p>
+<h3>Good to know</h3>
+<p>The forecast is an average: 2.4 bikes means that two or three are likely and none or five are possible. For the whole city this chance evens out, and the forecast looks much better there.</p>
+
+<!-- lanes | bikelab/flows.py -->
+<h3>What it shows</h3>
+<p>By how much more rides go to a place when the whole likely way to it has cycling infrastructure, compared with a way that has none. Distance, climb and the size of both places are the same. The line on each column is the likely range.</p>
+<h3>How it was measured</h3>
+<p>A model called gravity model: every place attracts rides by its size, and distance makes them fewer. It is fitted to all pairs of stands, and lanes, hills and main roads explain what size and distance do not.</p>
+<h3>Good to know</h3>
+<p>Cities build lanes where people ride already. The number says that rides and lanes go together, and not what happens when a lane is built.</p>
+
+<!-- network | bikelab/twograph.py -->
+<h3>What it shows</h3>
+<p>The way of a forecast through the network, in four steps. The bars at the end are an example: the habit of a stand, and the forecast on a day with worse weather than usual.</p>
+<h3>How it was measured</h3>
+<p>This is a drawing and not a measurement. The table lists everything that the network looks at.</p>
+
+<!-- exam | bikelab/forecast.py -->
+<h3>What it shows</h3>
+<p>For each city and season the weeks that the machine learned from, the weeks in which it chose its best version, and the weeks of the exam.</p>
+<h3>How it was measured</h3>
+<p>The seasons in autumn are the last weeks of rides that were published when I did this. The exams in early summer end in the middle of June, before the holidays.</p>
+<h3>Good to know</h3>
+<p>The table has all dates, the number of stands, and for how many moments each network was asked.</p>
+
+<!-- contest | bikelab/forecast.py -->
+<h3>What it shows</h3>
+<p>The share of the ups and downs at single stands that each method gets right one day before, known as R squared. The last point is the best possible.</p>
+<h3>How it was measured</h3>
+<p>The usual day is the average of the last weeks at the same stand and hour, refreshed every night. Adjusted to yesterday, it is multiplied by how busy the last day was. Boosted trees and networks look at the same things: the past, the calendar, the weather and the surroundings. The last two also get one graph and two graphs.</p>
+<h3>Good to know</h3>
+<p>Compare points on one line, not between lines. A stand with more rides is easier to forecast because chance evens out, so a high line does not mean a better machine. The table has both exams and all methods.</p>
+
+<!-- hidden | bikelab/forecast.py -->
+<h3>What it shows</h3>
+<p>By how much the squared error of the forecast falls when the network may see the details of the streets. Zero means that they make no difference.</p>
+<h3>How it was measured</h3>
+<p>The same network with two graphs, trained three times with the shares of lanes, traffic stress and main roads on every route, and three times with all of them set to zero. Length and climb stay in both. The line is the likely range, from drawing the days of the exam again and again.</p>
+<h3>Good to know</h3>
+<p>The table also has what the second graph as a whole is worth, against the network that has only the graph of stands.</p>
+
+<!-- blind | bikelab/doubts.py -->
+<h3>What it shows</h3>
+<p>I changed the rides of Bergen by a rule that I know, and then asked which part of the rule each forecast had found.</p>
+<h3>How it was measured</h3>
+<p>In rain, a ride was erased with a chance as large as the share of its way without cycling infrastructure. So stands with few lanes around them lose more rides in rain, and only the streets explain which ones. All networks were trained again on these rides. The line on each column is the likely range.</p>
+<h3>Good to know</h3>
+<p>The difference between the two violet columns can be chance. The machine without streets sees at every stand how much rain costs there, and that is all it needs.</p>
+
+<!-- pieces | bikelab/forecast.py -->
+<h3>What it shows</h3>
+<p>How many points of the ups and downs each new piece of knowledge explains, on top of the ones to its left. Blue circles are losses.</p>
+<h3>How it was measured</h3>
+<p>The same network, without a graph, was trained from the beginning for every step, three times each, on the same weeks and with the same exam in autumn. It forecasts one day ahead.</p>
+<h3>Good to know</h3>
+<p>The order matters: a later piece can only add what the earlier ones do not tell already. The table has the likely range of each step and the average of forecasts made 1, 3, 6 and 24 hours before.</p>
+
+<!-- fresh | bikelab/newcomers.py -->
+<h3>What it shows</h3>
+<p>How much of the differences between busy and quiet stands can be explained for a stand that the model has never seen. Grey knows its place and its surroundings, violet knows also its streets.</p>
+<h3>How it was measured</h3>
+<p>The stands of a city are cut into five parts. The model learns from four of them and guesses the fifth, until each part was hidden once, and all of it is done twelve times. The number above the columns is what the streets add, in points.</p>
+<h3>Good to know</h3>
+<p>Helsinki is easy because its network reaches far into the suburbs, so there are large differences to explain. In small cities with 68 to 120 stands five more facts about streets are more than the model can learn from. The table has a check with the streets of other stands.</p>
 
 <!-- borrow | bikelab/forecast.py -->
 <h3>What it shows</h3>

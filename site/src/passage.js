@@ -152,6 +152,15 @@ export class Passage {
     this.g.drawImage(pic, (cx - W / k / 2) * d, (cy - H / k / 2) * d, (W / k) * d, (H / k) * d, x, y, W, H);
   }
 
+  /** A picture of the page as the page shows it: it fills its box, and the style sheet says which part is seen. */
+  fill(img, x, y, w, h) {
+    const k = Math.max(w / img.naturalWidth, h / img.naturalHeight),
+      [u, v] = getComputedStyle(img)
+        .objectPosition.split(' ')
+        .map(q => parseFloat(q) / 100);
+    this.g.drawImage(img, (img.naturalWidth - w / k) * u, (img.naturalHeight - h / k) * v, w / k, h / k, x, y, w, h);
+  }
+
   columns(goal) {
     const { area: a } = this,
       n = goal.length,
@@ -175,8 +184,11 @@ export class Passage {
         this.piece(s.x + (s.w - w) / 2, s.y + (s.h - h) * 0.55, w, h, x, y);
         if (flat > 0) {
           g.globalAlpha = flat;
-          g.fillStyle = t.color;
-          g.fillRect(x, y, w, h);
+          if (t.img?.naturalWidth) this.fill(t.img, x, y, w, h);
+          else {
+            g.fillStyle = t.color;
+            g.fillRect(x, y, w, h);
+          }
           g.globalAlpha = 1;
         }
       });

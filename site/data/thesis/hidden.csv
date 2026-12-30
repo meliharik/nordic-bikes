@@ -1,0 +1,10 @@
+city,season,error_removed_by_the_streets_percent,likely_from,likely_to,error_removed_by_the_second_graph_percent,likely_from,likely_to
+Tartu,July,2.192,0.414,3.86,6.182,1.11,10.64
+Helsinki,autumn,-0.008,-0.017,-0.0,-0.052,-0.155,0.05
+Helsinki,early summer,-0.012,-0.025,-0.0,0.034,-0.24,0.292
+Oslo,autumn,0.001,-0.004,0.006,-0.034,-0.111,0.043
+Oslo,early summer,0.0,-0.003,0.003,0.179,0.064,0.302
+Bergen,autumn,0.005,-0.002,0.012,0.231,0.013,0.464
+Bergen,early summer,0.005,0.001,0.01,-0.113,-0.31,0.073
+Trondheim,autumn,-0.009,-0.017,-0.002,0.093,-0.183,0.397
+Trondheim,early summer,0.005,-0.008,0.017,-0.154,-0.367,0.039

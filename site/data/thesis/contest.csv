@@ -1,0 +1,87 @@
+city,season,method,explained_one_day_ahead_percent,all_horizons,one_hour_ahead
+Tartu,July,same hour last week,6.1,6.1,6.1
+Tartu,July,usual level,56.3,56.3,56.3
+Tartu,July,"usual level, scaled by the last day",55.3,57.0,58.0
+Tartu,July,boosted trees,52.5,52.8,53.2
+Tartu,July,"network, no graph",48.4,50.8,53.7
+Tartu,July,station graph,49.2,52.3,55.9
+Tartu,July,station and route graph,53.8,55.3,57.3
+Tartu,July,"two graphs, streets hidden",52.7,54.3,56.3
+Tartu,July,"two graphs, streets shuffled",53.4,55.0,57.1
+Tartu,July,the best possible,77.0,77.0,77.0
+Helsinki,autumn,same hour last week,20.2,20.2,20.2
+Helsinki,autumn,usual level,38.2,38.2,38.2
+Helsinki,autumn,"usual level, scaled by the last day",58.1,58.9,59.8
+Helsinki,autumn,boosted trees,62.0,62.7,63.7
+Helsinki,autumn,"network, no graph",61.9,62.7,63.7
+Helsinki,autumn,station graph,61.9,62.8,63.9
+Helsinki,autumn,station and route graph,61.9,62.7,63.9
+Helsinki,autumn,"two graphs, streets hidden",61.9,62.8,63.9
+Helsinki,autumn,"two graphs, streets shuffled",61.9,62.7,63.9
+Helsinki,autumn,the best possible,70.5,70.5,70.5
+Oslo,autumn,same hour last week,-13.9,-13.9,-13.9
+Oslo,autumn,usual level,37.5,37.5,37.5
+Oslo,autumn,"usual level, scaled by the last day",39.6,41.0,42.3
+Oslo,autumn,boosted trees,45.1,45.8,46.7
+Oslo,autumn,"network, no graph",44.7,45.5,46.5
+Oslo,autumn,station graph,44.6,45.4,46.6
+Oslo,autumn,station and route graph,44.6,45.4,46.5
+Oslo,autumn,"two graphs, streets hidden",44.6,45.4,46.5
+Oslo,autumn,"two graphs, streets shuffled",44.6,45.4,46.5
+Oslo,autumn,the best possible,58.1,58.1,58.1
+Bergen,autumn,same hour last week,-26.4,-26.4,-26.4
+Bergen,autumn,usual level,32.0,32.0,32.0
+Bergen,autumn,"usual level, scaled by the last day",30.9,32.2,33.7
+Bergen,autumn,boosted trees,35.2,36.2,37.3
+Bergen,autumn,"network, no graph",35.0,36.0,37.2
+Bergen,autumn,station graph,35.4,36.2,37.3
+Bergen,autumn,station and route graph,35.5,36.3,37.5
+Bergen,autumn,"two graphs, streets hidden",35.5,36.3,37.5
+Bergen,autumn,"two graphs, streets shuffled",35.5,36.3,37.5
+Bergen,autumn,the best possible,44.1,44.1,44.1
+Trondheim,autumn,same hour last week,-32.3,-32.3,-32.3
+Trondheim,autumn,usual level,27.3,27.3,27.3
+Trondheim,autumn,"usual level, scaled by the last day",26.7,27.9,29.1
+Trondheim,autumn,boosted trees,29.9,31.5,33.6
+Trondheim,autumn,"network, no graph",30.3,31.5,33.5
+Trondheim,autumn,station graph,30.5,31.7,33.5
+Trondheim,autumn,station and route graph,30.5,31.8,33.5
+Trondheim,autumn,"two graphs, streets hidden",30.6,31.8,33.5
+Trondheim,autumn,"two graphs, streets shuffled",30.6,31.8,33.5
+Trondheim,autumn,the best possible,46.9,46.9,46.9
+Helsinki,early summer,same hour last week,38.1,38.1,38.1
+Helsinki,early summer,usual level,57.2,57.2,57.2
+Helsinki,early summer,"usual level, scaled by the last day",59.3,60.6,62.6
+Helsinki,early summer,boosted trees,64.3,66.2,68.6
+Helsinki,early summer,"network, no graph",63.8,66.3,69.3
+Helsinki,early summer,station graph,64.1,66.6,69.5
+Helsinki,early summer,station and route graph,64.1,66.6,69.5
+Helsinki,early summer,"two graphs, streets hidden",64.1,66.6,69.5
+Helsinki,early summer,the best possible,80.2,80.2,80.2
+Oslo,early summer,same hour last week,-17.0,-17.0,-17.0
+Oslo,early summer,usual level,33.0,33.0,33.0
+Oslo,early summer,"usual level, scaled by the last day",32.4,34.9,37.1
+Oslo,early summer,boosted trees,40.0,41.3,42.7
+Oslo,early summer,"network, no graph",39.9,41.7,43.6
+Oslo,early summer,station graph,39.9,41.7,43.9
+Oslo,early summer,station and route graph,40.0,41.8,43.9
+Oslo,early summer,"two graphs, streets hidden",40.0,41.8,43.9
+Oslo,early summer,the best possible,59.2,59.2,59.2
+Bergen,early summer,same hour last week,-31.8,-31.8,-31.8
+Bergen,early summer,usual level,29.9,29.9,29.9
+Bergen,early summer,"usual level, scaled by the last day",26.3,28.7,31.1
+Bergen,early summer,boosted trees,33.8,35.3,36.5
+Bergen,early summer,"network, no graph",33.4,35.1,36.5
+Bergen,early summer,station graph,34.1,35.4,36.8
+Bergen,early summer,station and route graph,33.9,35.3,36.7
+Bergen,early summer,"two graphs, streets hidden",33.9,35.3,36.7
+Bergen,early summer,the best possible,47.7,47.7,47.7
+Trondheim,early summer,same hour last week,-62.9,-62.9,-62.9
+Trondheim,early summer,usual level,14.3,14.3,14.3
+Trondheim,early summer,"usual level, scaled by the last day",10.5,14.8,17.6
+Trondheim,early summer,boosted trees,18.9,20.6,22.3
+Trondheim,early summer,"network, no graph",18.7,20.9,22.8
+Trondheim,early summer,station graph,19.5,21.3,23.1
+Trondheim,early summer,station and route graph,19.3,21.2,23.0
+Trondheim,early summer,"two graphs, streets hidden",19.3,21.2,23.0
+Trondheim,early summer,the best possible,45.0,45.0,45.0

@@ -499,6 +499,31 @@
   "url": "https://commons.wikimedia.org/wiki/File:Bergen_Bysykkel_-_Bicycle_02.jpg",
   "alt": "Rain drops on the blue frame of a city bike in Bergen"
  },
+ "thesis_lane": {
+  "w": 2200,
+  "h": 1428,
+  "box": [
+   0.18,
+   0.04,
+   0.66,
+   0.82
+  ],
+  "phone": [
+   0.12,
+   0.04,
+   0.62,
+   0.84
+  ],
+  "focus": [
+   0.34,
+   0.32
+  ],
+  "by": "Eric Fischer",
+  "lic": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Bikeshare_bikes_cross_bikeway_crosswalk_(41332182894).jpg",
+  "alt": "Two people on city bikes ride along a marked cycle path in Helsinki"
+ },
  "star_silhouette": {
   "w": 2200,
   "h": 1523,

@@ -1,6 +1,6 @@
 # Photos
 
-Thank you to everyone who shares their pictures. All of them are cropped, made darker and saved in two sizes for the pages. Number plates are blurred. Nothing was added.
+Thank you to everyone who shares their pictures. All of them are cropped, made darker and saved in two sizes for the pages, those of the last screen also as small cards (`-c`). Number plates are blurred. Nothing was added.
 
 | File | Shows | By | Licence |
 | --- | --- | --- | --- |
@@ -19,6 +19,7 @@ Thank you to everyone who shares their pictures. All of them are cropped, made d
 | `trondheim_gate` | The red gate of the old bridge in Trondheim, wooden houses on both sides | [Daniela Sada](https://unsplash.com/photos/qcdBIt8q7ZM) | [Unsplash licence](https://unsplash.com/license) |
 | `helsinki_open` | A yellow city bike in front of stairs in Helsinki | [Henry Söderlund](https://commons.wikimedia.org/wiki/File:Yellow_city_bike_in_Helsinki,_Finland,_2021_May.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | `helsinki_riders` | Two people on yellow city bikes ride away over a crossing in Helsinki | [Eric Fischer](https://commons.wikimedia.org/wiki/File:Bikeshare_bikes_cross_bikeway_crosswalk_(41332182894).jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `thesis_lane` | The same two people, further away on their cycle path | [Eric Fischer](https://commons.wikimedia.org/wiki/File:Bikeshare_bikes_cross_bikeway_crosswalk_(41332182894).jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | `helsinki_row` | A long row of yellow city bikes by the harbour of Helsinki | [Heikki Kastemaa](https://commons.wikimedia.org/wiki/File:City_bikes_on_Kanavaranta_1_-_Ajapaik-rephoto-2019-08-31_18-41-46.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `helsinki_tulips` | Someone on a yellow city bike in Helsinki, pink tulips in front | [kwan fung](https://unsplash.com/photos/zvor9AUIR_I) | [Unsplash licence](https://unsplash.com/license) |
 | `helsinki_tram` | A row of yellow city bikes in front of a green tram in Helsinki | [Eric Fischer](https://commons.wikimedia.org/wiki/File:Tram_and_bikeshare_station_(42309761411).jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |

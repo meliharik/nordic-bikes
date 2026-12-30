@@ -1,0 +1,67 @@
+seen_by,kind,input
+stand,past,bikes that left in this hour
+stand,past,bikes that left 1 hours before
+stand,past,bikes that left 2 hours before
+stand,past,bikes that left 3 hours before
+stand,past,bikes that left 4 hours before
+stand,past,bikes that left 5 hours before
+stand,past,bikes that came in this hour
+stand,past,bikes that came 1 hour before
+stand,past,bikes that came 2 hours before
+stand,past,same hour yesterday
+stand,past,same hour last week
+stand,past,yesterday against the usual
+stand,past,last week against the usual
+stand,past,the usual level
+stand,past,the usual level against all stands
+stand,past,last 3 hours of the city against the usual
+stand,past,last 24 hours of the city against the usual
+stand,past,last 168 hours of the city against the usual
+stand,past,last 3 hours of the stand against the usual
+stand,past,last 24 hours of the stand against the usual
+stand,past,last 168 hours of the stand against the usual
+stand,hour,"hour, first wave"
+stand,hour,"hour, second wave"
+stand,hour,"half day, first wave"
+stand,hour,"half day, second wave"
+stand,hour,weekend
+stand,hour,Friday
+stand,hour,holiday
+stand,hour,temperature
+stand,hour,rain
+stand,hour,any rain
+stand,hour,wind
+stand,hour,dark
+stand,hour,clouds
+stand,hour,snow on the ground
+stand,hour,season
+stand,hour,forecast made 1 hours before
+stand,hour,forecast made 3 hours before
+stand,hour,forecast made 6 hours before
+stand,hour,forecast made 24 hours before
+stand,surroundings,offices
+stand,surroundings,shops
+stand,surroundings,food
+stand,surroundings,night
+stand,surroundings,campus
+stand,surroundings,schools
+stand,surroundings,culture
+stand,surroundings,rail
+stand,surroundings,tram
+stand,surroundings,parks
+stand,surroundings,waterside
+stand,surroundings,sport
+stand,surroundings,hotels
+stand,surroundings,homes
+stand,surroundings,"water, metres away"
+stand,surroundings,near
+stand,surroundings,elev
+stand,surroundings,center
+route,way,length
+route,way,detour
+route,way,rides
+route,way,climb
+route,way,descent
+route,street,cycling infrastructure
+route,street,traffic stress
+route,street,main roads

@@ -1,0 +1,261 @@
+from,to,rides,km,cycle_lane_share,traffic_stress,climb_m
+Arielinkatu,Sompasaari,13189,0.46,0.36,0.64,0
+Jämeräntaival,"Aalto-yliopisto (M), Korkeakouluaukio",10828,0.76,0.99,0.01,3
+"Aalto-yliopisto (M), Korkeakouluaukio",Jämeräntaival,10039,0.76,0.99,0.01,2
+Sompasaari,Arielinkatu,9268,0.46,0.36,0.64,3
+Leppävaaranaukio,Kössi Koskisen aukio,5377,1.09,0.97,0.03,1
+Kössi Koskisen aukio,Leppävaaranaukio,4978,1.09,0.97,0.03,8
+Itämerentori,Salmisaarenranta,4025,1.1,0.6,0.4,4
+Itämerentori,Perämiehenkatu,3955,1.46,0.9,0.19,15
+Perämiehenkatu,Itämerentori,3887,1.46,0.9,0.19,12
+Länsisatamankuja,Itämerentori,3804,0.97,0.56,0.44,9
+Matinkartanontie,Suomenlahdentie,3780,1.06,0.88,0.15,14
+Itämerentori,Länsisatamankuja,3601,0.97,0.56,0.44,2
+Bermudankuja,Itämerentori,3587,1.21,0.57,0.43,9
+Petter Wetterin tie,Laivalahden puistotie,3582,0.63,0.99,0.01,1
+Suomenlahdentie,Matinkartanontie,3395,1.06,0.88,0.15,5
+Salmisaarenranta,Itämerentori,3394,1.1,0.6,0.4,12
+Tyynenmerenkatu,Itämerentori,3358,1.03,0.57,0.43,8
+Laivalahden puistotie,Petter Wetterin tie,3327,0.63,0.99,0.01,7
+Itämerentori,Bermudankuja,3237,1.21,0.57,0.43,3
+Itämerentori,Tyynenmerenkatu,3098,1.03,0.57,0.43,4
+Töölönlahdenkatu,Itämerentori,2961,2.11,0.99,0.01,23
+Hietalahdentori,Itämerentori,2901,1.13,1.0,0.05,10
+Itämerentori,Hietalahdentori,2812,1.13,1.0,0.05,6
+"Aalto-yliopisto (M), Korkeakouluaukio",Otaranta,2795,0.79,0.62,0.76,3
+Itämerentori,Töölönlahdenkatu,2755,2.11,0.99,0.01,21
+Gyldenintie,Itälahdenkatu,2643,1.05,0.69,0.42,8
+Itälahdenkatu,Gyldenintie,2606,1.05,0.69,0.42,0
+Vilhonvuorenkatu,Sompasaari,2541,0.68,0.94,0.13,1
+Korkeasaari,Arielinkatu,2528,0.99,0.21,0.79,6
+Kalasatama (M),Lintulahdenkatu,2480,1.2,0.87,0.39,4
+Sompasaari,Vilhonvuorenkatu,2479,0.68,0.94,0.13,6
+Niittymaa,Urheilupuisto (M),2424,0.54,1.0,0.0,0
+"Aalto-yliopisto (M), Korkeakouluaukio",Sähkömies,2387,0.61,0.96,0.04,3
+Urheilupuisto (M),Niittymaa,2376,0.54,1.0,0.0,0
+Sompasaari,Kalasatama (M),2366,0.64,1.0,0.49,4
+Sähkömies,"Aalto-yliopisto (M), Korkeakouluaukio",2279,0.61,0.96,0.04,7
+Pasilan asema,Fleminginkatu,2255,1.57,1.0,0.14,22
+Kalasatama (M),Sompasaari,2235,0.64,1.0,0.49,1
+Arielinkatu,Korkeasaari,2226,0.99,0.21,0.79,2
+Sörnäinen (M),Brahen kenttä,2205,0.57,1.0,0.61,3
+Itämerentori,Baana,2199,0.58,0.91,0.09,1
+Mustikkamaa,Arielinkatu,2183,1.24,0.17,0.83,11
+Urheilupuisto (M),Orionintie,2157,0.88,1.0,0.0,4
+Agnetankuja,Petter Wetterin tie,2146,0.85,0.94,0.06,9
+Baana,Itämerentori,2133,0.58,0.91,0.09,5
+Kalasatama (M),Haukilahdenkatu,2124,1.52,0.97,0.38,4
+Kuikkarinne,Gyldenintie,2115,0.53,0.92,0.11,0
+Ratsutori,Kössi Koskisen aukio,2111,1.09,0.93,0.07,4
+Lintulahdenkatu,Kalasatama (M),2110,1.2,0.87,0.39,6
+Baana,Töölönlahdenkatu,2109,1.66,0.96,0.04,20
+Orionintie,Urheilupuisto (M),2090,0.88,1.0,0.0,1
+Kanavaranta,Haapaniemenkatu,2079,1.99,0.92,0.12,20
+Töölönlahdenkatu,Baana,2053,1.66,0.96,0.04,19
+Haukilahdenkatu,Kalasatama (M),2040,1.52,0.97,0.38,5
+Kalasatama (M),Vilhonvuorenkatu,2029,0.76,0.93,0.42,4
+Heikkilänaukio,Gyldenintie,2023,0.7,0.48,0.71,0
+Itäkeskus (M),Marjaniementie,2021,0.68,1.0,0.0,0
+Itämerentori,Hietaniemenkatu,2009,1.85,0.87,0.13,5
+Ympyrätalo,Kaisaniemenpuisto,2007,1.34,0.63,0.39,4
+Viikin tiedepuisto,Viikin normaalikoulu,1995,1.39,0.94,0.04,3
+Pasilan asema,Linnanmäki,1983,1.13,0.99,0.01,18
+Porthania,Kanavaranta,1982,0.67,0.0,1.5,1
+Kaisaniemenpuisto,Ympyrätalo,1949,1.34,0.63,0.39,7
+Välimerenkatu,Itämerentori,1916,0.62,0.59,0.41,7
+Ramsinniementie,Rastila (M),1886,0.85,0.96,0.07,2
+Otaranta,"Aalto-yliopisto (M), Korkeakouluaukio",1885,0.79,0.62,0.76,9
+Kanavaranta,Liisanpuistikko,1879,0.75,0.92,0.08,1
+Petter Wetterin tie,Agnetankuja,1878,0.85,0.94,0.06,4
+Tapionaukio,Otsolahti,1839,0.79,0.8,0.6,14
+Kalasatama (M),Arabian kauppakeskus,1823,2.1,0.89,0.22,7
+Arielinkatu,Isoisänsilta,1814,0.5,0.04,0.96,1
+Liisanpuistikko,Kanavaranta,1795,0.75,0.92,0.08,3
+Gyldenintie,Heikkilänaukio,1792,0.7,0.48,0.71,4
+Isoisänsilta,Vilhonvuorenkatu,1790,0.93,0.94,0.11,7
+Kanavaranta,Arielinkatu,1774,3.04,0.88,0.12,5
+Arabian kauppakeskus,Kalasatama (M),1770,2.1,0.89,0.22,4
+Marian Sairaala,Itämerentori,1765,0.99,0.85,0.25,6
+Haapaniemenkatu,Kanavaranta,1758,1.99,0.92,0.12,4
+Orpaanporras,Myllypuro (M),1753,0.61,0.65,0.35,1
+Rautatientori / länsi,Ympyrätalo,1750,1.95,0.67,0.34,8
+Sepänkatu,Itämerentori,1747,1.77,0.89,0.19,14
+Sinkilätie,Mellunmäki (M),1747,0.8,0.92,0.14,4
+Vilhonvuorenkatu,Isoisänsilta,1742,0.93,0.94,0.11,1
+Vilhonvuorenkatu,Arielinkatu,1738,0.83,0.95,0.18,2
+Malminkartanon asema,Viljelijäntie,1734,1.0,0.84,0.16,1
+Hietaniemenkatu,Itämerentori,1731,1.85,0.87,0.13,11
+Marian Sairaala,Töölönlahdenkatu,1730,1.16,0.97,0.04,14
+Arielinkatu,Mustikkamaa,1724,1.24,0.17,0.83,13
+Isoisänsilta,Arielinkatu,1718,0.5,0.04,0.96,5
+Töölönlahdenkatu,Marian Sairaala,1717,1.16,0.97,0.04,18
+Kamppi (M),Albertinkatu,1717,0.91,0.13,0.87,13
+Apollonkatu,Töölönlahdenkatu,1710,1.44,0.94,0.16,14
+Vilhonvuorenkatu,Kalasatama (M),1707,0.76,0.93,0.42,2
+Gyldenintie,Kuikkarinne,1705,0.53,0.92,0.11,3
+Sumukuja,Kauppakeskus Columbus,1696,0.97,0.94,0.06,7
+Mellunmäki (M),Sinkilätie,1687,0.8,0.92,0.14,0
+Marjaniementie,Itäkeskus (M),1660,0.68,0.95,0.05,4
+Liisanpuistikko,Arielinkatu,1632,2.34,0.87,0.13,4
+Liisanpuistikko,Haapaniemenkatu,1632,1.3,0.93,0.14,19
+Itämerentori,Marian Sairaala,1632,0.99,0.85,0.25,9
+Ympyrätalo,Varsapuistikko,1627,0.95,0.8,0.22,9
+Ympyrätalo,Rautatientori / länsi,1623,1.95,0.67,0.34,13
+Kauppakeskus Columbus,Kalkkihiekantie,1618,0.62,1.0,0.0,1
+Lintulahdenkatu,Arielinkatu,1600,1.27,0.88,0.16,6
+Itämerentori,Sepänkatu,1599,1.77,0.89,0.19,19
+Siilitie (M),Roihupelto,1592,1.0,0.87,0.3,3
+Otsolahti,Tapionaukio,1590,0.79,0.8,0.6,4
+Tapionaukio,Mäntyviita,1588,0.53,0.8,0.2,6
+Leppävaaran uimahalli,Leppävaarankäytävä,1578,1.13,0.98,0.02,6
+Olympiastadion,Töölönlahdenkatu,1574,1.84,0.99,0.05,14
+Haapaniemenkatu,Liisanpuistikko,1574,1.3,0.93,0.14,1
+Itäkeskus Metrovarikko,Itäkeskus (M),1567,0.91,0.72,0.52,3
+Prinsessantie,Siilitie (M),1566,1.03,0.84,0.24,2
+Itäkeskus (M),Itäkeskus Metrovarikko,1553,0.91,0.72,0.52,3
+Itämerentori,Välimerenkatu,1549,0.62,0.59,0.41,1
+Leppävaarankäytävä,Leppävaaran uimahalli,1545,1.13,0.99,0.01,14
+Viljelijäntie,Malminkartanon asema,1537,1.0,0.84,0.16,4
+Myllypuro (M),Orpaanporras,1527,0.61,0.65,0.35,8
+Itämerentori,Länsisatamankatu,1519,0.72,0.4,0.6,2
+Fleminginkatu,Pasilan asema,1507,1.57,1.0,0.14,13
+Narinkka,Ympyrätalo,1496,2.13,0.7,0.31,9
+Länsituuli,Hakalehto,1494,0.67,0.89,0.22,7
+Itämerentori,Lauttasaarensilta,1486,1.49,0.98,0.02,10
+Porthania,Ritarikatu,1482,0.55,0.0,1.03,7
+Erottajan aukio,Hietalahdentori,1478,1.03,1.0,0.03,12
+Rautatientori / länsi,Olympiastadion,1478,1.99,0.93,0.1,10
+Suomenlahdentie,Hauenkalliontie,1473,0.98,0.98,0.05,2
+Arielinkatu,Lintulahdenkatu,1471,1.27,0.88,0.16,5
+Ahertajantie,Länsituuli,1471,0.56,0.82,0.31,5
+Eränkävijäntori,Herttoniemi (M),1465,1.23,0.19,1.53,6
+Pukinmäen liikuntapuisto,Pukinmäen asema,1457,0.6,0.93,0.07,2
+Albertinkatu,Kamppi (M),1455,0.91,0.13,0.87,14
+Pasilan asema,Sörnäinen (M),1455,2.28,0.88,0.12,29
+Ooppera,Töölönlahdenkatu,1454,1.54,0.99,0.03,11
+Herttoniemi (M),Laivalahden puistotie,1452,0.87,0.97,0.03,1
+Hietalahdentori,Erottajan aukio,1452,1.03,1.0,0.03,25
+Mäntyviita,Tapionaukio,1448,0.53,0.8,0.2,2
+Töölönlahdenkatu,Ympyrätalo,1446,1.67,0.66,0.36,7
+Arabian kauppakeskus,Paavalinpuisto,1445,0.75,0.84,0.16,10
+Pasilan asema,Venttiilikuja,1441,0.78,0.99,0.01,14
+Pukinmäen asema,Pukinmäen liikuntapuisto,1435,0.6,0.93,0.07,8
+Töölönlahdenkatu,Apollonkatu,1434,1.44,0.94,0.16,20
+Töölönlahdenkatu,Jätkäsaarenlaituri,1420,1.84,0.95,0.05,18
+Pasilan asema,Brahen puistikko,1418,1.51,1.0,0.02,16
+Jätkäsaarenlaituri,Töölönlahdenkatu,1418,1.84,0.95,0.05,23
+Töölönlahdenkatu,Töölönkatu,1415,1.04,0.97,0.06,12
+Ida Aalbergin tie,Pohjois-Haagan asema,1415,0.76,0.96,0.04,5
+Kalasatama (M),Teurastamo,1403,0.46,0.74,0.27,5
+Rautatientori / itä,Narinkka,1400,0.6,0.32,0.68,9
+Töölönlahdenkatu,Olympiastadion,1400,1.84,0.99,0.05,12
+Länsituuli,Ahertajantie,1391,0.56,0.82,0.31,12
+Merihaka,Arielinkatu,1390,1.75,0.82,0.18,4
+Venttiilikuja,Pasilan asema,1385,0.78,0.99,0.01,7
+Brahen kenttä,Sörnäinen (M),1384,0.57,1.0,0.61,10
+Töölönlahdenkatu,Ooppera,1383,1.54,0.99,0.03,10
+Maarinranta,"Aalto-yliopisto (M), Korkeakouluaukio",1366,1.17,0.95,0.05,7
+Arabiankatu,Kalasatama (M),1360,2.73,0.95,0.13,6
+Olympiastadion,Rautatientori / länsi,1359,1.99,0.93,0.1,18
+Arielinkatu,Vilhonvuorenkatu,1357,0.83,0.95,0.18,4
+Rautatientori / itä,Ympyrätalo,1356,2.06,0.64,0.37,13
+Itämerentori,Apollonkatu,1351,1.89,0.9,0.56,24
+Ympyrätalo,Rautatientori / itä,1347,2.06,0.64,0.37,13
+Kauppakeskus Kaari,Pohjois-Haagan asema,1347,1.04,0.94,0.06,8
+Kössi Koskisen aukio,Ratsutori,1346,1.09,0.93,0.07,15
+Ympyrätalo,Narinkka,1343,2.13,0.7,0.31,15
+Abraham Wetterin tie,Herttoniemi (M),1341,0.87,0.99,0.03,9
+Kauppakeskus Columbus,Sumukuja,1341,0.97,0.96,0.04,2
+Herttoniemi (M),Abraham Wetterin tie,1340,0.87,0.99,0.03,1
+Muurarinkuja,Leppävaarankäytävä,1332,0.41,0.48,0.52,0
+Arielinkatu,Kanavaranta,1323,3.04,0.88,0.12,4
+Linnanmäki,Pasilan asema,1322,1.13,0.99,0.01,12
+Kalasatama (M),Arabiankatu,1321,2.73,0.95,0.13,6
+"Aalto-yliopisto (M), Korkeakouluaukio",Maarinranta,1319,1.17,0.95,0.05,1
+Puistokaari,Gyldenintie,1314,0.97,0.89,0.2,0
+Kaivopuisto,Kanavaranta,1311,2.07,0.93,0.09,16
+Pohjois-Haagan asema,Ida Aalbergin tie,1307,0.76,0.96,0.04,4
+Vallikatu,Leppävaarankäytävä,1307,1.11,0.98,0.02,3
+Kauppakeskus Kaari,Ida Aalbergin tie,1304,0.93,1.0,0.0,8
+Siilitie 9,Siilitie (M),1302,0.64,0.91,0.11,0
+Länsisatamankatu,Itämerentori,1300,0.72,0.4,0.6,8
+Niittymaa,Niittykumpu (M),1293,0.75,1.0,0.0,0
+Pukinmäen asema,Jokipellontie,1276,0.89,0.67,0.33,10
+Pohjois-Haagan asema,Kauppakeskus Kaari,1274,1.04,0.94,0.06,4
+Apollonkatu,Itämerentori,1273,1.89,0.9,0.56,20
+Arielinkatu,Merihaka,1268,1.75,0.82,0.18,0
+Varsapuistikko,Ympyrätalo,1265,0.95,0.8,0.22,7
+Majurinkulma,Leppävaaranaukio,1264,1.37,0.97,0.03,15
+Eränkävijäntori,Siilitie (M),1257,1.0,0.34,0.92,2
+Rastila (M),Ramsinniementie,1257,0.85,0.96,0.07,11
+Narinkka,Rautatientori / itä,1252,0.6,0.32,0.68,3
+Lauttasaarensilta,Itämerentori,1241,1.49,0.98,0.02,12
+Viikin normaalikoulu,Viikin tiedepuisto,1240,1.39,0.92,0.06,6
+Töölönkatu,Töölönlahdenkatu,1238,1.04,0.97,0.06,8
+Herttoniemi (M),Agnetankuja,1229,1.09,0.93,0.07,4
+Liisanpuistikko,Vilhonvuorenkatu,1227,1.74,0.96,0.04,11
+Arabian kauppakeskus,Verkatehtaanpuisto,1227,1.51,0.99,0.01,8
+Niittykumpu (M),Niittymaa,1224,0.75,1.0,0.0,1
+Töölönlahden puisto,Olympiastadion,1224,1.48,0.98,0.06,12
+Arielinkatu,Liisanpuistikko,1223,2.34,0.87,0.13,1
+Munkkivuoren ostoskeskus,Huopalahdentie,1220,0.81,0.93,0.07,3
+Hietaniemenkatu,Kamppi (M),1220,1.59,0.42,0.59,25
+Ala-Malmin tori,Teerisuontie,1218,0.65,0.98,0.02,1
+Sompasaari,Lintulahdenkatu,1216,1.1,0.86,0.18,6
+"Aalto-yliopisto (M), Korkeakouluaukio",Tekniikantie,1215,0.52,0.99,0.01,11
+Itämerentori,Kaivopuisto,1213,2.94,0.96,0.08,16
+Pasilan asema,Gebhardinaukio,1213,1.6,1.0,0.0,16
+Itämerentori,Kamppi (M),1212,1.37,0.85,0.15,24
+Tenholantie,Meilahden sairaala,1207,1.62,0.5,0.61,14
+Olympiastadion,Töölönlahden puisto,1207,1.48,0.98,0.06,11
+Vilhonvuorenkatu,Liisanpuistikko,1205,1.74,0.99,0.01,6
+Herttoniemi (M),Porolahden koulu,1201,1.65,0.99,0.02,3
+Arabian kauppakeskus,Arabiankatu,1196,0.89,0.76,0.33,3
+Kanavaranta,Vilhonvuorenkatu,1194,2.43,0.95,0.05,12
+Pasilan asema,Teollisuuskatu,1192,1.18,1.0,0.0,15
+Sompasaari,Kanavaranta,1191,2.58,0.97,0.03,4
+Erottajan aukio,Kanavaranta,1188,0.9,0.94,0.13,3
+Luoteisväylä,Koivusaari (M),1188,0.49,0.18,0.82,4
+Pasilan asema,Urhea-kampus,1184,1.43,0.69,1.15,33
+Leppävaaranaukio,Majurinkulma,1183,1.37,0.97,0.03,7
+Roihupelto,Siilitie (M),1181,1.0,0.87,0.3,3
+Jokipellontie,Pukinmäen asema,1177,0.89,0.67,0.33,2
+Kanavaranta,Hakaniemi (M),1175,1.6,0.96,0.04,3
+Itämerentori,Albertinkatu,1173,1.63,0.86,0.14,27
+Hietalahdentori,Kaivopuisto,1167,1.94,0.96,0.16,12
+Intiankatu,Arabian kauppakeskus,1167,0.63,0.98,0.03,3
+Perämiehenkatu,Erottajan aukio,1165,1.21,0.41,0.59,19
+Hakalehto,Länsituuli,1163,0.67,0.89,0.22,8
+Ympyrätalo,Olympiastadion,1161,1.86,0.69,0.31,23
+Jäähalli,Pasilan asema,1158,1.49,1.0,0.0,12
+Pasilan asema,Töölöntulli,1156,1.92,1.0,0.06,16
+Korkeasaari,Vilhonvuorenkatu,1153,1.41,0.76,0.28,8
+Rautatientori / länsi,Apollonkatu,1151,1.6,0.87,0.22,19
+Otsolahti,Keilaniemi (M),1150,1.12,0.96,0.11,7
+Kamppi (M),Itämerentori,1149,1.37,0.85,0.15,8
+Herttoniemi (M),Eränkävijäntori,1146,1.23,0.19,1.53,24
+Lintulahdenkatu,Kanavaranta,1144,2.01,0.87,0.13,8
+Kaivopuisto,Itämerentori,1143,2.94,0.96,0.08,26
+Pasilan asema,Jäähalli,1140,1.49,1.0,0.0,3
+Kalkkihiekantie,Kauppakeskus Columbus,1139,0.62,0.97,0.03,4
+Paavalinpuisto,Arabian kauppakeskus,1138,0.75,0.84,0.16,3
+Puotila (M),Karhulantie,1138,0.86,0.97,0.06,4
+Komentajankatu,Leppävaaranaukio,1138,0.7,0.97,0.03,6
+Tontunmäentie,Urheilupuisto (M),1138,0.64,0.94,0.06,3
+Jämeräntaival,"Aalto-yliopisto (M), Tietotie",1136,1.29,1.0,0.0,9
+Melkonkuja,Gyldenintie,1133,1.37,0.43,1.0,4
+Sörnäinen (M),Olympiastadion,1131,2.13,0.98,0.19,12
+Leppäsuonaukio,Itämerentori,1131,1.25,0.96,0.04,6
+Arabian kauppakeskus,Intiankatu,1129,0.63,0.96,0.05,10
+Sörnäinen (M),Brahen puistikko,1129,0.91,0.46,0.91,3
+Leppävaaranaukio,Komentajankatu,1129,0.7,0.97,0.03,4
+Malminkartanon asema,Tollinpolku,1128,0.37,0.95,0.05,0
+Pihlajamäki,Viikin tiedepuisto,1127,0.94,0.88,0.21,1
+Albertinkatu,Itämerentori,1127,1.63,0.86,0.14,11
+Urhea-kampus,Pasilan asema,1126,1.43,0.69,1.15,22
+Siilitie (M),Prinsessantie,1125,1.03,0.84,0.24,11
+Mustikkamaa,Vilhonvuorenkatu,1124,1.65,0.65,0.38,14
+Liisanpuistikko,Hakaniemi (M),1123,0.91,1.0,0.0,2
+Pasilan asema,Messeniuksenkatu,1122,1.71,1.0,0.14,9
+Vilhonvuorenkatu,Kanavaranta,1121,2.43,0.97,0.03,9
+Tollinpolku,Malminkartanon asema,1118,0.37,0.95,0.05,3

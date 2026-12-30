@@ -202,7 +202,8 @@
     <div class="words">
       <h2>Tell me your hours and I tell you what you are</h2>
       <p>Nobody told the computer what is near a station. It only saw when bikes leave and when they arrive, and sorted the stations into five groups. In Oslo it found the offices, the homes, and four stands that belong to the beach and the museums of Bygdøy.</p>
-      {% call why("How the groups were made") %}<p>K means on the square root of each station's hourly shares: departures and arrivals on workdays, departures on weekends. Five groups were set by hand. The silhouette score prefers two, homes and offices, which is correct and dull. The names are mine, given after looking at the map.</p>{% endcall %}
+      {% call why("How the groups were made") %}<p>K means on the square root of each station's hourly shares: departures and arrivals on workdays, departures on weekends. Five groups were set by hand. The silhouette score prefers two, homes and offices, which is correct and dull. The names are mine, given after looking at the map.</p>
+      <p>The page shows three kinds instead of five. Three is the largest number on which two halves of the weeks agree in all five cities, five shows more of the details.</p>{% endcall %}
     </div>
     <figure>
       <div class="pickrow" id="typepick"></div>

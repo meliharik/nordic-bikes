@@ -1,4 +1,4 @@
-import { calm, clamp, num } from './lib.js';
+import { calm, clamp, mix, num } from './lib.js';
 const FONT = '"Schibsted Grotesk", sans-serif';
 
 /** An axis from zero that ends just above the highest value, with round numbers on it. */
@@ -13,8 +13,8 @@ export function nice(top) {
 }
 
 /** A chart on the stage. Lines draw themselves from left to right, columns grow, and the pointer reads the values.
- *  o: x and y ranges, xt and yt ticks as [value, text], lines with parts of [x, y] points, cols as [x, y, colour],
- *  notes as [x, y, text], marks as [x, text, up] for an upright line, xs the places the pointer can stop at.
+ *  o: x and y ranges, xt and yt ticks as [value, text], lines with parts of [x, y] points, cols as [x, y, colour, from],
+ *  notes as [x, y, text, below], marks as [x, text, up] for an upright line, xs the places the pointer can stop at.
  *  What is likely is a range: [x, low, high] for columns, a band around a line. */
 export class Chart {
   constructor(S, el, o) {
@@ -80,13 +80,10 @@ export class Chart {
     this.b = this.box;
     const w = this.width,
       zero = this.Y(0);
-    return this.o.cols?.map(([x, y, color]) => ({
-      x: this.X(x) - w / 2,
-      y: Math.min(zero, this.Y(y)),
-      w,
-      h: Math.abs(zero - this.Y(y)),
-      color,
-    }));
+    return this.o.cols?.map(([x, y, color, from]) => {
+      const a = from === undefined ? zero : this.Y(from);
+      return { x: this.X(x) - w / 2, y: Math.min(a, this.Y(y)), w, h: Math.abs(a - this.Y(y)), color };
+    });
   }
   /** The same for a chart made of points. A chart made of lines tells where they begin. */
   dots() {
@@ -164,14 +161,15 @@ export class Chart {
     if (o.cols && !S.held) {
       const w = this.width,
         r = Math.min(3, w / 3);
-      o.cols.forEach(([x, y, c], i) => {
+      o.cols.forEach(([x, y, c, from = 0], i) => {
         const e = clamp(u * 1.7 - (i / o.cols.length) * 0.7, 0, 1),
-          t = this.Y(y * (1 - Math.pow(1 - e, 3))),
-          h = this.Y(0) - t;
+          a = this.Y(from),
+          t = this.Y(mix(from, y, 1 - Math.pow(1 - e, 3))),
+          h = a - t;
         if (!h) return;
         g.beginPath();
         if (h > 0) g.roundRect(this.X(x) - w / 2, t, w, h, [r, r, 0, 0]);
-        else g.roundRect(this.X(x) - w / 2, this.Y(0), w, -h, [0, 0, r, r]);
+        else g.roundRect(this.X(x) - w / 2, a, w, -h, [0, 0, r, r]);
         g.fillStyle = i === this.i ? '#ffb224' : c;
         g.fill();
       });
@@ -231,8 +229,8 @@ export class Chart {
       }
     }
     if (u >= 1 || calm) {
-      for (const [x, y, text] of o.notes || []) {
-        const Y = this.Y(y) + (y < 0 ? 15 : -14);
+      for (const [x, y, text, below] of o.notes || []) {
+        const Y = this.Y(y) + (y < 0 || below ? 15 : -14);
         g.font = `600 ${b.n ? 14 : 16 * S.f}px ${FONT}`;
         g.textAlign = 'center';
         g.lineWidth = 6;
@@ -305,7 +303,9 @@ export class Chart {
         p.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](this.X(x), this.Y(y)));
         g.strokeStyle = l.color;
         g.lineWidth = b.n ? l.w * 0.8 : l.w;
+        if (l.dash) g.setLineDash(l.dash);
         g.stroke();
+        g.setLineDash([]);
       }
       if (l.dots)
         for (const p of l.parts)

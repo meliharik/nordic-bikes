@@ -34,7 +34,6 @@ STREETS = ["way_bike", "way_stress", "way_main", "near_bike", "near_stress"]
 STEPS = [
     ("place in the city", ["center", "elev", "near"]),
     ("what is around", SURROUND),
-    ("how busy the neighbours are", ["pull", "nearest"]),
     ("the streets", STREETS),
 ]
 
@@ -62,24 +61,14 @@ def table(stations, feats, routes, streets, node):
     L = streets.length
     f["near_bike"] = [float((L[i] * streets.bike[i]).sum() / max(L[i].sum(), 1)) for i in hit]
     f["near_stress"] = [float((L[i] * streets.stress[i]).sum() / max(L[i].sum(), 1)) for i in hit]
-    return ok, f, M, np.log(stations["per_day"].to_numpy(float)[ok])
-
-
-def neighbours(M, y, train):
-    """Demand around a station, from the stations that already exist."""
-    w = np.exp(-M / 600.0)
-    np.fill_diagonal(w, 0)
-    w = w * train[None, :]
-    pull = (w @ np.exp(y)) / np.maximum(w.sum(1), 1e-9)
-    k = np.where(train[None, :] & (M > 0), M, 1e9).argmin(1)
-    return np.log(np.maximum(pull, 0.05)), y[k]
+    return ok, f, np.log(stations["per_day"].to_numpy(float)[ok])
 
 
 def shape(X):
     return np.where(X > 3, np.log1p(np.maximum(X, 0)), X)
 
 
-def value_of_streets(ok, f, M, y, rounds=12, folds=5, seed=0):
+def value_of_streets(f, y, rounds=12, folds=5, seed=0):
     """Explained variance for unseen stations as one block of knowledge after another is added."""
     n = len(y)
     names = [s[0] for s in STEPS] + ["the streets, shuffled"]
@@ -90,17 +79,13 @@ def value_of_streets(ok, f, M, y, rounds=12, folds=5, seed=0):
         fake = f[STREETS].to_numpy()[rng.permutation(n)]
         P = {k: np.zeros(n) for k in names}
         for tr, te in KFold(folds, shuffle=True, random_state=seed + r).split(y):
-            t = np.zeros(n, bool)
-            t[tr] = True
-            pull, nearest = neighbours(M, y, t)
-            g = f.assign(pull=pull, nearest=nearest)
             cols = []
             for k in names:
                 if k == "the streets, shuffled":
-                    X = np.hstack([shape(g[cols[: -len(STREETS)]].to_numpy(float)), fake])
+                    X = np.hstack([shape(f[cols[: -len(STREETS)]].to_numpy(float)), fake])
                 else:
                     cols = cols + dict(STEPS)[k]
-                    X = shape(g[cols].to_numpy(float))
+                    X = shape(f[cols].to_numpy(float))
                 a = make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(-1, 3, 17))).fit(X[tr], y[tr])
                 b = ExtraTreesRegressor(250, min_samples_leaf=3, max_features=0.5, n_jobs=1, random_state=r).fit(
                     X[tr], y[tr]
@@ -109,8 +94,9 @@ def value_of_streets(ok, f, M, y, rounds=12, folds=5, seed=0):
         for k in names:
             res[k].append(1 - ((y - P[k]) ** 2).sum() / ((y - y.mean()) ** 2).sum())
             pred[k] += P[k] / rounds
-    out = {k: {"r2": float(np.mean(v)), "sd": float(np.std(v))} for k, v in res.items()}
-    ea, eb = (y - pred["the streets"]) ** 2, (y - pred["how busy the neighbours are"]) ** 2
+    left = lambda p: float(1 - ((y - p) ** 2).sum() / ((y - y.mean()) ** 2).sum())
+    out = {k: {"r2": left(pred[k]), "sd": float(np.std(v))} for k, v in res.items()}  # the average of all rounds
+    ea, eb = (y - pred["the streets"]) ** 2, (y - pred["what is around"]) ** 2
     i = rng.integers(0, n, (4000, n))
     d = (eb[i].sum(1) - ea[i].sum(1)) / ((y - y.mean()) ** 2).sum()
     return {

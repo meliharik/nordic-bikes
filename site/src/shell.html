@@ -24,15 +24,22 @@
 </header>
 <main>
 <!--main-->
-<section id="star" data-part="{{lastpart}}" data-photo="{{starphoto}}">
+<section id="star" data-part="{{lastpart}}" data-photo="{{starphoto}}" data-way="columns">
   <div class="panel">
     <h2>Don't forget the five stars</h2>
     <a class="stars" href="https://github.com/{{repo}}" target="_blank" rel="noopener" aria-label="Give the code a star on GitHub"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></a>
     <p>If you liked the ride, leave them on GitHub. It takes only one star per person, so yours counts for all five.</p>
     <div class="row"><a class="go" href="https://github.com/{{repo}}" target="_blank" rel="noopener">Give a star</a><span class="key">or press <kbd>S</kbd></span></div>
     <div class="term"><span>Shortcut for the terminal</span><code>gh api -X PUT <b>user/starred/{{repo}}</b></code><button type="button" id="copy">Copy</button></div>
-    <p class="links"><a href="https://github.com/{{repo}}/blob/main/FINDINGS.md">All findings</a><a href="https://github.com/{{repo}}">Code and data</a>{{more}}<a href="https://meliharik.dev/">Melih Arık</a></p>
+    <p class="links"><a href="https://github.com/{{repo}}/blob/main/FINDINGS.md">All findings</a><a href="https://github.com/{{repo}}">Code and data</a><a href="https://meliharik.dev/">Melih Arık</a></p>
     <p class="fine">{{credits}}</p>
+  </div>
+</section>
+<section id="next" class="tall" data-part="{{lastpart}}">
+  <div class="panel sheet">
+    <h2>Explore the {{which}}</h2>
+    <nav class="cards" aria-label="Other cities"><!--cards--></nav>
+    <nav class="also" aria-label="More"><!--also--></nav>
   </div>
 </section>
 </main>

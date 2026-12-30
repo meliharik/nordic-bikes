@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 WEB = "https://meliharik.github.io/"
 REPO = {"hub": "nordic-bikes", "norway": "norway-bike-analysis", "helsinki": "helsinki-bike-analysis"}
 REPO["tartu"] = "tartu-bike-analysis"
-PAGES = {"hub": [""], "norway": ["", "oslo/", "bergen/", "trondheim/"], "helsinki": [""], "tartu": [""]}
+PAGES = {"hub": ["", "thesis/"], "norway": ["", "oslo/", "bergen/", "trondheim/"], "helsinki": [""], "tartu": [""]}
 WINDOWS = [(1470, 800), (1100, 700), (1280, 640), (1024, 768), (900, 700), (1920, 1080), (2560, 1300)]
 PHONES = [(390, 664), (360, 640), (414, 896), (820, 1180)]
 SPOTS = [(900, 400), (1000, 300), (1100, 420), (800, 430)]
@@ -45,7 +45,11 @@ SHORT = {
     "guess",
     "hurry",
     "graphs",
+    "network",
+    "next",
 }  # nothing to point at
+VOICES = """[...document.querySelectorAll('main > section')].map(s => [s.id, ...['.plain', '.tech', '.voice'].map(
+    q => s.querySelectorAll(q).length)])"""
 
 
 class Visitor:
@@ -114,16 +118,46 @@ class Visitor:
             else:
                 self.fault(f"{i}: nothing answers the pointer")
         self.notes(p, ids)
+        self.next(p)
         for w, h in WINDOWS:
             p.set_viewport_size({"width": w, "height": h})
-            p.wait_for_timeout(500)
-            if p.evaluate(WIDER) > 0:
-                self.fault(f"{w} x {h}: wider than the window")
-            for i, top, below in p.evaluate(ROOM):
-                if top < 52 or below < 12:
-                    self.fault(f"{w} x {h}: no room in {i}, {top} above and {below} below")
+            for voice in self.voices(p):
+                p.wait_for_timeout(400)
+                if p.evaluate(WIDER) > 0:
+                    self.fault(f"{w} x {h}: wider than the window")
+                for i, top, below in p.evaluate(ROOM):
+                    if top < 52 or below < 12:
+                        self.fault(f"{w} x {h}: no room in {i}, {top} above and {below} below, {voice}")
         p.context.close()
         return ids
+
+    def voices(self, p):
+        """The page in plain words, and then in technical ones. Both explain the same screens."""
+        for i, plain, tech, switch in p.evaluate(VOICES):
+            if not plain == tech == switch or plain > 1:
+                self.fault(f"{i}: {plain} plain, {tech} technical and {switch} switches")
+        for voice in ("plain", "tech"):
+            if p.evaluate("document.querySelectorAll('[data-voice]').length"):
+                p.evaluate(f"document.querySelector('[data-voice={voice}]').click()")
+                shown = p.evaluate(
+                    "[...document.querySelectorAll('.plain, .tech')].filter(q => q.offsetHeight).map(q => q.className)"
+                )
+                if set(shown) != {voice}:
+                    self.fault(f"the voice {voice} shows {set(shown)}")
+            elif voice == "tech":
+                return
+            yield voice
+
+    def next(self, p):
+        """The last screen leads to all other cities and to nothing that is not there."""
+        here = p.url.split("#")[0].split("?")[0]
+        links = p.evaluate("[...document.querySelectorAll('#next a')].map(a => a.href)")
+        known = {f"{WEB}{REPO[s]}/{sub}" for s, some in PAGES.items() for sub in some}
+        if here in links or not set(links) <= known or len(links) < 5 or len(set(links)) < len(links):
+            self.fault(f"the last screen leads to {links}")
+        blank = p.evaluate("[...document.querySelectorAll('#next img')].filter(i => !i.naturalWidth).length")
+        if blank:
+            self.fault(f"the last screen has {blank} empty pictures")
 
     def notes(self, p, ids):
         """Every drawing has a note with a table, and every number of the page can be downloaded."""
@@ -147,7 +181,8 @@ class Visitor:
             p.keyboard.press("Escape")
             if p.evaluate(NOTE)[0]:
                 self.fault(f"{i}: the note stays open")
-        for u in p.evaluate("[...document.querySelectorAll('.finds a')].map(a => a.hash.slice(1))"):
+        here = "[...document.querySelectorAll('.finds a[href^=\"#\"]')].map(a => a.hash.slice(1))"
+        for u in p.evaluate(here):
             if u not in ids:
                 self.fault(f"a finding leads to {u}, which is not there")
 
@@ -160,7 +195,10 @@ class Visitor:
                 self.fault(f"phone {size}: wider than the screen")
             if (
                 size[1] < 1000
-                and min(top for i, top, _ in p.evaluate(ROOM) if i not in ("numbers", "brief", "method", "open")) < 250
+                and min(
+                    top for i, top, _ in p.evaluate(ROOM) if i not in ("numbers", "brief", "method", "open", "next")
+                )
+                < 250
             ):
                 self.fault(f"phone {size}: the text covers the picture")
             p.context.close()
@@ -172,7 +210,7 @@ class Visitor:
         p.wait_for_timeout(700)
         if p.evaluate(NOW) != ids[1]:
             self.fault(f"a link to {ids[1]} leads to {p.evaluate(NOW)}")
-        for i in ids:
+        for i in [*ids, "star"]:
             p.evaluate(f"document.getElementById('{i}').scrollIntoView()")
             p.wait_for_timeout(350)
         if p.evaluate("getComputedStyle(document.querySelector('#stage')).visibility") != "hidden":

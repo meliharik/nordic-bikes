@@ -458,7 +458,7 @@ export const columns = (id, make) => (S, D) => {
     o = make(D, S),
     v = o.v,
     low = Math.min(0, ...v, ...(o.range || []).map(r => r[0])),
-    top = Math.max(0, ...v),
+    top = Math.max(0, ...v, ...(o.range || []).map(r => r[1])),
     [y, yt] = low < 0 ? [Math.ceil(-low / 10) * 10 * 1.06, []] : nice(top * 1.04),
     hi = o.mark ?? [];
   if (low < 0) for (let k = 0; k <= -low + 10; k += o.step || 20) yt.push([-k, k ? pct(-k) : 'same']);
@@ -472,13 +472,13 @@ export const columns = (id, make) => (S, D) => {
       yt: o.yt || yt,
       xt: n => o.names(n).map((t, i) => [i, t]),
       top: low < 0,
-      cols: v.map((q, i) => [i, q, hi.includes(i) ? '#fff' : '#6d7078']),
+      cols: v.map((q, i) => [i, q, o.color?.(i) || (hi.includes(i) ? '#fff' : '#6d7078')]),
       range: o.range?.map((r, i) => [i, ...r]),
       notes: v
         .map((q, i) =>
           o.label === false && !(o.tell || hi).includes(i)
             ? null
-            : [i, o.range && q < 0 ? o.range[i][0] : q, o.say ? o.say(q) : num(q)],
+            : [i, o.range ? o.range[i][q < 0 ? 0 : 1] : q, o.say ? o.say(q) : num(q)],
         )
         .filter(Boolean),
     }),

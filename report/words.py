@@ -357,7 +357,48 @@ def hub(R, P):
         "tmax": lambda t: max(-curve(A[k]["weather"]["temp"], t) for k in FIVE if A[k].get("weather")),
     }
     ctx.update(hub_words(C, fc, G, T))
+    ctx.update(more_words(F, {k: R(f"spring_{k}") for k in FIVE}, {k: R(f"knowledge_{k}") for k in FIVE}))
     return ctx
+
+
+def more_words(F, spring, know):
+    """The same contest in another season, and what each piece of knowledge is worth."""
+    out, two, one = {}, "station and route graph", "station graph"
+    gain = lambda f, a, b: next(q["squared"] for q in f["gain"] if (q["better"], q["worse"]) == (a, b))
+    spring = {k: v for k, v in spring.items() if v}
+    if spring:
+        v = lambda f, m: f["models"][m]["r2"] * 100
+        pays = [v(f, "boosted trees") - v(f, "usual level") for f in spring.values()]
+        graphs = [gain(f, a, b)[0] for f in spring.values() for a, b in ((one, "network, no graph"), (two, one))]
+        streets = [gain(f, two, "two graphs, streets hidden")[0] for f in spring.values()]
+        out["spring"] = (
+            "One season can be luck, so I held the same contest again in early summer, on five weeks until the middle of "
+            "June. The networks were trained from the beginning on the months before. Learning adds "
+            f"{min(pays):.0f} to {max(pays):.0f} points to the habit there. The graphs move the squared error by "
+            f"{min(graphs):+.1f} to {max(graphs):+.1f}%, where plus is better, and the street details by less than "
+            f"{math_ceil(max(map(abs, streets)))}%. The answer is the same."
+        ).replace("-", MINUS)
+    know = {k: v for k, v in know.items() if v}
+    if know:
+        day = lambda q: q["by_horizon"]["24"] * 100
+        add = lambda k, i: day(know[k]["steps"][i]) - day(know[k]["steps"][i - 1])
+        big = [k for k in know if k != "tartu"]
+        span = lambda i: f"{min(add(k, i) for k in big):.1f} to {max(add(k, i) for k in big):.1f}"
+        out["pieces"] = (
+            "If it is not the streets, what is it? I trained the network without a graph again and again, and let it look "
+            "at one thing more each time. One day ahead the last hours and days add "
+            f"{span(1)} points to what the habit explains in the four big cities, the calendar {span(2)}, the weather "
+            f"{span(3)} and the surroundings of a stand {span(4)}. Offices, shops and schools have shaped the habit of a "
+            "stand long ago, so there is nothing left for them to tell."
+        ).replace("-", MINUS)
+        if "tartu" in know:
+            t = know["tartu"]["steps"]
+            out["short"] = (
+                f"In Tartu every new piece makes the forecast worse, from {day(t[0]):.0f}% down to {day(t[-1]):.0f}%. In the "
+                "weeks for learning it was never warmer than 22 degrees, and the test had days of 28 and 30. Three weeks "
+                "are too short to learn what weather or a calendar does."
+            )
+    return out
 
 
 def doubt_words(R, F):
@@ -436,11 +477,13 @@ def hub_words(C, F, G, T):
         )
     u = [k for k in FIVE if C[k]["streets_add"][1] > 0]
     r = [k for k in FIVE if C[k].get("rain_lane") and C[k]["rain_lane"][1] > 0]
-    un = (
-        f"Even there the effect is small. For new stands it is clear only in {join([NAMES5[k] for k in u])}, where lanes and traffic add {num(C[u[0]]['streets_add'][0])} points. "
-        if len(u) == 1
-        else "Even there the effect is small. "
-    )
+    add = join([f"{num(C[k]['streets_add'][0])} in {NAMES5[k]}" for k in u])
+    un = "Even there the effect is small. "
+    if u:
+        un += f"For new stands lanes and traffic explain more of the differences, in points: {add}. "
+    worse = [k for k in FIVE if C[k]["streets_add"][2] < 0]
+    if worse:
+        un += f"In the small network of {join([NAMES5[k] for k in worse])} they mislead, elsewhere it could be chance. "
     un += f"In steady rain it is clear only in {join([NAMES5[k] for k in r])}." if r else ""
     title = "Training pays, the graphs hardly do"
     return {

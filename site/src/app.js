@@ -2,6 +2,7 @@ import { $, calm } from './lib.js';
 import { Stage } from './stage.js';
 import { picture, doors } from './photo.js';
 import { notes } from './notes.js';
+import { voices } from './voice.js';
 import * as scenes from './scenes/index.js';
 
 const D = JSON.parse($('#data').textContent),
@@ -112,6 +113,7 @@ addEventListener('keydown', e => {
   p.scrollIntoView();
 });
 notes();
+voices(S);
 $('.stars').addEventListener('click', () => $('.stars').classList.add('given'));
 $('#copy').onclick = async e => {
   const b = e.currentTarget,

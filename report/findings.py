@@ -266,6 +266,59 @@ def at(curve, x):
     return None
 
 
+def second_exam(load, keys):
+    """The contest in early summer, in the same form as the one in autumn."""
+    F = {k: load(f"spring_{k}") for k in keys}
+    F = {k: v for k, v in F.items() if v}
+    if not F:
+        return []
+    some, names = next(iter(F.values())), [""] + [NAMES[k] for k in F]
+    pick = lambda k, a, b: next(q["squared"] for q in F[k]["gain"] if (q["better"], q["worse"]) == (a, b))
+    cell = lambda v: f"{sign(v[0], 2)} ({sign(v[1], 2)} to {sign(v[2], 2)})"
+    return [
+        "### The same contest in early summer: explained change",
+        "Five weeks until the middle of June, " + ", ".join(f"{NAMES[k]} until {v['to']}" for k, v in F.items()) + ".",
+        table(
+            [[n] + [share(v["models"][n]["r2"] * 100) for v in F.values()] for n in some["models"]]
+            + [["ceiling"] + [f"{v['ceiling'] * 100:.1f}%" for v in F.values()]],
+            names,
+        ),
+        "Reduction of the squared error in early summer, with the 95 percent range from drawing whole test days again:",
+        table(
+            [
+                [f"{q['better']}, against {q['worse']}"] + [cell(pick(k, q["better"], q["worse"])) for k in F]
+                for q in some["gain"]
+            ],
+            names,
+        ),
+    ]
+
+
+def knowledge(load, keys):
+    """What each piece of knowledge adds to a forecast made one day before."""
+    K = {k: load(f"knowledge_{k}") for k in keys}
+    K = {k: v for k, v in K.items() if v}
+    if not K:
+        return []
+    names = [q["name"] for q in next(iter(K.values()))["steps"]]
+    day = lambda v, i: v["steps"][i]["by_horizon"]["24"] * 100
+    first = ["the habit alone explains"] + [f"{day(v, 0):.1f}%" for v in K.values()]
+    more = [
+        [n]
+        + [
+            f"{sign(day(v, i) - day(v, i - 1), 1, '')} ({sign(v['steps'][i]['gain_day'][1], 1)} to {sign(v['steps'][i]['gain_day'][2], 1)})"
+            for v in K.values()
+        ]
+        for i, n in enumerate(names)
+        if i
+    ]
+    return [
+        "### What each piece of knowledge adds, one day ahead",
+        "Points of explained change on top of the line before. In brackets the 95 percent range of the squared error that it removes.",
+        table([first, *more], [""] + [NAMES[k] for k in K]),
+    ]
+
+
 def numbers(keys, load):
     A, X = {k: load(k) for k in keys}, {k: load(f"extras_{k}") for k in keys}
     D, F = {k: load(f"dest_{k}") for k in keys}, {k: load(f"forecast_{k}") for k in keys}
@@ -404,6 +457,8 @@ def numbers(keys, load):
                 [[f"{a}, against {b}"] + [cell(g(k, a, b)) for k in f] for a, b in pair], [""] + [NAMES[k] for k in f]
             ),
         ]
+    out += second_exam(load, keys)
+    out += knowledge(load, keys)
     s = list(X[keys[0]]["newcomer"]["steps"])
     rows = [[n] + [f"{X[k]['newcomer']['steps'][n]['r2'] * 100:.1f}%" for k in keys] for n in s]
     rows.append(

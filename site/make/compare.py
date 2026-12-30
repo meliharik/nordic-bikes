@@ -2,9 +2,11 @@
 
     python site/make/compare.py norway --results results
     python site/make/compare.py hub --data data --context context --results results
+    python site/make/compare.py thesis --data data --context context --results results
 
 It puts the numbers of the city pages side by side, so those have to be made first. The page about all five cities also
-needs their cleaned rides, because it compares them in the one month that they share.
+needs their cleaned rides, because it compares them in the one month that they share, and the page about the thesis
+those of Tartu for its map.
 """
 
 import argparse
@@ -12,16 +14,15 @@ import json
 from pathlib import Path
 
 import citymap
+import machine
 import numpy as np
 import pandas as pd
-from pack import DATA, DAYS, drawn, likely, pack_steps, read, tidy, whole, write
+from machine import HIDDEN, NAMES, NO_GRAPH, ONE_GRAPH, TREES, TWO_GRAPHS, tomorrow
+from pack import DATA, DAYS, drawn, likely, read, tidy, whole, write
 from sklearn.linear_model import QuantileRegressor
 
 from bikelab.cities import CITIES
-from bikelab.geo import to_xy
 
-NAMES = {"tartu": "Tartu", "helsinki": "Helsinki", "oslo": "Oslo", "bergen": "Bergen", "trondheim": "Trondheim"}
-ONE_GRAPH, TWO_GRAPHS = "station graph", "station and route graph"
 # the rows of the table at the end, from the page of each city
 TABLE = """rides published laststands perday maxdayn maxdate mindayn mindate peak recordn once avgmin halfmin avgkm farkm
 pair1min t0 t0range rain_morning rain_morning_range per10 per10range climb1 climb1range vanlow vanhigh tidebikes tidehour
@@ -118,23 +119,6 @@ def in_no_hurry(c, data):
     return float((np.exp(y - needed) > 1.5).mean()) * 100
 
 
-def two_graphs(results):
-    """The stands of Tartu and the routes between them, for the drawing of the two graphs."""
-    g = read(results, "graphs_tartu")
-    centre = CITIES["tartu"].center
-
-    def metres(lat, lon):
-        x, y = to_xy(np.atleast_1d(lat), np.atleast_1d(lon), *centre)
-        return np.column_stack([np.round(x), np.round(y)]).astype(int)
-
-    stands = [[name, *metres(lat, lon)[0].tolist(), 0, 1] for name, lat, lon in g["stations"]]
-    ways = []
-    for *_, rides, _, _, _, _, path in g["routes"]:
-        q = np.cumsum(np.reshape(path, (-1, 2)), axis=0) / 1e5
-        ways.append([rides, pack_steps(metres(q[:, 0], q[:, 1]))])
-    return stands, {"out": g["out"], "ways": ways, "near": g["route_near"]}
-
-
 def hub(folder, a):
     F = side_by_side(NAMES, folder)
     study = {c: read(a.results, c) for c in NAMES}
@@ -145,15 +129,10 @@ def hub(folder, a):
     F["allm"] = f"{sum(study[c]['overview']['trips'] for c in NAMES) / 1e6:.0f}"
 
     # how much of tomorrow each city shows. In Tartu it is the network that learned elsewhere
-    tomorrow = lambda q: q["by_horizon"]["24"]["r2"] * 100  # the forecast made one day before
     percent = {c: tomorrow(model[c]["models"][TWO_GRAPHS]) for c in NAMES}
     best = {c: model[c]["ceiling"] * 100 for c in NAMES}
     last = max(borrowed["histories"], key=lambda q: q["days"])["models"]
     percent["tartu"], best["tartu"] = tomorrow(last["borrowed, two graphs"]), borrowed["ceiling"] * 100
-    gain = {
-        c: next(q["squared"][0] for q in model[c]["gain"] if (q["better"], q["worse"]) == (TWO_GRAPHS, ONE_GRAPH))
-        for c in NAMES
-    }
     for c in NAMES:
         early, evening = sum(month[c]["hours"][7:9]), sum(month[c]["hours"][18:])
         F.update({f"{c}_july": whole(month[c]["day"]), f"{c}_julyraw": round(month[c]["day"])})
@@ -162,15 +141,6 @@ def hub(folder, a):
         F.update({f"{c}_stand": whole(month[c]["stand"]), f"{c}_ceiling": whole(best[c])})
         if c != "tartu":
             F[f"{c}_rainraw"] = int(F[f"{c}_rain_morning"])
-    for word, name in (("borrowed", "borrowed, two graphs"), ("local", "local, two graphs"), ("usual", "usual level")):
-        v = tomorrow(last[name])
-        F[word], F[word + "raw"] = whole(v), round(v, 1)
-    F["gainmost"] = f"{max(gain[c] for c in NAMES if c != 'tartu'):.1f}"
-    missed = read(a.results, "doubt_planted_bergen")["missed"]
-    for word, name in (("found", TWO_GRAPHS), ("foundblind", "two graphs, streets hidden")):
-        v = 100 * (1 - missed[name][0])
-        F[word], F[word + "raw"] = whole(v), round(v, 1)
-
     # an average week of each city, as shares of its own rides
     weeks = []
     for c in NAMES:
@@ -213,7 +183,6 @@ def hub(folder, a):
             F[f"{c}_weather"] = f"{max(abs(y['weather']) for y in study[c]['weather']['years']):.0f}"
     F["pairsall"] = whole(sum(study[c]["hill_speed"]["pairs"] for c in NAMES))
 
-    stands, graph = two_graphs(a.results)
     D = {
         "names": list(NAMES.values()),
         "busy": drawn([month[c]["stand"] for c in NAMES]),
@@ -228,25 +197,11 @@ def hub(folder, a):
         "known": [
             [NAMES[c], *drawn([percent[c], best[c]])] for c in ("tartu", "helsinki", "oslo", "trondheim", "bergen")
         ],
-        "stands": stands,
-        "map": citymap.build("tartu", a.data, a.context),
-        "graph": graph,
-        "gain": {NAMES[c]: round(max(0, gain[c]), 2) for c in NAMES},
-        "borrow": [
-            [
-                q["days"],
-                *drawn(
-                    [tomorrow(q["models"][m]) for m in ("borrowed, two graphs", "local, two graphs", "usual level")]
-                ),
-            ]
-            for q in borrowed["histories"]
-            if q["days"] >= 3
-        ],
         "weeks": weeks,
         "weekrush": [int(F[f"{c}_rush"]) for c in NAMES],
         "climb": climb,
     }
-    ranks = [ONE_GRAPH, TWO_GRAPHS, "boosted trees", "network, no graph", "two graphs, streets hidden", "usual level"]
+    ranks = [ONE_GRAPH, TWO_GRAPHS, TREES, NO_GRAPH, HIDDEN, "usual level"]
     T = {
         "busy": (
             ["city", "rides_a_day_at_each_stand", "rides_a_day"],
@@ -284,26 +239,30 @@ def hub(folder, a):
                 for c in NAMES
             ],
         ),
-        "graphs": (
-            ["stand", *(f"partner_{k}" for k in range(1, 5))],
-            [[s[0], *(stands[j][0] for j in q[:4])] for s, q in zip(stands, graph["out"])],
-        ),
-        "gain": (["city", "error_removed_by_the_graph_of_routes_percent"], [[k, v] for k, v in D["gain"].items()]),
-        "borrow": (
-            ["days_of_local_rides", "trained_elsewhere", "trained_in_tartu", "the_usual_day"],
-            tidy(D["borrow"]),
-        ),
     }
+    return D, F, T
+
+
+def thesis(folder, a):
+    """The question of the thesis in all five cities, with the two graphs on the map of Tartu."""
+    D, F, T = {}, {}, {}
+    machine.thesis(a, read, D, F, T)
+    g = read(a.results, "graphs_tartu")
+    metres = machine.two_graphs(g, CITIES["tartu"].center, D)
+    del D["graph"]["at"]  # this map has no other stands
+    D["stands"] = [[name, *metres(lat, lon)[0].tolist(), 0, 1] for name, lat, lon in g["stations"]]
+    D["map"] = citymap.build("tartu", a.data, a.context)
+    T["graphs"] = machine.graphs_table(g)
     return D, F, T
 
 
 if __name__ == "__main__":
     q = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    q.add_argument("page", choices=["norway", "hub"])
+    q.add_argument("page", choices=["norway", "hub", "thesis"])
     q.add_argument("--data", default="data")
     q.add_argument("--context", default="context")
     q.add_argument("--results", default="results")
     q.add_argument("--out", default=DATA)
     a = q.parse_args()
-    data, facts, tables = {"norway": norway, "hub": hub}[a.page](a.out, a)
+    data, facts, tables = {"norway": norway, "hub": hub, "thesis": thesis}[a.page](a.out, a)
     write(a.page, data, facts, a.out, tables)

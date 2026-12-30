@@ -64,7 +64,7 @@
 <section class="part act" id="ml">
   <div class="lead">
     <h2>The interesting part</h2>
-    <p>If lanes decide where people ride, a model that knows the lanes should forecast better. That is the question of my master's thesis at the University of Tartu. The idea goes back to <a href="https://doi.org/10.1038/s44333-026-00110-7">a paper from 2026</a>, which adds a second graph, one of routes, to the usual graph of stations. I built a small version of it and tried it on five cities.</p>
+    <p>If lanes decide where people ride, a model that knows the lanes should forecast better. That is the question of my master's thesis at the University of Tartu. The idea goes back to <a href="https://doi.org/10.1038/s44333-026-00110-7">a paper from 2026</a>, which adds a second graph, one of routes, to the usual graph of stations. I built a small version of it and tried it on five cities. All of it is also <a href="https://meliharik.github.io/nordic-bikes/thesis/">a page with charts</a>, in plain words and in technical ones.</p>
   </div>
 </section>
 
@@ -171,6 +171,25 @@
 </section>
 {% endif %}
 
+{% if spring %}
+<section class="part" id="spring">
+  <div class="words">
+    <h2>The same answer in early summer</h2>
+    <p>{{ spring }}</p>
+  </div>
+</section>
+{% endif %}
+
+{% if pieces %}
+<section class="part" id="pieces">
+  <div class="words">
+    <h2>What the machine lives on</h2>
+    <p>{{ pieces }}</p>
+    {% if short %}<p>{{ short }}</p>{% endif %}
+  </div>
+</section>
+{% endif %}
+
 {% if T %}
 <section class="part" id="borrow">
   <div class="split">
@@ -205,7 +224,7 @@
       <p>The code, the data notes and every number on these pages are <a href="https://github.com/meliharik/nordic-bikes">on GitHub</a>.</p>
     </div>
     <div class="words">
-      <p>What to keep in mind: the forecasts are tested on autumn weeks in Norway and Finland and on one July week in Tartu. The networks are small and were trained on a laptop sized machine. Larger ones may squeeze out more. The street features are built from map tags, and a missing tag looks like a missing lane.</p>
+      <p>What to keep in mind: the forecasts are tested on five weeks in autumn and five in early summer in Norway and Finland, and on one July week in Tartu. The networks are small and were trained on a laptop sized machine. Larger ones may squeeze out more. The street features are built from map tags, and a missing tag looks like a missing lane.</p>
     </div>
   </div>
 </section>

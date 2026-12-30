@@ -13,6 +13,7 @@
   "oslo_open",
   "bergen_open",
   "trondheim_open",
+  "thesis_lane",
   "star_path"
  ],
  "doors": [
@@ -57,20 +58,6 @@
    "y": 80
   }
  ],
- "more": [
-  [
-   "https://meliharik.github.io/norway-bike-analysis/",
-   "Norway"
-  ],
-  [
-   "https://meliharik.github.io/helsinki-bike-analysis/",
-   "Helsinki"
-  ],
-  [
-   "https://meliharik.github.io/tartu-bike-analysis/",
-   "Tartu"
-  ]
- ],
  "credits": "Rides: city of Tartu, Helsinki Region Transport (HSL), City Bike Finland and the city bikes of Oslo, Bergen and Trondheim. Map: OpenStreetMap contributors. Weather: Open Meteo.",
  "dataset": "Shared bikes in Tartu, Helsinki, Oslo, Bergen and Trondheim compared",
  "licence": [
@@ -109,8 +96,8 @@
         <li><a href="#hurry"><b>{{tartu_late}}%</b><span>of the rides in Tartu were in no hurry. In the other cities it is one in five or six.</span></a></li>
         <li><a href="#climb"><b>+{{regular_up}}%</b><span>time is what a gentle slope costs on a regular bike in Tartu, and the other cities pay for it too. On an electric bike it is +{{electric_up}}%.</span></a></li>
         <li><a href="#frost"><b>{{helsinki_t0}}%</b><span>of the rides in Helsinki are gone on a day at freezing point, compared with 15 degrees. Oslo minds the cold the least and loses {{oslo_t0}}%.</span></a></li>
-        <li><a href="#gain"><b>{{gainmost}}%</b><span>is the most that a graph of the streets takes off the error of a forecast in a city with years of rides. The past already knows the street.</span></a></li>
-        <li><a href="#borrow"><b>{{borrowed}}%</b><span>of the ups and downs in Tartu are explained one day ahead by a network that was never trained there. Trained in Tartu, it reaches {{local}}%.</span></a></li>
+        <li><a href="https://meliharik.github.io/nordic-bikes/thesis/#hidden"><b>{{thesis.hiddenmost}}%</b><span>is the most that street details change the error of a forecast in a city with years of rides. The past already knows the street.</span></a></li>
+        <li><a href="https://meliharik.github.io/nordic-bikes/thesis/#borrow"><b>{{thesis.borrowed}}%</b><span>of the ups and downs in Tartu are explained one day ahead by a network that was never trained there. Trained in Tartu, it reaches {{thesis.local}}%.</span></a></li>
       </ol>
     </div>
   </section>
@@ -170,34 +157,21 @@
   <section id="known" data-part="The machine">
     <div class="panel">
       <h2>How much of tomorrow can be known?</h2>
-      <p>A machine forecasts how many bikes will leave each stand in each hour. A part is always chance: one person decides to ride or not. The outline is the most that any forecast can reach, violet is what mine explains. The one for Tartu learned in the other four cities.</p>
+      <p class="plain">A machine forecasts how many bikes will leave each stand in each hour. A part is always chance: one person decides to ride or not. The outline is the most that any forecast can reach, violet is what mine explains. The one for Tartu learned in the other four cities.</p>
+      <p class="tech">R² over all stands and open hours, one day ahead, on the last five weeks of each city, in Tartu on the last seven days. The machine is a neural network on two graphs, one of stands and one of routes. The outline is one minus mean over variance, what is left if riders decide on their own. For Tartu the network was trained only in the other four cities.</p>
     </div>
   </section>
-  <section id="graphs" data-part="The machine">
+  <section id="thesis" data-part="The machine" data-photo="thesis_lane">
     <div class="panel">
-      <h2>Two graphs of the same city</h2>
-      <p>My thesis asks if a forecast gets better when it knows the streets. In the first graph the points are stands, joined when they trade bikes. In the second the points are routes, joined when they share streets. Each route knows its climb, its lanes and its traffic.</p>
+      <h2>Do streets know where bikes will go?</h2>
+      <p>This is the question of my master's thesis: does a forecast get better when the machine knows the lanes, the hills and the traffic of a city? It has a page of its own, with the answer in plain words and all the technical details.</p>
+      <dl class="nums">
+        <div><dt>networks trained</dt><dd>{{thesis.networks}}</dd></div>
+        <div><dt>cities</dt><dd>5</dd></div>
+      </dl>
+      <div class="row"><a class="go" href="https://meliharik.github.io/nordic-bikes/thesis/">Open the thesis page</a></div>
     </div>
-  </section>
-  <section id="gain" data-part="The machine">
-    <div class="panel">
-      <h2>The past already knows the street</h2>
-      <p>Where a city has years of rides, the second graph adds almost nothing. A stand carries its hills and lanes in its own numbers. In Tartu, with one month of data, it helps, but only back to what a plain rule already knew.</p>
-      <div class="bars" style="--max:{{foundraw}}">
-        <h3>To test this I erased every fifth ride in Bergen, by a rule that only streets explain. Part of the rule that was found</h3>
-        <dl><div class="it" style="--v:{{foundraw}}"><dt>With the streets</dt><dd>{{found}}%</dd></div><div class="ref" style="--v:{{foundblindraw}}"><dt>Without them</dt><dd>{{foundblind}}%</dd></div></dl>
-      </div>
-    </div>
-  </section>
-  <section id="borrow" data-part="The machine">
-    <div class="panel">
-      <h2>The best model for Tartu has never been there</h2>
-      <p>I trained the same network on the four other cities and let it forecast Tartu. After three days of looking at local rides it beats the plain rule, and also the network that was trained in Tartu.</p>
-      <div class="bars" style="--max:{{borrowedraw}}">
-        <h3>Ups and downs explained, with 24 days of local rides</h3>
-        <dl><div class="it" style="--v:{{borrowedraw}}"><dt>Trained in the other four</dt><dd>{{borrowed}}%</dd></div><div class="ref" style="--v:{{usualraw}}"><dt>The usual day</dt><dd>{{usual}}%</dd></div><div class="ref" style="--v:{{localraw}}"><dt>Trained in Tartu</dt><dd>{{local}}%</dd></div></dl>
-      </div>
-    </div>
+    <p class="credit">A cycle path in Helsinki. {{by:thesis_lane}}</p>
   </section>
   <section id="numbers" class="tall" data-part="All numbers">
     <div class="panel sheet">

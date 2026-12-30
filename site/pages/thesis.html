@@ -1,0 +1,205 @@
+<!--{
+ "id": "thesis",
+ "title": "Do streets know where bikes will go?",
+ "description": "My master's thesis in pictures. Does a forecast of shared bikes get better when it knows the streets? {{networks}} neural networks, five cities, {{learned}} million rides, and two explanations: in plain words and technical.",
+ "maplabel": "Charts about forecasts of shared bikes, and a map of Tartu. What they show is also written in the text beside them.",
+ "first": "open",
+ "repo": "meliharik/nordic-bikes",
+ "lastpart": "All numbers",
+ "starphoto": "star_lamp",
+ "photos": [
+  "thesis_lane",
+  "oslo_cross",
+  "tartu_bridge",
+  "star_lamp"
+ ],
+ "credits": "Rides: city of Tartu, Helsinki Region Transport (HSL), City Bike Finland and the city bikes of Oslo, Bergen and Trondheim. Map: OpenStreetMap contributors. Weather: Open Meteo.",
+ "dataset": "Forecasts of bike share demand in five cities, with and without street data",
+ "licence": [
+  "The licence of each city",
+  "https://github.com/meliharik/nordic-bikes#data-and-licences"
+ ],
+ "period": "2019-07/2026-10",
+ "place": "Estonia, Finland and Norway",
+ "extra": {}
+}-->
+  <section id="open" data-part="The question" data-photo="thesis_lane" data-way="columns">
+    <div class="panel">
+      <h1 class="long">Do streets know where bikes will go?</h1>
+      <p>My master's thesis asks if a forecast of shared bikes gets better when the machine knows the streets: their lanes, their hills, their traffic. I tried it in five cities.</p>
+      <dl class="nums">
+        <div><dt>million rides</dt><dd>{{learned}}</dd></div>
+        <div><dt>cities</dt><dd>5</dd></div>
+        <div><dt>networks trained</dt><dd>{{networks}}</dd></div>
+      </dl>
+      <div class="row"><a class="go" href="#one">Start</a><span class="by">By <a href="https://meliharik.dev/">Melih Arık</a>, {{updated}}</span></div>
+    </div>
+    <p class="credit">A cycle path in Helsinki. {{by:thesis_lane}}</p>
+  </section>
+  <section id="one" data-part="The question">
+    <div class="panel">
+      <h2>One stand, one hour, one number</h2>
+      <p class="plain">That is the task: how many bikes will leave a stand in an hour of tomorrow? Grey is what really happened at {{one}} in Oslo, violet is what the machine had said a day before. It knows the rhythm of the stand. It cannot know if one more person decides to ride.</p>
+      <p class="tech">The target is the number of departures at a stand in an hour, forecast 1, 3, 6 and 24 hours ahead. The network gives the mean of a Poisson distribution and learns with its likelihood. Where counts are small, most of the variance is chance, so R² has a ceiling: one minus mean over variance, {{oslo_best}}% in Oslo.</p>
+      <div class="bars" style="--max:{{oslo_best}}">
+        <h3>Ups and downs explained at all stands in Oslo</h3>
+        <dl><div class="ref" style="--v:{{oslo_best}}"><dt>The best possible, the rest is chance</dt><dd>{{oslo.ceiling}}%</dd></div><div class="it" style="--v:{{oslo_two}}"><dt>The machine</dt><dd>{{oslo.machine}}%</dd></div><div class="ref" style="--v:{{oslo_habit}}"><dt>The usual day</dt><dd>{{oslo.usual}}%</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="brief" class="tall" data-part="The question">
+    <div class="panel sheet split">
+      <div>
+        <h2>The answer in six findings</h2>
+        <p>Streets decide where people ride. They say almost nothing new about tomorrow, because the past of every stand has seen them already. They can help where there is no past.</p>
+        <p>Each line leads to its chart. The charts have two explanations, one in plain words and one for specialists.</p>
+      </div>
+      <ol class="finds">
+        <li><a href="#lanes"><b>5 of 5</b><span>cities have more rides to places that a cycle lane leads to all the way, between {{lanelow}} and {{lanehigh}}% more. To people, streets do matter.</span></a></li>
+        <li><a href="#contest"><b>+{{payshigh}}</b><span>points is what learning adds to the habit of the stands in {{payscity}} while the season ends. Everywhere else, and in early summer, it is {{payslow}} to {{paysrest}}. The two graphs add next to nothing after that.</span></a></li>
+        <li><a href="#hidden"><b>{{hiddenmost}}%</b><span>is the most that street details change the error of a forecast in these four cities, in autumn and in early summer.</span></a></li>
+        <li><a href="#blind"><b>{{foundblind}}%</b><span>of a rule that only streets explain was found by a machine that has never seen a street. It had read it in the past of each stand.</span></a></li>
+        <li><a href="#fresh"><b>{{oslo_fresh}}</b><span>points is what streets add in Oslo when a stand has no past. Here they can help, though not in every city.</span></a></li>
+        <li><a href="#borrow"><b>{{borrowed}}%</b><span>of the ups and downs in Tartu are explained one day ahead by a network that was never trained there. None that was trained there does better.</span></a></li>
+      </ol>
+    </div>
+  </section>
+  <section id="lanes" data-part="The idea">
+    <div class="panel">
+      <h2>People ride where the lanes are</h2>
+      <p class="plain">Take two places of the same size, equally far away. If a cycle lane leads all the way to one of them, it gets more rides, in all five cities. So streets matter to people. Can a forecast use that?</p>
+      <p class="tech">A Poisson gravity model with an own size for every origin and every destination. Distance enters in pieces, next to climb, main roads and the share of the likely route that has cycling infrastructure. The ranges use robust standard errors. Cities build lanes where people ride already, so this is a pattern and not the effect of a new lane.</p>
+      <dl class="rows">
+        <div><dt>{{lanehighcity}}<small>likely {{helsinki_lanerange}}</small></dt><dd>+{{helsinki_lane}}%</dd></div>
+        <div><dt>Tartu<small>likely {{tartu_lanerange}}</small></dt><dd>+{{tartu_lane}}%</dd></div>
+        <div><dt>{{lanelowcity}}<small>likely {{trondheim_lanerange}}</small></dt><dd>+{{trondheim_lane}}%</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="graphs" data-part="The idea">
+    <div class="panel">
+      <h2>Two graphs of the same city</h2>
+      <p class="plain">The machine sees Tartu twice. First as stands, joined when they trade bikes. Then as routes, joined when they share streets, and every route knows its climb, its lanes and its traffic. The second graph is the idea that my thesis tests.</p>
+      <p class="tech">The second graph follows <a href="https://doi.org/10.1038/s44333-026-00110-7">Behroozi and Shabanpour (2026)</a>. Graph one has four relations: the ten strongest partners in each direction, the six nearest stands, the six whose demand moves together. Graph two has the 600 busiest routes with length, detour, flow, climb, descent, cycling infrastructure, traffic stress and main roads. Each is joined to the eight routes that share the most street with it.</p>
+    </div>
+  </section>
+  <section id="network" data-part="The idea">
+    <div class="panel">
+      <h2>How the machine gets to its number</h2>
+      <p class="plain">It begins with a habit: what this stand usually does at this hour. Then it looks at the last hours, the calendar and the weather. It hears from other stands, and from the routes and their streets. In the end it moves the habit up or down, and that is the forecast.</p>
+      <p class="tech">For every stand 21 inputs from its past, 19 for the hour and the horizon, 18 for the surroundings. A state of 48 numbers for a stand and 24 for a route. Two rounds of messages between stands, one between routes, and a gate that decides how much a stand takes from its routes. The output corrects the usual level on the log scale. {{weights}} weights, AdamW, early stopping, three random starts averaged. It is my own small version of the network in the paper.</p>
+    </div>
+  </section>
+  <section id="rules" data-part="The test" data-photo="oslo_cross" data-way="columns">
+    <div class="panel">
+      <h2>{{networks}} networks, one exam</h2>
+      <p>Each network learned from the first months of a city and was then asked about weeks that it had never seen. None is judged by a lucky day: every one was trained three times, and the three answers were averaged.</p>
+      <dl class="nums">
+        <div><dt>million numbers asked for</dt><dd>{{asked}}</dd></div>
+        <div><dt>exams, two seasons</dt><dd>{{exams}}</dd></div>
+      </dl>
+    </div>
+    <p class="credit">Grønland in Oslo, in the evening sun. {{by:oslo_cross}}</p>
+  </section>
+  <section id="exam" data-part="The test">
+    <div class="panel">
+      <h2>The exam is always in the future</h2>
+      <p class="plain">The machine learns from the long grey part, picks its best version in the weeks after it, and is asked about the last ones. I held the exam twice, in autumn and in early summer, because one season can be luck. Tartu has published every ride of only one month.</p>
+      <p class="tech">Every open hour of the exam is forecast from 1, 3, 6 and 24 hours before, and nothing after that moment enters. The usual level uses finished days only. Differences between two models come with a range from drawing whole days of the exam again, 4,000 times. One weakness: the weather of the target hour is the real one, as if the weather forecast were perfect.</p>
+      <dl class="rows">
+        <div><dt>Weeks to choose, weeks of exam<small>four days and one week in Tartu</small></dt><dd>4 and 5</dd></div>
+        <div><dt>Stands in the exam, all cities</dt><dd>{{examstands}}</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="contest" data-part="The answer">
+    <div class="panel">
+      <h2>Learning pays, the graphs hardly do</h2>
+      <p class="plain">Every line is a city, every point a method, from the simplest to the largest. Learning from the past and the weather is worth {{payslow}} to {{payshigh}} points in the big cities, in early summer {{payslow_s}} to {{payshigh_s}}. After that the lines are flat, with one graph and with two. In Tartu a month is too short, and no method beats the habit.</p>
+      <p class="tech">R² one day ahead. The trees are LightGBM with the same inputs as the networks. Over four cities and two exams the graph of stands changes the squared error by {{firstlow}} to {{firsthigh}}%, the graph of routes by {{secondlow}} to {{secondhigh}}%, where plus is better. In Tartu they help the network by {{tartu_first}}% and {{tartu_second}}%, back to the level of the habit.</p>
+    </div>
+  </section>
+  <section id="hidden" data-part="The answer">
+    <div class="panel">
+      <h2>Hide the streets, and nothing happens</h2>
+      <p class="plain">I ran the same machine again and covered its eyes: no lanes, no traffic, no main roads. In four cities the forecast is as good as before, in autumn and in early summer. In Tartu, with one month of rides, the streets help a little. The dot is the best guess, the line the likely range.</p>
+      <p class="tech">Change of the squared error when cycling infrastructure, traffic stress and main roads are set to zero in the graph of routes, paired over the days of the exam. In Tartu they take off {{tartu_streets}}%, likely {{tartu_streetsrange}}. But street details handed to the wrong routes take off {{tartu_shuffled}}% as well, so most of it is not about streets.</p>
+    </div>
+  </section>
+  <section id="blind" data-part="The answer">
+    <div class="panel">
+      <h2>Was the exam blind?</h2>
+      <p class="plain">A test that finds nothing may simply not see. So I erased every fifth ride in Bergen, by a rule that only streets explain: in rain, rides vanish on ways without a lane. A machine that knows no streets found {{foundblind}}% of my rule anyway. The past already knows the street.</p>
+      <p class="tech">In rain a ride is removed with a chance equal to the share of its route without cycling infrastructure, {{erased}}% of all rides. The part found is one minus the coefficient of the known effect in a Poisson regression on the forecast. Two more doubts: with {{reachroutes}} routes in Trondheim, {{reachshare}}% of its rides, the second graph removes {{reachgain}}% of the error, likely {{reachrange}}. And the clearest street effect in real rides, lanes in the rain of Helsinki, would remove {{worth}}% if it were known exactly.</p>
+    </div>
+  </section>
+  <section id="pieces" data-part="The answer">
+    <div class="panel">
+      <h2>What the machine lives on</h2>
+      <p class="plain">If it is not the streets, what is it? I gave the machine one piece of knowledge after the other. The last days and the weather carry almost everything. In Helsinki yesterday counts the most, because the exam fell into the last weeks of its season. What lies around a stand adds nothing new: offices and schools have shaped its habit long ago. In Tartu every new piece makes it worse: one month is too short to learn from.</p>
+      <p class="tech">The network without a graph, trained from scratch for each step, three random starts each, scored by R² one day ahead. The steps are nested, so a later one shows only what the earlier ones do not carry. How much the season matters shows in the simplest rule: to adjust the habit of a stand to yesterday brings {{helsinki_catch}} points in Helsinki in autumn and {{helsinki_catch_s}} in early summer. The losses in Tartu are overfitting: 20 days to learn from, 4 to stop. Seven days of exam are too few to be sure of any single one.</p>
+    </div>
+  </section>
+  <section id="fresh" data-part="Where streets help">
+    <div class="panel">
+      <h2>A new stand has no past</h2>
+      <p class="plain">Here the streets could speak. I covered up every stand and guessed how busy it is from what lies around it, and then also from its streets. In Oslo they make the guess clearly better, in Helsinki a little. In Tartu and Bergen it could be chance, and in the small network of Trondheim they mislead.</p>
+      <p class="tech">Rides a day on the log scale, five folds, twelve rounds, the mean of a ridge regression and extremely randomised trees. Streets are lanes, stress and main roads on the ways to other stands and within 400 metres. Likely ranges in points, from drawing stands again: Oslo {{oslo_freshrange}}, Helsinki {{helsinki_freshrange}}, Tartu {{tartu_freshrange}}, Bergen {{bergen_freshrange}}, Trondheim {{trondheim_freshrange}}.</p>
+    </div>
+  </section>
+  <section id="borrow" data-part="Where streets help">
+    <div class="panel">
+      <h2>The best machine for Tartu has never been there</h2>
+      <p class="plain">A new city has no past either. I trained the same network on the four other cities and let it forecast Tartu. After three days of looking at local rides it beats the habit of the stands, and also the network that was trained in Tartu.</p>
+      <p class="tech">The network with two graphs, trained in turn on Helsinki, Oslo, Bergen and Trondheim, then used in Tartu without any training there. Only the usual level is refreshed with local days. With 24 of them its squared error is {{borrowgain}}% lower than that of the habit, likely {{borrowrange}}. Training it further on the local days made it worse.</p>
+      <div class="bars" style="--max:{{borrowedraw}}">
+        <h3>Ups and downs explained, with 24 days of local rides</h3>
+        <dl><div class="it" style="--v:{{borrowedraw}}"><dt>Trained in the other four</dt><dd>{{borrowed}}%</dd></div><div class="ref" style="--v:{{usualraw}}"><dt>The habit alone</dt><dd>{{usual}}%</dd></div><div class="ref" style="--v:{{localraw}}"><dt>Trained in Tartu</dt><dd>{{local}}%</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section id="means" data-part="Where streets help" data-photo="tartu_bridge">
+    <div class="panel">
+      <h2>What I take from it</h2>
+      <p>To forecast tomorrow at a stand with a history, look at its past and at the weather. Building a map of all lanes for it is not worth the work.</p>
+      <p>Ask the streets where the past is silent: where should a new stand go, what could a new lane change, how does a city begin that has no rides yet.</p>
+      <p>And hide things from a machine before you believe that it needs them.</p>
+    </div>
+    <p class="credit">The arch bridge of Tartu. {{by:tartu_bridge}}</p>
+  </section>
+  <section id="numbers" class="tall" data-part="All numbers">
+    <div class="panel sheet">
+      <h2>The whole contest</h2>
+      <p>Ups and downs explained one day ahead, in percent. Large is the exam in autumn, small the one in early summer. Tartu has only July 2019.</p>
+      <div class="wide" tabindex="0" role="region" aria-label="All methods in all cities"><table>
+        <thead><tr><td></td><th scope="col">Tartu</th><th scope="col">Helsinki</th><th scope="col">Oslo</th><th scope="col">Bergen</th><th scope="col">Trondheim</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">The usual day of a stand, refreshed every night</th><td>{{tartu_habit}}</td><td>{{helsinki_habit}}<small>{{helsinki_habit_s}}</small></td><td>{{oslo_habit}}<small>{{oslo_habit_s}}</small></td><td>{{bergen_habit}}<small>{{bergen_habit_s}}</small></td><td>{{trondheim_habit}}<small>{{trondheim_habit_s}}</small></td></tr>
+          <tr><th scope="row">The same, adjusted to yesterday</th><td>{{tartu_adjusted}}</td><td>{{helsinki_adjusted}}<small>{{helsinki_adjusted_s}}</small></td><td>{{oslo_adjusted}}<small>{{oslo_adjusted_s}}</small></td><td>{{bergen_adjusted}}<small>{{bergen_adjusted_s}}</small></td><td>{{trondheim_adjusted}}<small>{{trondheim_adjusted_s}}</small></td></tr>
+          <tr><th scope="row">Boosted trees</th><td>{{tartu_trees}}</td><td>{{helsinki_trees}}<small>{{helsinki_trees_s}}</small></td><td>{{oslo_trees}}<small>{{oslo_trees_s}}</small></td><td>{{bergen_trees}}<small>{{bergen_trees_s}}</small></td><td>{{trondheim_trees}}<small>{{trondheim_trees_s}}</small></td></tr>
+          <tr><th scope="row">Neural network without a graph</th><td>{{tartu_net}}</td><td>{{helsinki_net}}<small>{{helsinki_net_s}}</small></td><td>{{oslo_net}}<small>{{oslo_net_s}}</small></td><td>{{bergen_net}}<small>{{bergen_net_s}}</small></td><td>{{trondheim_net}}<small>{{trondheim_net_s}}</small></td></tr>
+          <tr><th scope="row">With the graph of stands</th><td>{{tartu_one}}</td><td>{{helsinki_one}}<small>{{helsinki_one_s}}</small></td><td>{{oslo_one}}<small>{{oslo_one_s}}</small></td><td>{{bergen_one}}<small>{{bergen_one_s}}</small></td><td>{{trondheim_one}}<small>{{trondheim_one_s}}</small></td></tr>
+          <tr><th scope="row">With both graphs</th><td>{{tartu_two}}</td><td>{{helsinki_two}}<small>{{helsinki_two_s}}</small></td><td>{{oslo_two}}<small>{{oslo_two_s}}</small></td><td>{{bergen_two}}<small>{{bergen_two_s}}</small></td><td>{{trondheim_two}}<small>{{trondheim_two_s}}</small></td></tr>
+          <tr><th scope="row">Both graphs, street details hidden</th><td>{{tartu_blind}}</td><td>{{helsinki_blind}}<small>{{helsinki_blind_s}}</small></td><td>{{oslo_blind}}<small>{{oslo_blind_s}}</small></td><td>{{bergen_blind}}<small>{{bergen_blind_s}}</small></td><td>{{trondheim_blind}}<small>{{trondheim_blind_s}}</small></td></tr>
+          <tr><th scope="row">The best possible</th><td>{{tartu_best}}</td><td>{{helsinki_best}}<small>{{helsinki_best_s}}</small></td><td>{{oslo_best}}<small>{{oslo_best_s}}</small></td><td>{{bergen_best}}<small>{{bergen_best_s}}</small></td><td>{{trondheim_best}}<small>{{trondheim_best_s}}</small></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+  <section id="method" class="tall" data-part="All numbers">
+    <div class="panel sheet split">
+      <div>
+        <h2>How this was made</h2>
+        <p>This is the experiment that prepares my thesis, not the thesis itself. The code, the tables and all results are public, so everything can be checked and done again.</p>
+        <p class="links"><a href="https://github.com/{{repo}}/blob/main/bikelab/twograph.py">The network</a><a href="https://github.com/{{repo}}/blob/main/bikelab/forecast.py">The contest</a><a href="https://github.com/{{repo}}/blob/main/bikelab/doubts.py">The doubts</a><a href="{{tables}}">All tables</a><a href="https://github.com/{{repo}}/blob/main/FINDINGS.md">All findings</a></p>
+      </div>
+      <div class="told">
+        <div><h3>The data</h3><p>Every published ride of five cities, cleaned by the same rules. Weather from Open Meteo, streets, lanes and places from OpenStreetMap, heights from public terrain data. The rides say where they start and end, so the streets on the way are the likely ones, not the real ones.</p></div>
+        <div><h3>The network</h3><p>A small version of the network by <a href="https://doi.org/10.1038/s44333-026-00110-7">Behroozi and Shabanpour (2026)</a>, written from scratch in PyTorch. Theirs was made for Pittsburgh. A larger one, or their own, may find more than mine.</p></div>
+        <div><h3>The exam</h3><p>Later weeks than the ones it learned from, two seasons, three random starts, and simple rules as opponents that learn every night. Placebos: streets hidden, streets handed to the wrong routes, and a rule planted by me.</p></div>
+        <div><h3>What it cannot say</h3><p>What a new lane does to a city: for that, somebody has to build one and count before and after. The cities do not show when a stand was empty or full, so rides that nobody could start are missing. The weather in the exam is the real one, not a forecast.</p></div>
+        <div><h3>Do it again</h3><p>One command for each step is written in the <a href="https://github.com/{{repo}}#readme">readme</a>. Trondheim takes a few minutes on a laptop, all five cities one night. If you find a mistake, <a href="https://github.com/{{repo}}/issues">write to me on GitHub</a>.</p></div>
+        <div><h3>Who made it</h3><p><a href="https://meliharik.dev/">Melih Arık</a>, software engineer and master's student at the University of Tartu. The topic of the thesis is bike share demand forecasting in Tartu with graph neural networks.</p></div>
+      </div>
+    </div>
+  </section>

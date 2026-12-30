@@ -60,3 +60,23 @@ CITIES = {
         has_gps=True,
     ),
 }
+
+# The three kinds of stands that their hours show: a name from me and a role. The key is the busiest stand of the kind,
+# so a study with other groups fails loudly.
+KINDS = {
+    "Kirkeristen": ("Offices", "work"),
+    "Torggata": ("Town, all day", "centre"),
+    "Olaf Ryes plass": ("Homes", "home"),
+    "St. Jakobs Plass": ("Offices", "work"),
+    "Torgallmenningen": ("Town, all day", "centre"),
+    "Nykirken": ("Homes", "home"),
+    "Pirbadet": ("Campus and offices", "work"),
+    "Studentersamfundet": ("Town and students", "centre"),
+    "Lademoparken": ("Homes", "home"),
+    "Itämerentori": ("Offices and stations", "work"),
+    "Arielinkatu": ("Free time, late nights", "centre"),
+    "Ympyrätalo": ("Homes", "home"),
+    "Sepa turg": ("Campus and work", "work"),
+    "Uueturu": ("Town centre", "centre"),
+    "Vabadussild": ("Homes", "home"),
+}

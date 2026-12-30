@@ -12,6 +12,22 @@ export const brief = sheet;
 export const numbers = sheet;
 export const method = sheet;
 
+/** Where to go from here. The photo before it is cut into pieces, and every piece becomes the photo of a city. */
+export function next() {
+  const el = $('#next'),
+    list = [...el.querySelectorAll('.card img')];
+  return {
+    ...sheet(),
+    columns: () => {
+      const top = el.getBoundingClientRect();
+      return list.map(img => {
+        const r = img.getBoundingClientRect();
+        return { x: r.left - top.left, y: r.top - top.top, w: r.width, h: r.height, color: '#17181b', img };
+      });
+    },
+  };
+}
+
 /** Every year as it was counted, and with the weather that is usual for its weeks. */
 export const normal = pair('normal', (D, S) => {
   const Q = D.normal.filter(q => q[0] >= (D.normalfrom ?? 0)),
@@ -290,12 +306,13 @@ function lines(g, text, w) {
   return out;
 }
 
-/** What stands around a busy stand: the best guess as a dot, the likely range as a line. */
-export function drivers(S, D) {
-  const el = $('#drivers'),
-    Q = D.drivers,
-    a = Math.floor(Math.min(0, ...Q.map(q => q[2])) / 10) * 10,
-    b = Math.ceil(Math.max(0, ...Q.map(q => q[3])) / 10) * 10;
+/** One line for each row: the best guess as a dot, the likely range as a line. Rows are [name, value, low, high, more]. */
+export const ranges = (id, make) => (S, D) => {
+  const el = $('#' + id),
+    o = make(D, S),
+    Q = o.rows,
+    [a, b] = o.x,
+    say = (v, d = o.digits || 0) => (+v.toFixed(d) ? signed(v, d) : num(0, d)) + (o.unit ?? '%');
   let hot = -1,
     t0 = 0,
     seen = false;
@@ -303,7 +320,7 @@ export function drivers(S, D) {
     const q = S.room(el),
       n = S.narrow,
       l = n ? 122 : 232 * S.f,
-      r = n ? 44 : 70 * S.f,
+      r = n ? 44 : 78 * S.f,
       h = Math.min((q.h - (n ? 60 : 110)) / Q.length, n ? 54 : 62 * S.f),
       y = q.y + (q.h - h * Q.length) / 2 + (n ? 12 : 14);
     return { x: q.x + l, y, w: Math.min(q.w - l - r, 900), h, l, r, n };
@@ -320,13 +337,7 @@ export function drivers(S, D) {
       const c = box(),
         i = Math.floor((y - c.y) / c.h);
       hot = i >= 0 && i < Q.length && x > c.x - c.l && x < c.x + c.w + c.r ? i : -1;
-      tip(
-        hot < 0
-          ? ''
-          : `<b>${Q[hot][0]}</b><br>${signed(Q[hot][1])}% rides<br>likely ${signed(Q[hot][2])} to ${signed(Q[hot][3])}%`,
-        x,
-        y,
-      );
+      tip(hot < 0 ? '' : o.read(Q[hot], say), x, y);
       S.wake();
     },
     away() {
@@ -343,20 +354,13 @@ export function drivers(S, D) {
     draw(g, now) {
       const c = box(),
         u = calm ? 1 : clamp((now - t0) / 1500, 0, 1),
-        X = v => c.x + ((v - a) / (b - a)) * c.w,
+        X = v => c.x + ((clamp(v, a, b) - a) / (b - a)) * c.w,
         low = c.y + c.h * Q.length;
-      S.caption(
-        g,
-        el,
-        c.n ? 'Rides at a stand with more of this' : 'Rides at a stand that has clearly more of this than others',
-        '',
-        1,
-        c.y - (c.n ? 14 : 30),
-      );
+      S.caption(g, el, c.n ? o.short : o.text, '', 1, c.y - (c.n ? 14 : 30));
       g.textBaseline = 'middle';
       g.font = `400 ${c.n ? 12.5 : 14.5 * S.f}px ${FONT}`;
-      const step = b - a > 90 || c.n ? 40 : 20;
-      for (let v = Math.ceil(a / step) * step; v <= b; v += step) {
+      const step = c.n ? o.step * 2 : o.step;
+      for (let v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) {
         g.beginPath();
         g.moveTo(Math.round(X(v)) + 0.5, c.y);
         g.lineTo(Math.round(X(v)) + 0.5, low);
@@ -365,17 +369,24 @@ export function drivers(S, D) {
         g.stroke();
         g.fillStyle = '#93959b';
         g.textAlign = 'center';
-        g.fillText(v ? `${signed(v)}%` : 'same', X(v), low + (c.n ? 13 : 20));
+        g.fillText(v ? say(v, 0) : o.zero || 'same', X(v), low + (c.n ? 13 : 20));
       }
-      Q.forEach(([name, v, lo, hi], i) => {
+      Q.forEach(([name, v, lo, hi, more], i) => {
         const e = ease(clamp(u * 1.9 - (i / Q.length) * 0.9, 0, 1)),
           y = c.y + (i + 0.5) * c.h,
-          col = i === hot ? YOU : REAL;
+          col = i === hot ? YOU : o.color?.(Q[i]) || REAL;
         g.font = `400 ${c.n ? 13 : 16 * S.f}px ${FONT}`;
         g.textAlign = 'left';
         g.fillStyle = i === hot ? '#fff' : '#dcdcd9';
         const t = lines(g, name, c.l - (c.n ? 8 : 24));
-        t.forEach((q, k) => g.fillText(q, c.x - c.l, y + (k - (t.length - 1) / 2) * (c.n ? 14 : 19 * S.f)));
+        if (name !== Q[i - 1]?.[0] || !more)
+          t.forEach((q, k) => g.fillText(q, c.x - c.l, y + (k - (t.length - 1) / 2) * (c.n ? 14 : 19 * S.f)));
+        if (more) {
+          g.textAlign = 'right';
+          g.fillStyle = '#93959b';
+          g.font = `400 ${c.n ? 12 : 14.5 * S.f}px ${FONT}`;
+          g.fillText(more, c.x - (c.n ? 8 : 24), y);
+        }
         if (e <= 0) return;
         g.beginPath();
         g.moveTo(X(mix(v, lo, e)), y);
@@ -389,13 +400,27 @@ export function drivers(S, D) {
           g.font = `600 ${16 * S.f}px ${FONT}`;
           g.fillStyle = '#fff';
           g.textAlign = 'right';
-          g.fillText(`${signed(v)}%`, c.x + c.w + c.r, y);
+          g.fillText(say(v), c.x + c.w + c.r, y);
         }
       });
       return u < 1;
     },
   };
-}
+};
+
+/** What stands around a busy stand. */
+export const drivers = ranges('drivers', D => {
+  const a = Math.floor(Math.min(0, ...D.drivers.map(q => q[2])) / 10) * 10,
+    b = Math.ceil(Math.max(0, ...D.drivers.map(q => q[3])) / 10) * 10;
+  return {
+    rows: D.drivers,
+    x: [a, b],
+    step: b - a > 90 ? 40 : 20,
+    text: 'Rides at a stand that has clearly more of this than others',
+    short: 'Rides at a stand with more of this',
+    read: ([name, v, lo, hi], say) => `<b>${name}</b><br>${say(v)} rides<br>likely ${signed(lo)} to ${say(hi)}`,
+  };
+});
 
 /** A small column chart in the text. */
 const spark = (title, v, from, to) => {

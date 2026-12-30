@@ -1,6 +1,8 @@
 """The forecasting experiments: one graph against two, does the street matter, and can a city borrow a model.
 
 python -m bikelab.forecast ladder trondheim --data data --context context --out results
+python -m bikelab.forecast knowledge trondheim --data data --context context --out results
+python -m bikelab.forecast spring trondheim --data data --context context --out results
 python -m bikelab.forecast transfer --data data --context context --out results
 python -m bikelab.forecast graphs tartu oslo --data data --context context --out results
 """
@@ -23,12 +25,13 @@ SEEDS = (0, 1, 2)
 warnings.filterwarnings("ignore", message=".*[Ss]parse.*")
 
 
-def panel(key, data, ctx, n_routes=600, extra=False, change=None):
+def panel(key, data, ctx, n_routes=600, extra=False, change=None, season=None):
     """Load a city and build everything the models need, including which routes share streets.
 
     `change` may alter the rides before anything is counted, for experiments with a known answer.
+    `season` replaces the usual dates, to test on other weeks.
     """
-    trips, st = T.load(Path(data) / key, *G.SEASON[key][:2])
+    trips, st = T.load(Path(data) / key, *(season or G.SEASON[key])[:2])
     w = C.hourly_weather(ctx, key)
     f = P.station_features(st, ctx, key)
     dep = T.departures(Path(data) / key, len(st))
@@ -38,7 +41,7 @@ def panel(key, data, ctx, n_routes=600, extra=False, change=None):
     routes, node, trees = S.routes_between(sm, st["lat"].to_numpy(), st["lon"].to_numpy())
     if change:
         trips = change(trips, w, routes)
-    A = G.Panel(key, trips, st, w, routes, f, n_routes)
+    A = G.Panel(key, trips, st, w, routes, f, n_routes, season)
     A.link_routes(sm, trees, node)
     A.names = st["name"].iloc[A.sid].tolist()
     A.latlon = st[["lat", "lon"]].iloc[A.sid].to_numpy()
@@ -76,10 +79,18 @@ PAIRS = [
 ]
 
 
-def ladder(key, data, ctx, log=print, seeds=SEEDS, steps=1500):
+SPRING = {  # the same contest in early summer, to see if the answer depends on the weeks of the test
+    "oslo": ("2025-03-01", "2026-06-14", 35, 28),
+    "bergen": ("2025-03-01", "2026-06-14", 35, 28),
+    "trondheim": ("2025-03-20", "2026-06-14", 35, 28),
+    "helsinki": ("2024-04-01", "2025-06-15", 35, 28),
+}
+
+
+def ladder(key, data, ctx, log=print, seeds=SEEDS, steps=1500, season=None, runs=RUNS):
     t0 = time.time()
     say = lambda s: log(f"  {key}: {s} ({time.time() - t0:.0f} s)")
-    A = panel(key, data, ctx)
+    A = panel(key, data, ctx, season=season)
     B = G.Batches(A)
     H = len(A.Y)
     tr, va, te = B.samples(0, A.val_from), B.samples(A.val_from, A.test_from), B.samples(A.test_from, H)
@@ -87,7 +98,7 @@ def ladder(key, data, ctx, log=print, seeds=SEEDS, steps=1500):
     say(
         f"{A.N} stations, {len(A.ro)} routes carrying {A.coverage:.0%} of trips, {len(tr)} training moments, {len(te)} test moments"
     )
-    a, b, test, val = G.SEASON[key]
+    a, b, test, val = season or G.SEASON[key]
     out = {
         "city": key,
         "stations": A.N,
@@ -109,7 +120,7 @@ def ladder(key, data, ctx, log=print, seeds=SEEDS, steps=1500):
     for name, p in keep.items():
         out["models"][name] = G.errors(p, y, m, te)
         say(f"{name}: " + brief(out["models"][name]))
-    for name, g, infra in RUNS:
+    for name, g, infra in runs:
         ps = []
         for s in seeds:
             net, Cs = G.fit(
@@ -128,6 +139,7 @@ def ladder(key, data, ctx, log=print, seeds=SEEDS, steps=1500):
             "deviance": paired(keep[a], keep[b], y, m, te, G.deviance),
         }
         for a, b in PAIRS
+        if a in keep and b in keep
     ]
     for g in out["gain"]:
         say(
@@ -138,6 +150,65 @@ def ladder(key, data, ctx, log=print, seeds=SEEDS, steps=1500):
         )
     out["sample"] = sample(A, {k: keep[k] for k in ("usual level", "boosted trees", "station and route graph")}, te)
     say("done")
+    return clean_json(out)
+
+
+# what a network may look at, one block of columns more in every step
+CALENDAR, WEATHER = [0, 1, 2, 3, 4, 5, 6, 11, 14], [7, 8, 9, 10, 12, 13]
+KNOWLEDGE = [
+    ("the last hours and days", CALENDAR + WEATHER, False),
+    ("the calendar", WEATHER, False),
+    ("the weather", [], False),
+    ("what is around", [], True),
+]
+
+
+class Blind(G.Batches):
+    """Model inputs with some columns of the hour (calendar, weather) hidden."""
+
+    def __init__(self, P, hide):
+        super().__init__(P)
+        self.hide = hide
+
+    def make(self, s):
+        X, g, b, y, m = super().make(s)
+        g[:, self.hide] = 0
+        return X, g, b, y, m
+
+
+def knowledge(key, data, ctx, log=print, seeds=SEEDS, steps=1500):
+    """What does each block of knowledge add to the habit of a stand? The network without a graph, trained four times."""
+    t0 = time.time()
+    say = lambda s: log(f"  knowledge {key}: {s} ({time.time() - t0:.0f} s)")
+    A = panel(key, data, ctx)
+    H = len(A.Y)
+    out = {"city": key, "seeds": len(seeds), "steps": []}
+    last = None
+    for name, hide, around in [("the habit", None, False), *KNOWLEDGE]:
+        B = Blind(A, hide or [])
+        te = B.samples(A.test_from, H)
+        _, _, _, y, m = B.make(te)
+        if hide is None:
+            p = B.mu[te[:, 2]]
+        else:
+            ps = []
+            for s in seeds:
+                C1 = G.city_tensors(A)
+                if not around:
+                    C1["S"] = torch.zeros_like(C1["S"])
+                window = [(B, (0, A.val_from), (A.val_from, A.test_from))]
+                net, _ = G.fit(window, 0, "real", s, steps, batch=32 if A.N < 150 else 18, tensors=[C1])
+                ps.append(G.predict(net, B, te, C1))
+            p = np.mean(ps, 0)
+        e = G.errors(p, y, m, te)
+        day = te[:, 1] == G.HORIZONS.index(24)
+        row = {"name": name, "r2": e["r2"], "by_horizon": {h: v["r2"] for h, v in e["by_horizon"].items()}}
+        if last is not None:
+            row["gain"] = paired(p, last, y, m, te)
+            row["gain_day"] = paired(p[day], last[day], y[day], m[day], te[day])
+        out["steps"].append(row)
+        last = p
+        say(f"{name}: " + brief(e))
     return clean_json(out)
 
 
@@ -272,6 +343,7 @@ def graphs(key, data, ctx, n_routes=260):
     r = A.route_raw
     return {
         "city": key,
+        "sid": A.sid.tolist(),
         "stations": [[n, round(float(a), 5), round(float(b), 5)] for n, (a, b) in zip(A.names, A.latlon)],
         "out": top(A.out_to),
         "alike": top(A.alike),
@@ -295,7 +367,7 @@ def graphs(key, data, ctx, n_routes=260):
 
 if __name__ == "__main__":
     q = argparse.ArgumentParser()
-    q.add_argument("what", choices=["ladder", "transfer", "graphs"])
+    q.add_argument("what", choices=["ladder", "knowledge", "spring", "transfer", "graphs"])
     q.add_argument("city", nargs="*")
     q.add_argument("--data", default="data")
     q.add_argument("--context", default="context")
@@ -310,6 +382,13 @@ if __name__ == "__main__":
     if q.what == "ladder":
         for c in q.city:
             dump(f"forecast_{c}", ladder(c, q.data, q.context, talk))
+    elif q.what == "knowledge":
+        for c in q.city:
+            dump(f"knowledge_{c}", knowledge(c, q.data, q.context, talk))
+    elif q.what == "spring":
+        for c in q.city:
+            # the shuffled streets are left out: in autumn they never differed from the hidden ones
+            dump(f"spring_{c}", ladder(c, q.data, q.context, talk, season=SPRING[c], runs=RUNS[:4]))
     elif q.what == "graphs":
         for c in q.city:
             dump(f"graphs_{c}", graphs(c, q.data, q.context))

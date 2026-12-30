@@ -14,12 +14,6 @@
   "tartu_mirror",
   "star_silhouette"
  ],
- "more": [
-  [
-   "https://meliharik.github.io/nordic-bikes/",
-   "Other cities"
-  ]
- ],
  "credits": "Rides: city of Tartu, July 2019, every ride of one month. Map: OpenStreetMap contributors. Weather: Open Meteo.",
  "dataset": "Tartu bike share statistics, July 2019",
  "licence": [
@@ -252,15 +246,24 @@
   <section id="guess" data-part="The machine" data-photo="tartu_mirror" data-way="lights">
     <div class="panel">
       <h2>Can a machine guess where a bike goes?</h2>
-      <p>I asked it three things: which streets a rider takes, where the ride ends, and how many bikes will leave tomorrow. It learned from one part of the rides and was tested on the other.</p>
+      <p>This chapter belongs to my master's thesis. I asked the machine which streets a rider takes, where the ride ends, how many bikes will leave tomorrow, and if it helps to know the streets. It learned from one part of the rides and was tested on the other.</p>
     </div>
     <p class="credit">The bridge and the river make a wheel. {{by:tartu_mirror}}</p>
+  </section>
+  <section id="kinds" data-part="The machine">
+    <div class="panel">
+      <h2>The clock tells campus from home</h2>
+      <p class="plain">Nobody told the machine what is near a stand. It saw only at what hours bikes leave and arrive, and sorted {{kindstands}} stands into {{kinds}} kinds. I gave them their names afterwards. A check: around the five stands called campus there are {{campusmore}} times as many university buildings as in the centre.</p>
+      <p class="tech">K means on the square roots of 72 shares for each stand: departures and arrivals by hour on workdays, departures by hour on weekends. Three is the largest number of groups on which two halves of the weeks agree in all five cities, here with an adjusted Rand index of {{kindsagree}}. The borders are soft, the silhouette is {{kindsborder}}.</p>
+      <dl id="kindlist"></dl>
+    </div>
   </section>
   <section id="way" data-part="The machine">
     <div class="panel">
       <h2>A machine finds {{machine}}% of the way</h2>
       <div class="read">
-        <p>It learned from {{train}} rides. Then it got {{test}} new ones, only the start and the end, and had to name the streets. White is the real way, violet its guess.</p>
+        <p class="plain">It learned from {{train}} rides. Then it got {{test}} new ones, only the start and the end, and had to name the streets. White is the real way, violet its guess.</p>
+        <p class="tech">GPS tracks matched to the street graph. Up to ten candidate ways per trip come from learned street prices and from older rides, and boosted trees rank them. Trained on {{train}} rides of three days, tested on {{test}} of a fourth. The score is the share of the real way within 25 metres of the guess.</p>
         <div class="bars" style="--max:{{machine}}">
           <h3>Part of the real way that was guessed</h3>
           <dl><div class="it" style="--v:{{machine}}"><dt>The machine</dt><dd>{{machine}}%</dd></div><div class="ref" style="--v:{{agree}}"><dt>Another rider, same trip</dt><dd>{{agree}}%</dd></div><div class="ref" style="--v:{{shortest}}"><dt>The shortest way</dt><dd>{{shortest}}%</dd></div></dl>
@@ -274,20 +277,41 @@
   <section id="end" data-part="The machine">
     <div class="panel">
       <h2>Halfway there, the bike gives itself away</h2>
-      <p>Here the machine does not know the end. It sees the way so far and guesses the stand. The bigger a violet circle, the more it believes in it.</p>
+      <p class="plain">Here the machine does not know the end. It sees the way so far and guesses the stand. The bigger a violet circle, the more it believes in it.</p>
+      <p class="tech">For every possible end the machine multiplies two things: how often rides from this stand go there, and how well the way so far fits the cheapest way to it. The score is top 1 accuracy after each tenth of the way, on {{test}} rides of a day that it had never seen.</p>
       <div class="bars"><h3>Right stand named, of 100 rides</h3></div>
       <svg id="curve" viewBox="0 0 440 158" role="img" aria-label="At the start the machine names the right stand for {{end0}} of 100 rides, halfway for {{end50}}, and after eighty percent of the way for {{end80}}."></svg>
     </div>
   </section>
 
+  <section id="looks" data-part="The machine">
+    <div class="panel">
+      <h2>One month is too short to learn from</h2>
+      <p class="plain">The habit of each stand explains {{look_habit}}%. Then I let the machine look at one thing more at a time, and every time it got worse. In the weeks it learned from it was never warmer than 22 degrees. The exam had days of 28 and 30, and it had to guess what such heat does.</p>
+      <p class="tech">The network without a graph, trained four times from the beginning with more inputs each time, three random starts each, on 20 days with 4 more to stop. R² one day ahead falls from {{look_habit}}% to {{look_end}}%. This is overfitting, and seven days of exam are too few to be sure of any single step.</p>
+    </div>
+  </section>
   <section id="tomorrow" data-part="The machine">
     <div class="panel">
       <h2>Tomorrow is {{borrowed}}% predictable</h2>
-      <p>How many bikes will leave each stand in each hour? Part of it is chance, so no forecast can pass {{ceiling}}%. One month is too short to learn from, so the machine practised on other cities first. Forecasts like this are the topic of my thesis.</p>
+      <p class="plain">So I let the machine practise in other cities first, on millions of rides. Then it looked at three weeks of Tartu, and now it beats the usual day. A part of tomorrow is always chance, one person decides to ride or not, and no forecast can pass {{ceiling}}%.</p>
+      <p class="tech">The network with two graphs was trained in four other cities and never in Tartu. Here it only sees the usual level of each stand, refreshed every night from 24 days of local rides. R² one day ahead over all stands, tested on 25 to 31 July. The best possible is one minus mean over variance: what is left when riders decide on their own.</p>
       <div class="bars" style="--max:{{ceiling}}">
         <h3>Ups and downs explained</h3>
         <dl><div class="ref" style="--v:{{ceiling}}"><dt>The best possible</dt><dd>{{ceiling}}%</dd></div><div class="it" style="--v:{{borrowed}}"><dt>The machine</dt><dd>{{borrowed}}%</dd></div><div class="ref" style="--v:{{usual}}"><dt>The usual day</dt><dd>{{usual}}%</dd></div><div class="ref" style="--v:{{local}}"><dt>Trained only in Tartu</dt><dd>{{local}}%</dd></div></dl>
       </div>
+    </div>
+  </section>
+  <section id="graphs" data-part="The machine">
+    <div class="panel">
+      <h2>Does it help to know the streets?</h2>
+      <p class="plain">This is the question of my thesis. One graph joins stands that trade bikes, the other joins routes that share streets, and every route knows its climb, its lanes and its traffic. In Tartu the street details take {{streetgainplain}}% off the error, but the plain habit is still better.</p>
+      <p class="tech">A graph of stands with four relations, and a graph of the {{routes}} busiest routes, which carry {{coverage}}% of the rides between two stands. The second graph changes the squared error by {{secondgain}}%, likely {{secondgainrange}}, the street details alone by {{streetgain}}%, likely {{streetgainrange}}. Plus is better. Details handed to the wrong routes bring {{shuffledgain}}%.</p>
+      <div class="bars" style="--max:{{usual}}">
+        <h3>Ups and downs explained by machines trained only in Tartu</h3>
+        <dl><div class="ref" style="--v:{{usual}}"><dt>The habit alone</dt><dd>{{usual}}%</dd></div><div class="it" style="--v:{{withstreetsraw}}"><dt>With the streets</dt><dd>{{withstreets}}%</dd></div><div class="it" style="--v:{{blindfoldraw}}"><dt>With the streets hidden</dt><dd>{{blindfold}}%</dd></div><div class="ref" style="--v:{{nographraw}}"><dt>Without any graph</dt><dd>{{nograph}}%</dd></div></dl>
+      </div>
+      <p class="links"><a href="https://meliharik.github.io/nordic-bikes/thesis/">The whole experiment, in five cities</a></p>
     </div>
   </section>
   <section id="numbers" class="tall" data-part="All numbers">

@@ -1,0 +1,69 @@
+{
+ "cities": [
+  {
+   "page": "tartu",
+   "name": "Tartu",
+   "photo": "tartu_bridge",
+   "at": "46% 50%",
+   "href": "https://meliharik.github.io/tartu-bike-analysis/",
+   "line": "Regular and electric bikes on the same hills. Only one of them minds the hill."
+  },
+  {
+   "page": "helsinki",
+   "name": "Helsinki",
+   "photo": "helsinki_tulips",
+   "at": "50% 60%",
+   "href": "https://meliharik.github.io/helsinki-bike-analysis/",
+   "line": "On the day metro and trams stood still, {{helsinki.strike1}}% more rides."
+  },
+  {
+   "page": "oslo",
+   "name": "Oslo",
+   "photo": "oslo_open",
+   "at": "40% 50%",
+   "href": "https://meliharik.github.io/norway-bike-analysis/oslo/",
+   "line": "Norway lost a World Cup match at night. The busiest hour in eight years followed."
+  },
+  {
+   "page": "bergen",
+   "name": "Bergen",
+   "photo": "bergen_rain",
+   "at": "70% 50%",
+   "href": "https://meliharik.github.io/norway-bike-analysis/bergen/",
+   "line": "From {{bergen.topyearn}} rides a year to the day the last bike left the street."
+  },
+  {
+   "page": "trondheim",
+   "name": "Trondheim",
+   "photo": "trondheim_gate",
+   "at": "52% 50%",
+   "href": "https://meliharik.github.io/norway-bike-analysis/trondheim/",
+   "line": "Students set its calendar, and a hill has the first bike lift in the world."
+  }
+ ],
+ "also": [
+  {
+   "page": "hub",
+   "name": "All five side by side",
+   "href": "https://meliharik.github.io/nordic-bikes/",
+   "line": "The same questions, asked everywhere."
+  },
+  {
+   "page": "norway",
+   "only": [
+    "oslo",
+    "bergen",
+    "trondheim"
+   ],
+   "name": "All of Norway",
+   "href": "https://meliharik.github.io/norway-bike-analysis/",
+   "line": "Three cities, eight years."
+  },
+  {
+   "page": "thesis",
+   "name": "Do streets know where bikes will go?",
+   "href": "https://meliharik.github.io/nordic-bikes/thesis/",
+   "line": "The question of my master's thesis, tested in all five cities."
+  }
+ ]
+}
