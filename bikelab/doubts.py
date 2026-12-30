@@ -18,7 +18,8 @@ import numpy as np
 import torch
 
 from . import twograph as G
-from .forecast import SEEDS, brief, paired, panel
+from .forecast import brief, paired, panel
+from .plan import SEEDS
 from .util import clean_json, read_json
 
 TWO, HIDDEN, ONE = "station and route graph", "two graphs, streets hidden", "station graph"

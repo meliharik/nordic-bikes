@@ -70,7 +70,7 @@ Everything is scored on the last five weeks of each city (the last week in Tartu
 | `describe`, `weather_model`, `flows`, `pipeline` | When, where and why: the standard set for every city |
 | `stories`, `crowds`, `eta`, `newcomers`, `extras` | Football nights, strikes, price rules, sudden crowds, ride times, stands without a past |
 | `destination` | Where is this bike going? |
-| `twograph`, `forecast` | How many bikes will leave each stand? One graph, two graphs, placebos, two seasons, the worth of each input, borrowing a city |
+| `plan`, `twograph`, `forecast` | How many bikes will leave each stand? One graph, two graphs, placebos, two seasons, the worth of each input, borrowing a city |
 | `doubts` | Three attempts to break the result: a planted effect, a larger second graph, the worth of the real effect |
 | `exposure` | One real day of rides as lines for the moving map |
 | `run` | All of it, step by step |

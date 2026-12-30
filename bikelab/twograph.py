@@ -15,39 +15,9 @@ import torch
 from scipy.sparse import csr_matrix
 from torch import nn
 
-from .util import day_number
 from .geo import distance_matrix
-
-HORIZONS = (1, 3, 6, 24)
-SEASON = {  # first day, last day, test days at the end, validation days before them
-    "oslo": ("2025-03-01", "2026-10-31", 35, 28),
-    "bergen": ("2025-03-01", "2026-10-25", 35, 28),
-    "trondheim": ("2025-03-20", "2026-10-31", 35, 28),
-    "helsinki": ("2024-04-01", "2025-10-31", 35, 28),
-    "tartu": ("2019-07-01", "2019-07-31", 7, 4),
-}
-STATIC = [
-    "offices",
-    "shops",
-    "food",
-    "night",
-    "campus",
-    "schools",
-    "culture",
-    "rail",
-    "tram",
-    "parks",
-    "waterside",
-    "sport",
-    "hotels",
-    "homes",
-    "water_m",
-    "near",
-    "elev",
-    "center",
-]
-INFRA = ["bike", "stress", "main"]
-N_INPUT = 21
+from .plan import HORIZONS, INFRA, N_INPUT, SEASON, STATIC
+from .util import day_number
 
 
 class Panel:

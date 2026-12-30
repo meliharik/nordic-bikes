@@ -11,7 +11,7 @@ import pandas as pd
 from pack import drawn, likely, pack, pack_line, tidy
 from shapely.geometry import LineString, box
 
-from bikelab import twograph as G
+from bikelab import plan
 
 
 SITE = Path(__file__).parent.parent / "site"
@@ -119,8 +119,8 @@ def test_streets_for_the_wrong_routes_are_scored_against_none():
 
 def test_the_network_sees_what_its_table_lists():
     n = {(who, kind): len(some) for who, kind, some in machine.INPUTS}
-    assert n["stand", "past"] == G.N_INPUT and n["stand", "hour"] == 15 + len(G.HORIZONS)
-    assert n["stand", "surroundings"] == len(G.STATIC) and n["route", "way"] + n["route", "street"] == 8
+    assert n["stand", "past"] == plan.N_INPUT and n["stand", "hour"] == 15 + len(plan.HORIZONS)
+    assert n["stand", "surroundings"] == len(plan.STATIC) and n["route", "way"] + n["route", "street"] == 8
 
 
 def test_every_technical_text_has_one_in_plain_words():

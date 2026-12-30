@@ -19,9 +19,9 @@ import torch
 from . import context as C, places as P, streets as S, trips as T, twograph as G
 from .exposure import simplify
 from .geo import haversine
+from .plan import SEEDS, SPRING
 from .util import clean_json
 
-SEEDS = (0, 1, 2)
 warnings.filterwarnings("ignore", message=".*[Ss]parse.*")
 
 
@@ -77,14 +77,6 @@ PAIRS = [
     ("station and route graph", "boosted trees"),
     ("boosted trees", "usual level"),
 ]
-
-
-SPRING = {  # the same contest in early summer, to see if the answer depends on the weeks of the test
-    "oslo": ("2025-03-01", "2026-06-14", 35, 28),
-    "bergen": ("2025-03-01", "2026-06-14", 35, 28),
-    "trondheim": ("2025-03-20", "2026-06-14", 35, 28),
-    "helsinki": ("2024-04-01", "2025-06-15", 35, 28),
-}
 
 
 def ladder(key, data, ctx, log=print, seeds=SEEDS, steps=1500, season=None, runs=RUNS):

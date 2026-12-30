@@ -5,9 +5,8 @@ import pandas as pd
 from pack import drawn, likely, pack_steps, whole
 
 from bikelab.cities import KINDS
-from bikelab.forecast import SEEDS, SPRING
 from bikelab.geo import to_xy
-from bikelab.twograph import HORIZONS, INFRA, SEASON, STATIC, Forecaster
+from bikelab.plan import HORIZONS, INFRA, SEASON, SEEDS, SPRING, STATIC
 
 NAMES = {"tartu": "Tartu", "helsinki": "Helsinki", "oslo": "Oslo", "bergen": "Bergen", "trondheim": "Trondheim"}
 NO_GRAPH, ONE_GRAPH, TWO_GRAPHS = "network, no graph", "station graph", "station and route graph"
@@ -191,6 +190,8 @@ def shuffled(forecast):
 # ---------- the page about the thesis
 def thesis(a, read, D, F, T):
     """Every drawing of the page about the thesis, from the results of all cities."""
+    from bikelab.twograph import Forecaster  # only this page counts the weights of the network, that needs PyTorch
+
     R = lambda name: read(a.results, name)
     model = {c: R(f"forecast_{c}") for c in NAMES}
     spring = {c: R(f"spring_{c}") for c in SPRING}
